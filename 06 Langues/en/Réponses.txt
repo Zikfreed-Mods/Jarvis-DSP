@@ -1,0 +1,891 @@
+﻿# Mod replies in English. Translated with AI from French by a French speaker who does not speak English: corrections welcome (GitHub issues). One entry: "fr:" the sentence in the code, then "en:" its translation. {0}, {1}... = values; \n = new line. Empty line = French.
+
+# ---- 01 JarvisDSP.cs
+fr: Le jeu ne répond pas (chargement en cours, ou fenêtre en arrière-plan figée).
+en: The game is not responding (loading, or frozen window in the background).
+fr: Aucune partie en cours (menu principal ou chargement).
+en: No game in progress (main menu or loading).
+fr: (sur {0})
+en: (on {0})
+fr: (disponible sur {0}, attendu sur {1})
+en: (available on {0}, needed on {1})
+fr: produit hors machines classiques (collecteur, fractionneur, récepteur...)
+en: made outside regular machines (collector, fractionator, receiver...)
+fr: aucun producteur ici, stock {0} : voir le transport
+en: no producer here, stock {0}: check transport
+fr: AUCUNE production
+en: NO production
+fr: producteurs SANS COURANT ({0}/{1})
+en: producers WITHOUT POWER ({0}/{1})
+fr: en amont, manque de {0} ({1}/{2} producteurs à l'arrêt)
+en: upstream, short of {0} ({1}/{2} producers stopped)
+fr: produit mais pas acheminé ({0}/{1} producteurs pleins) : transport
+en: produced but not delivered ({0}/{1} producers full): transport
+fr: capacité insuffisante : {0}/min possible pour {1}/min demandés
+en: not enough capacity: {0}/min possible for {1}/min needed
+fr: capacité suffisante, répartition ou transport à vérifier ({0}/{1} en marche)
+en: enough capacity, check distribution or transport ({0}/{1} running)
+fr: aucun
+en: none
+fr: . Bloque aussi :
+en: . Also blocks:
+fr: (+{0} autres)
+en: (+{0} more)
+fr: Préciser ?nom=
+en: Add ?nom=
+fr: Objet introuvable : {0}
+en: Item not found: {0}
+fr: Plusieurs objets : {0}
+en: Several items: {0}
+fr: {0} : ni produit ni consommé pour l'instant.
+en: {0}: neither produced nor consumed for now.
+fr: Total : {0}
+en: Total: {0}
+fr: Attendu par {0} machines. Cause : {1}
+en: Needed by {0} machines. Cause: {1}
+fr: prod {0}/min (réf {1}), conso {2}/min (réf {3}), stock {4}
+en: prod {0}/min (ref {1}), use {2}/min (ref {3}), stock {4}
+fr: , producteurs {0}/{1} en marche
+en: , producers {0}/{1} running
+fr: , {0} en manque
+en: , {0} short of input
+fr: , {0} pleins
+en: , {0} full
+fr: , {0} sans courant
+en: , {0} without power
+fr: , {0} réseaux sur {1}
+en: , {0} grids out of {1}
+fr: , {0} réseau sur {1}
+en: , {0} grid out of {1}
+fr: , à {0}
+en: , at {0}
+fr: , satisfaction {0}
+en: , satisfaction {0}
+fr: , {0} réseau(x) en déficit
+en: , {0} grid(s) short of power
+fr: , {0} générateur(s) sans combustible
+en: , {0} generator(s) out of fuel
+fr: , accumulé {0}J
+en: , stored {0}J
+fr: ({0} sans combustible)
+en: ({0} out of fuel)
+fr: {0} planète(s) sans souci
+en: {0} planet(s) with no problem
+fr: Assez de courant partout
+en: Enough power everywhere
+fr: Manque de courant : {0}
+en: Power shortage: {0}
+fr: . Et {0} autres planètes
+en: . And {0} other planets
+fr: . Générateurs sans combustible : {0}
+en: . Generators out of fuel: {0}
+fr: et {0} autres
+en: and {0} more
+fr: Stations : {0} ; batterie <10% : {1} ; interstellaires sans vaisseau : {2} ; avec vaisseaux mais sans propulseur de distorsion : {3} ; sans drone : {4}
+en: Stations: {0}; battery <10%: {1}; interstellar without vessel: {2}; with vessels but no Space Warper: {3}; without drone: {4}
+fr: mode pacifique
+en: peaceful mode
+fr: ennemi passif
+en: passive enemy
+fr: trêve : encore {0}
+en: truce: {0} left
+fr: Ruche {0} ({1}) : niveau {2}, menace {3}, vagues {4}, unités {5}
+en: Hive {0} ({1}): level {2}, threat {3}, waves {4}, units {5}
+fr: , ATTAQUE EN COURS
+en: , attack in progress
+fr: Base au sol numéro {0} sur {1} : rasée, trou ouvert
+en: Ground base number {0} on {1}: razed, hole open
+fr: Base au sol numéro {0} sur {1} : niveau {2}, menace {3}, vagues {4}, unités {5}
+en: Ground base number {0} on {1}: level {2}, threat {3}, waves {4}, units {5}
+fr: Défense {0} : {1} tourelles, {2} sans munitions
+en: Defense {0}: {1} turrets, {2} without ammo
+fr: {0} ruche(s)/base(s) proches sous 50% de menace
+en: {0} nearby hive(s)/base(s) under 50% threat
+fr: {0} ruche(s) sans menace dans d'autres systèmes
+en: {0} hive(s) with no threat in other systems
+fr: AUCUNE recherche en cours
+en: NO research in progress
+fr: niv. {0}
+en: lvl {0}
+fr: , reste {0}
+en: , {0} left
+fr: , À L'ARRÊT
+en: , STOPPED
+fr: Cubes : {0}
+en: Matrices: {0}
+fr: File : {0}
+en: Queue: {0}
+fr: vide
+en: empty
+fr: {0} sur {1} : {2} restants, {3}/min
+en: {0} on {1}: {2} left, {3}/min
+fr: , épuisé dans {0}
+en: , depleted in {0}
+fr: , pas d'extraction
+en: , not mined
+fr: Icarus n'est pas sur une planète exploitée.
+en: Icarus is not on a developed planet.
+fr: {0} à {1} m :
+en: {0} at {1} m:
+fr: pétrole, ne s'épuise pas complètement (le débit baisse)
+en: crude oil, never fully depleted (the rate drops)
+fr: {0} restants, {1}/{2} filons exploités, {3} foreuse(s)
+en: {0} left, {1}/{2} veins mined, {3} miner(s)
+fr: dont {0} à l'arrêt (pleine ou sans courant)
+en: of which {0} stopped (full or without power)
+fr: , pas exploité
+en: , not mined
+fr: , inépuisable avec tes recherches
+en: , endless with your research
+fr: -> partie exploitée vidée dans {0}
+en: -> mined part empty in {0}
+fr: (à plein régime {0}/min : {1})
+en: (at full speed {0}/min: {1})
+fr: {0} : produit {1}, demandé {2}, voiles {3}, structure {4}/{5}, cellules {6}/{7}
+en: {0}: produces {1}, requested {2}, sails {3}, frame {4}/{5}, cells {6}/{7}
+fr: aucune
+en: none
+
+# ---- 01a Journal.cs
+fr: Pas encore assez de relevés ({0}). Il en faut deux, un toutes les 5 minutes.
+en: Not enough readings yet ({0}). Two are needed, one every 5 minutes.
+fr: stable à {0}
+en: steady at {0}
+fr: Ruche {0} ({1}) :
+en: Hive {0} ({1}):
+fr: Base au sol {0} ({1}) :
+en: Ground base {0} ({1}):
+fr: NOUVELLE, niveau {0}, menace {1}, unités {2}
+en: NEW, level {0}, threat {1}, units {2}
+fr: menace {0}, niveau {1}, unités {2}
+en: threat {0}, level {1}, units {2}
+fr: , {0} vague(s) lancée(s)
+en: , {0} wave(s) launched
+fr: {0} ({1}) : disparue
+en: {0} ({1}): gone
+fr: {0} ruches ou bases sans changement
+en: {0} hives or bases unchanged
+fr: Nuée des ombres : rien à signaler
+en: Dark Fog: nothing to report
+fr: Énergie {0} : demande {1}, capacité {2}
+en: Power {0}: demand {1}, capacity {2}
+fr: , satisfaction tombée à {0}
+en: , satisfaction dropped to {0}
+fr: Stock en baisse, {0} : {1} (prod {2}/min, conso {3}/min)
+en: Stock falling, {0}: {1} (prod {2}/min, use {3}/min)
+fr: Production en baisse, {0} : {1} par minute
+en: Production falling, {0}: {1} per minute
+fr: Production en hausse, {0} : {1} par minute
+en: Production rising, {0}: {1} per minute
+fr: Production : pas de changement marquant
+en: Production: no notable change
+fr: Objet introuvable dans le journal : {0}
+en: Item not found in the log: {0}
+fr: (heure | prod/min | conso/min | stock)
+en: (time | prod/min | use/min | stock)
+fr: Goulot qui s'aggrave, {0} : {1} machines bloquées
+en: Bottleneck getting worse, {0}: {1} machines blocked
+fr: Goulot qui s'améliore, {0} : {1} machines bloquées
+en: Bottleneck improving, {0}: {1} machines blocked
+fr: Filon {0} sur {1} : {2}, vide dans {3} à ce rythme
+en: Vein {0} on {1}: {2}, empty in {3} at this rate
+
+# ---- 01b Copilote.cs
+fr: {0} années-lumière
+en: {0} light-years
+fr: {0} unités astronomiques
+en: {0} astronomical units
+fr: . Attention, {0} est sur la route. Fais un détour
+en: . Careful, {0} is on the way. Take a detour
+fr: Distorsion impossible jusque là : pas assez d'énergie ni de recharge. Mets du combustible dans le mécha
+en: Cannot warp that far: not enough energy or recharge. Put fuel in the mecha
+fr: Environ {0} en distorsion
+en: About {0} in warp
+fr: Environ {0} à vitesse maximale
+en: About {0} at full speed
+fr: , {0} arrêts et {1} de recharge
+en: , {0} stops and {1} of recharge
+fr: , {0} arrêt et {1} de recharge
+en: , {0} stop and {1} of recharge
+fr: , mais il faut {0} de recharge pour l'atteindre
+en: , but it needs {0} of recharge to get there
+fr: . Attention, pas assez de propulseurs de distorsion : {0} pour {1}
+en: . Careful, not enough Space Warpers: {0} for {1}
+fr: . Sans distorsion, c'est très long
+en: . Without warp, it takes very long
+fr: {0} secondes
+en: {0} seconds
+fr: {0} minutes
+en: {0} minutes
+fr: {0} heures
+en: {0} hours
+
+# ---- 01c Vol.cs
+fr: la ruche {0}
+en: hive {0}
+fr: Ruche du système {0}
+en: Hive of system {0}
+fr: Base numéro {0}
+en: Base number {0}
+fr: , menace à {0}
+en: , threat at {0}
+fr: Menace {0}
+en: Threat {0}
+fr: Le repère de navigation est désactivé dans la configuration du mod
+en: The navigation marker is turned off in the mod settings
+fr: Itinéraire remis
+en: Route restored
+fr: Itinéraire annulé
+en: Route cancelled
+fr: Je ne connais pas de planète ou d'étoile de ce nom : {0}
+en: I don't know any planet or star with that name: {0}
+fr: Tu es déjà sur {0}
+en: You are already on {0}
+fr: Tu n'as encore aucune usine
+en: You don't have any factory yet
+fr: Tu es déjà dessus
+en: You are already on it
+fr: Je ne connais pas encore ta dernière planète
+en: I don't know your last planet yet
+fr: Je ne trouve pas la menace numéro {0}
+en: I can't find threat number {0}
+fr: Aucune menace dans tes systèmes
+en: No threat in your systems
+fr: Je ne trouve pas cette ruche
+en: I can't find that hive
+fr: Il faut être en vol dans l'espace
+en: You need to be flying in space
+fr: Aucune étoile droit devant
+en: No star straight ahead
+fr: Retour au cap précédent, {0}
+en: Back to the previous course, {0}
+fr: Aucun itinéraire en cours
+en: No route in progress
+fr: Cap sur {0}
+en: Heading for {0}
+
+# ---- 01d Ordres.cs
+fr: Rien à annuler
+en: Nothing to undo
+fr: Les ordres de combat sont désactivés (fenêtre de réglage de la voix)
+en: Combat orders are turned off (voice settings window)
+fr: Le mécha est détruit
+en: The mecha is destroyed
+fr: Impossible en distorsion
+en: Not possible while warping
+fr: Ferme d'abord la fenêtre ouverte
+en: Close the open window first
+fr: Mode combat annulé, la flotte rentre
+en: Combat mode cancelled, the fleet is coming back aboard
+fr: Mode combat. {0}
+en: Combat mode. {0}
+fr: Fin du mode combat
+en: Combat mode off
+fr: Au sol : {0}.
+en: On the ground: {0}.
+fr: Dans l'espace : {0}
+en: In space: {0}
+fr: Flotte au sol
+en: Ground fleet
+fr: Flotte spatiale
+en: Space fleet
+fr: La flotte rentre
+en: The fleet is coming back aboard
+fr: Ordres : mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+en: Orders: mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+fr: {0} indisponible
+en: {0} unavailable
+fr: {0} : toutes dehors
+en: {0}: all out
+fr: {0} : toutes prêtes
+en: {0}: all ready
+fr: Dehors
+en: Out
+fr: . Prêtes : {0}
+en: . Ready: {0}
+fr: Prêtes
+en: Ready
+fr: Décochées
+en: Unchecked
+fr: Sans vaisseau
+en: No ship
+fr: Pas de flotte en distorsion
+en: No fleet while warping
+fr: Aucune flotte disponible
+en: No fleet available
+fr: La flotte est désactivée dans l'écran de combat
+en: The fleet is turned off in the combat screen
+fr: Impossible de sortir la flotte ici
+en: Cannot launch the fleet here
+fr: Je ne connais pas l'unité {0}
+en: I don't know unit {0}
+fr: Énergie du mécha trop basse
+en: Mecha energy too low
+fr: . Unité décochée : {0}
+en: . Unchecked unit: {0}
+fr: L'unité {0} est déjà dehors
+en: Unit {0} is already out
+fr: La flotte est déjà dehors
+en: The fleet is already out
+fr: Aucun vaisseau prêt
+en: No ship ready
+fr: Unité {0} lancée
+en: Unit {0} launched
+fr: Une unité lancée
+en: One unit launched
+fr: {0} unités lancées
+en: {0} units launched
+fr: Aucune flotte dehors
+en: No fleet out
+fr: La flotte revient
+en: The fleet is coming back
+fr: , couvre {0} de la planète avec {1} générateurs
+en: , covers {0} of the planet with {1} generators
+fr: , couvre {0} de la planète avec {1} générateur
+en: , covers {0} of the planet with {1} generator
+fr: Il faut être sur une planète
+en: You need to be on a planet
+fr: Attaque en cours.
+en: Attack in progress.
+fr: {0} tourelles, {1} sans munitions
+en: {0} turrets, {1} without ammo
+fr: {0} tourelles, toutes armées
+en: {0} turrets, all loaded
+fr: Pas de bouclier
+en: No shield
+fr: Bouclier chargé à {0}
+en: Shield charged at {0}
+fr: Aucune base ennemie active
+en: No active enemy base
+fr: {0} bases ennemies, la plus menaçante est la numéro {1}, à {2}
+en: {0} enemy bases, the most threatening is number {1}, at {2}
+fr: {0} base ennemie, la numéro {1}, à {2}
+en: {0} enemy base, number {1}, at {2}
+fr: Je ne connais pas cette touche
+en: I don't know this key
+
+# ---- 01f Rapport de combat.cs
+fr: , et {0} autres
+en: , and {0} more
+fr: Ennemis détruits : {0}. Vaisseaux perdus : {1}
+en: Enemies destroyed: {0}. Ships lost: {1}
+fr: . Bâtiments perdus : {0}
+en: . Buildings lost: {0}
+fr: Aucun vaisseau perdu
+en: No ship lost
+fr: Vaisseaux perdus, {0} : {1}
+en: Ships lost, {0}: {1}
+fr: . Bâtiments perdus, {0} : {1}
+en: . Buildings lost, {0}: {1}
+fr: . Ennemis détruits : {0}
+en: . Enemies destroyed: {0}
+fr: Rien n'a été détruit pendant ce combat
+en: Nothing was destroyed in this fight
+
+# ---- 01g Bataille.cs
+fr: noyau
+en: core
+fr: noyaux
+en: cores
+fr: usine
+en: factory
+fr: usines
+en: factories
+fr: tourelle
+en: turret
+fr: tourelles
+en: turrets
+fr: récepteur
+en: receiver
+fr: récepteurs
+en: receivers
+fr: bouclier
+en: shield
+fr: boucliers
+en: shields
+fr: pont
+en: bridge
+fr: ponts
+en: bridges
+fr: vaisseau
+en: ship
+fr: vaisseaux
+en: ships
+fr: {0} bases rasées, trous ouverts
+en: {0} razed bases, holes open
+fr: 1 base rasée, trou ouvert
+en: 1 razed base, hole open
+fr: . Elle est morte
+en: . It is dead
+fr: , {0} autres morceaux debout
+en: , {0} other pieces still standing
+fr: , {0} graines
+en: , {0} seeds
+fr: , {0} graine
+en: , {0} seed
+fr: , mais le jeu la compte encore vivante
+en: , but the game still counts it as alive
+fr: racine {0}, relais {1}, graines {2}, bâtiments {3}, morceaux {4}
+en: root {0}, relays {1}, seeds {2}, buildings {3}, pieces {4}
+fr: Il faut être sur la planète
+en: You need to be on the planet
+fr: Bases de {0}
+en: Bases of {0}
+fr: Aucune ruche ici, on est entre deux étoiles
+en: No hive here, we are between two stars
+fr: Aucune ruche active dans ce système
+en: No active hive in this system
+fr: Pas de ruche {0} active dans ce système
+en: No active hive {0} in this system
+fr: {0} est trop loin pour un scan
+en: {0} is too far for a scan
+fr: {0}, niveau {1}
+en: {0}, level {1}
+fr: , {0} relais
+en: , {0} relays
+fr: . Plus rien à détruire
+en: . Nothing left to destroy
+fr: , sauf
+en: , except
+fr: Noyau actif
+en: Core active
+fr: Noyau détruit
+en: Core destroyed
+fr: . Attention, le remplissage automatique de la flotte est coupé
+en: . Careful, automatic fleet refill is off
+fr: . On attaque quoi ?
+en: . What do we attack?
+fr: Réserves de {0}. Matière {1}, énergie {2}
+en: Reserves of {0}. Matter {1}, energy {2}
+fr: matière {0}/{1}, énergie {2}/{3}, matière produite {4}, dépensée {5}
+en: matter {0}/{1}, energy {2}/{3}, matter produced {4}, spent {5}
+fr: Aucun combat suivi. Dis d'abord : scanne la ruche
+en: No fight tracked. First say: scan the hive
+fr: {0} sur {1}
+en: {0} out of {1}
+fr: Rien à compter ici
+en: Nothing to count here
+fr: Noyau de {0} détruit, mais il reste {1} relais
+en: Core of {0} destroyed, but {1} relays remain
+fr: , surtout vers {0}
+en: , mostly toward {0}
+fr: , vers {0}
+en: , toward {0}
+fr: . Je mets le cap ?
+en: . Shall I set the course?
+fr: Plus de {0}
+en: No more {0}
+fr: les relais
+en: the relays
+fr: la graine
+en: the seed
+fr: les bases
+en: the bases
+fr: Il n'y en a pas au sol
+en: There are none on the ground
+fr: les {0} ennemis
+en: the enemy {0}
+fr: les {0} des bases
+en: the {0} of the bases
+fr: Il faut être dans l'espace
+en: You need to be in space
+fr: Rien à attaquer ici, on est entre deux étoiles
+en: Nothing to attack here, we are between two stars
+fr: Il n'y en a pas sur une ruche
+en: There are none on a hive
+fr: le noyau de {0}
+en: the core of {0}
+fr: les {0} de {1}
+en: the {0} of {1}
+fr: Ces cibles sont encore protégées. Détruis le reste d'abord
+en: These targets are still protected. Destroy the rest first
+fr: {0} ici
+en: {0} here
+fr: Noyau déjà détruit.
+en: Core already destroyed.
+fr: ce qui l'entourait
+en: what surrounded it
+fr: Aucune graine dans le coin
+en: No seed around
+fr: Aucun relais dans ce système
+en: No relay in this system
+fr: Aucune base sur cette planète
+en: No base on this planet
+fr: Je ne trouve aucune cible sur {0}
+en: I can't find any target on {0}
+fr: La cible la plus proche est à {0} mètres, trop loin pour la flotte. Rapproche-toi, chef
+en: The closest target is {0} meters away, too far for the fleet. Get closer, boss
+fr: Cible à {0} unités astronomiques. La flotte fait demi-tour à 2. Rapproche-toi, chef
+en: Target {0} astronomical units away. The fleet turns back at 2. Get closer, boss
+fr: . J'ai coché « Attaquer les structures »
+en: . I checked "Attack structures"
+fr: . J'ai coché l'attaque des relais
+en: . I checked attacking relays
+fr: La flotte attaque {0}
+en: The fleet attacks {0}
+fr: Évasion
+en: Escape
+fr: . Cap sur {0}
+en: . Heading for {0}
+fr: . Attention, {0} est sur la route
+en: . Careful, {0} is on the way
+fr: Évasion annulée
+en: Escape cancelled
+fr: . La flotte revient
+en: . The fleet is coming back
+
+# ---- 01h Recherche et graines.cs
+fr: Retour au cap précédent
+en: Back to the previous course
+fr: Je n'ai rien demandé
+en: I didn't ask anything
+fr: D'accord
+en: All right
+fr: Préciser ?produit= ou ?trouve=
+en: Add ?produit= or ?trouve=
+fr: Tu n'en produis nulle part
+en: You don't make it anywhere
+fr: Sur {0}
+en: On {0}
+fr: , {0} par minute
+en: , {0} per minute
+fr: , {0} en stock
+en: , {0} in stock
+fr: . Aussi sur {0}
+en: . Also on {0}
+fr: , à {0} mètres
+en: , {0} meters away
+fr: Aucune station n'en a
+en: No station has any
+fr: Ici même
+en: Right here
+fr: , station {0}
+en: , station {0}
+fr: , {0} dedans
+en: , {0} inside
+fr: Base principale : {0}
+en: Main base: {0}
+fr: , elle fabrique {0} sortes de bâtiments
+en: , it makes {0} kinds of buildings
+fr: {0} planètes avec des bâtiments. Les plus grosses : {1}
+en: {0} planets with buildings. The biggest: {1}
+fr: {0} planète avec des bâtiments. Les plus grosses : {1}
+en: {0} planet with buildings. The biggest: {1}
+fr: {0} ({1}) : {2} bâtiments
+en: {0} ({1}): {2} buildings
+fr: {0} kilomètres
+en: {0} kilometers
+fr: vers {0}, à {1}
+en: toward {0}, {1} away
+fr: . Elle se plantera dans {0}
+en: . It will land in {0}
+fr: , {0} en distorsion
+en: , {0} in warp
+fr: . Je ne vois que ce système. Il faudrait {0}
+en: . I can only see this system. You would need {0}
+fr: Aucune graine en vue
+en: No seed in sight
+fr: {0} graines en route. La plus proche va {1}
+en: {0} seeds on the way. The closest is heading {1}
+fr: Une graine {0}
+en: One seed {0}
+fr: . Je mets le cap dessus ?
+en: . Shall I set the course to it?
+fr: Graine {0}
+en: Seed {0}
+fr: Elle n'est plus là
+en: It is gone
+fr: Cap sur la graine annulé
+en: Course to the seed cancelled
+fr: Cap sur la graine
+en: Heading for the seed
+fr: . On y va ?
+en: . Shall we go?
+
+# ---- 01i Exploration.cs
+fr: l'exploration de l'univers niveau {0}
+en: Universe Exploration level {0}
+fr: géante gazeuse
+en: gas giant
+fr: océan
+en: ocean
+fr: {0} veines
+en: {0} veins
+fr: . {0} planètes cachées. Pour en voir plus, il faudrait {1}
+en: . {0} planets hidden. To see more, you would need {1}
+fr: J'étudie {0} planètes. Redemande dans une minute
+en: I'm studying {0} planets. Ask again in a minute
+fr: Aucune planète connue n'en a
+en: No known planet has any
+fr: {0}, à {1}
+en: {0}, {1} away
+fr: . {0} autres
+en: . {0} others
+fr: . {0} autre
+en: . {0} other
+fr: Tout ce qui est demandé tourne comme prévu
+en: Everything requested runs as planned
+fr: {0} : {1} du prévu, {2} sur {3} par minute
+en: {0}: {1} of plan, {2} out of {3} per minute
+fr: Purge arrêtée
+en: Purge stopped
+fr: Il faut être dans un système
+en: You need to be in a star system
+fr: La Nuée des ombres est désactivée dans cette partie
+en: The Dark Fog is turned off in this game
+fr: Système {0} déjà propre
+en: System {0} already clean
+fr: {0} niveau {1}
+en: {0} level {1}
+fr: {0} relais
+en: {0} relays
+fr: {0} planètes occupées
+en: {0} occupied planets
+fr: {0} planète occupée
+en: {0} occupied planet
+fr: Purge de {0}.
+en: Purge of {0}.
+fr: Elle est jeune : on commence par {0}
+en: It is young: we start with {0}
+fr: On commence par {0}
+en: We start with {0}
+fr: Il ne reste que des relais en vol
+en: Only relays in flight remain
+fr: {0} est trop forte pour l'instant.
+en: {0} is too strong for now.
+fr: On commence ici, {0} : {1}
+en: We start here, {0}: {1}
+fr: On commence par {0} : {1}
+en: We start with {0}: {1}
+fr: {0} bases
+en: {0} bases
+fr: {0} base
+en: {0} base
+
+# ---- 01j Balises.cs
+fr: numéro {0}
+en: number {0}
+fr: à droite
+en: on the right
+fr: à gauche
+en: on the left
+fr: droit devant
+en: straight ahead
+fr: devant, {0}
+en: ahead, {0}
+fr: derrière, {0}
+en: behind, {0}
+fr: derrière toi
+en: behind you
+fr: à {0} mètres
+en: {0} meters away
+fr: Tu n'as aucune balise holographique
+en: You don't have any holographic beacon
+fr: Je ne connais pas de balise de ce nom : {0}
+en: I don't know any beacon with that name: {0}
+fr: Balise {0}
+en: Beacon {0}
+fr: , sur {0}
+en: , on {0}
+fr: {0} balises.
+en: {0} beacons.
+fr: {0} balise.
+en: {0} beacon.
+fr: Sur {0} : {1}
+en: On {0}: {1}
+fr: . Attention, réglée pour attirer les relais : {0}
+en: . Careful, set to lure relays: {0}
+fr: Cette balise n'existe plus
+en: This beacon no longer exists
+fr: Je laisse tomber la balise
+en: I'm dropping the beacon
+fr: . Je te guide ?
+en: . Shall I guide you?
+fr: Cette station n'existe plus
+en: This station no longer exists
+fr: Je laisse tomber la station
+en: I'm dropping the station
+fr: Station {0}
+en: Station {0}
+
+# ---- 01l Touches.cs
+fr: Jarvis : parler (maintenir)
+en: Jarvis: talk (hold)
+fr: Jarvis : marche
+en: Jarvis: on
+fr: Jarvis : arrêt
+en: Jarvis: off
+
+# ---- 01n Trous.cs
+fr: Pose-toi sur la planète d'abord.
+en: Land on the planet first.
+fr: Aucun trou à reboucher sur {0}.
+en: No hole to fill on {0}.
+fr: {0} trous sur {1}.
+en: {0} holes on {1}.
+fr: {0} trou sur {1}.
+en: {0} hole on {1}.
+fr: Tu as {0} fondations et {1} de sable. Je rebouche ?
+en: You have {0} foundations and {1} soil pile. Shall I fill them?
+fr: Tu as quitté la planète. Rien n'est rebouché.
+en: You left the planet. Nothing was filled.
+fr: L'outil de terrassement du jeu n'est pas prêt. Rien n'est rebouché.
+en: The game's terraforming tool is not ready. Nothing was filled.
+fr: Coût : {0} fondations et {1} de sable.
+en: Cost: {0} foundations and {1} soil pile.
+fr: {0} trous rebouchés.
+en: {0} holes filled.
+fr: Trou rebouché.
+en: Hole filled.
+fr: {0} trous rebouchés sur {1}. Il manque des fondations ou du sable.
+en: {0} holes filled out of {1}. Not enough foundations or soil pile.
+
+# ---- 01p Options.cs
+fr: Attaques
+en: Attacks
+fr: Nuée des ombres
+en: Dark Fog
+fr: Filons épuisés
+en: Depleted veins
+fr: Vol
+en: Flight
+fr: Mécha
+en: Mecha
+fr: Rapports de combat
+en: Combat reports
+fr: Purge du système
+en: System purge
+fr: Balises
+en: Beacons
+fr: Volume de Jarvis
+en: Jarvis volume
+fr: Annonces
+en: Announcements
+fr: Essentielles
+en: Essential
+fr: Importantes
+en: Important
+fr: Toutes
+en: All
+fr: Types d'annonces
+en: Announcement types
+fr: Filon épuisé
+en: Depleted vein
+fr: Chaque filon
+en: Every vein
+fr: Quand une foreuse n'a plus rien à extraire
+en: When a mining machine has nothing left to extract
+fr: Quand ce minerai n'est plus exploité sur la planète
+en: When this ore is no longer mined on the planet
+fr: Ordres de combat à la voix
+en: Voice combat orders
+fr: Reprendre la dernière partie au lancement
+en: Resume the last game at launch
+fr: Je joue avec un casque
+en: I play with a headset
+fr: Réglages de la voix (nom, voix, langue, micro)
+en: Voice settings (name, voice, language, microphone)
+fr: Ouvrir
+en: Open
+fr: Changer ces touches
+en: Change these keys
+fr: Changer
+en: Change
+fr: Le jeu lit aussi ses annonces (Son > Volume de diffusion système) : mets-le à 0 pour ne pas les entendre deux fois.
+en: The game also reads its own announcements (Audio > System broadcast volume): set it to 0 so you don't hear them twice.
+fr: Casque
+en: Headset
+fr: Avec un casque, Jarvis entend ton « oui » ou ton « non » pendant qu'il pose sa question : plus besoin d'attendre le bip. Sans casque, ne coche pas : le micro l'entendrait parler, il pourrait se répondre à lui-même et tourner en boucle.
+en: With a headset, Jarvis hears your "yes" or "no" while he is asking his question: no need to wait for the beep. Without a headset, leave it unchecked: the microphone would hear him speak, he could answer himself and loop forever.
+fr: Annonces dites. Clic : les couper.
+en: Announcements on. Click: turn them off.
+fr: Annonces coupées. Clic : les remettre.
+en: Announcements off. Click: turn them back on.
+
+# ---- 01s Exploiter.cs
+fr: Aucune partie en cours.
+en: No game in progress.
+fr: Un chantier attend déjà ton accord. Dis « valide le chantier » ou « annule le chantier ».
+en: A construction is already waiting for your approval. Say "approve the construction" or "cancel the construction".
+fr: Planète vierge et liquide.
+en: Virgin ocean planet.
+fr: Planète vierge.
+en: Untouched planet.
+fr: {0} gisements sous l'eau.
+en: {0} deposits under water.
+fr: {0} gisements enterrés ou sous l'eau.
+en: {0} ore deposits buried or under water.
+fr: Il manque jusqu'à {0} fondations.
+en: Up to {0} foundations missing.
+fr: Il manque jusqu'à {0} blocs de terre.
+en: Up to {0} soil pile missing.
+fr: Je pose le socle de la base et je fais ressortir les filons ?
+en: Shall I lay the base foundation and raise the veins?
+fr: Je les fais ressortir ?
+en: Shall I bring them back up?
+fr: Impossible pour l'instant.
+en: Not possible right now.
+fr: Il manque {0} fondations.
+en: {0} foundations missing.
+fr: Il manque {0} blocs de terre.
+en: {0} soil pile missing.
+fr: Il manque {0} grandes foreuses dans le mécha.
+en: {0} advanced mining machines missing in the mecha.
+fr: Il manque {0} stations dans le mécha.
+en: {0} stations missing in the mecha.
+fr: Rien à poser.
+en: Nothing to place.
+fr: {0} grandes foreuses
+en: {0} advanced mining machines
+fr: {0} stations
+en: {0} stations
+fr: {0} échangeurs d'énergie
+en: {0} energy exchangers
+fr: {0} pompes à eau
+en: {0} water pumps
+fr: {0} centrales géothermiques
+en: {0} geothermal power stations
+fr: Je lance les drones ?
+en: Shall I send the drones?
+fr: Mise en production.
+en: Going into production.
+fr: Plus rien n'attend.
+en: Nothing is waiting anymore.
+fr: D'accord, j'ai tout retiré.
+en: All right, I removed everything.
+
+# ---- 01v Beton.cs
+fr: Aucun bétonnage en cours.
+en: No paving in progress.
+fr: Bétonnage arrêté.
+en: Paving stopped.
+fr: Le bétonnage est déjà en cours.
+en: Paving is already in progress.
+fr: {0} est déjà entièrement bétonnée.
+en: {0} is already fully paved.
+fr: {0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge.
+en: {0}: {1} cells to pave and {2} to repaint, production area in yellow, the rest in red.
+fr: {0} : {1} cases à bétonner et {2} à repeindre, toute la planète de la même couleur.
+en: {0}: {1} cells to pave and {2} to repaint, the whole planet in one color.
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations (stations, coffres de la planète et mécha) et {3} de sable.
+en: It takes {0} foundations and about {1} soil. You have {2} foundations (planet's stations, chests and mecha) and {3} soil.
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le mécha et {3} de sable.
+en: It takes {0} foundations and about {1} soil. You have {2} foundations in the mecha and {3} soil.
+fr: Je m'arrêterai quand il n'y en aura plus.
+en: I will stop when there is none left.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
+en: Warning: {0} % of the planet is under water. The paving will fill it in and the water pumps will stop.
+fr: Je bétonne ?
+en: Shall I pave?
+fr: Tu as quitté la planète. Rien n'est bétonné.
+en: You left the planet. Nothing is paved.
+fr: Bétonnage lancé. Je te préviens quand c'est fini.
+en: Paving started. I will tell you when it is done.
+fr: {0} fondations posées, {1} cases repeintes, {2} de sable.
+en: {0} foundations laid, {1} tiles repainted, {2} soil.
+fr: tu as quitté la planète
+en: you left the planet
+fr: il manque du sable
+en: not enough soil
+fr: il manque des fondations
+en: not enough foundations

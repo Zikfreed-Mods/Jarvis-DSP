@@ -1,0 +1,88 @@
+# Launcher texts (Jarvis Launcher.exe), in English. Translated with AI from French by a French speaker who does not speak English: corrections welcome.
+# This file is built INTO the launcher, which stays small. Voice and mod sentences (Phrases.txt, Réponses.txt) come with the installation.
+# {nom} = assistant name, {version}, {profil}, {langue}, {erreur} = values.
+
+[reglages]
+langue = en-US
+
+[textes]
+titre = {nom} — Launcher
+jouer = Play
+configurer = Set up {nom} (voice, microphone)
+parametres = Settings
+installer = Install {nom}
+mettre_a_jour = Update
+mode_emploi = How to use
+version = Launcher {version}
+installe = {nom} {version} installed ("{profil}" profile)
+pas_installe = {nom} is not installed yet.
+maj_dispo = New version available: {version}.
+langue_absente = Windows has no speech recognition for: {langue}. {nom} will not hear you in this language until it is added: add it in Windows Settings (Time & language > Language & region > your language > Options > Speech recognition).
+jeu_deja = The game is already running.
+jeu_introuvable = Dyson Sphere Program was not found in your Steam libraries.
+steam_introuvable = Steam was not found on this PC.
+jouer_pas_installe = Install {nom} first.
+fichiers_jeu = To load mods, I put two small files in the game folder (winhttp.dll and doorstop_config.ini), as r2modman does. Started from Steam, the game stays without mods. OK?
+jeu_lance = The game is starting with {nom}...
+voix_absente = The {nom} voice is not installed: click "Install" first.
+par_combat = Combat orders by voice
+par_accueil = Open the launcher when the game starts (unless you started it with "Play")
+par_reprendre = Resume the last game at launch (in 10 s)
+par_manuel = Open the command manual at each launch
+par_casque = I play with a headset ("yes" / "no" without waiting for the beep)
+par_casque_aide = With a headset, {nom} hears your "yes" or "no" while asking the question: no need to wait for the beep. Without a headset, leave it unchecked: the microphone would hear it speak, and it could answer itself.
+par_direct = The desktop shortcut starts the game directly (hold Shift: it opens this window)
+par_raccourci = Create the desktop shortcut
+par_raccourci_fait = "Jarvis DSP" shortcut created on the desktop.
+par_maj = Updates
+par_maj_lancement = Check for updates when this window opens (asks GitHub)
+ins_profil = Mod profile
+ins_nouveau = (new, created at installation)
+ins_jarvis = {nom} only
+ins_cortex = {nom} + Cortex (for an AI connected to the game, optional)
+ins_verifier = Check for updates
+ins_verif_en_cours = Looking on GitHub...
+ins_a_jour = You have the latest version: {version}.
+ins_nouvelle = New version: {version}.
+ins_page = Releases page on GitHub
+ins_limite = GitHub limits questions without an account (60 per hour for your Internet address): try again in an hour.
+ins_erreur = No answer: {erreur}
+ins_installer = Install
+ins_mettre_a_jour = Update
+ins_reinstaller = Reinstall
+ins_telecharge = Downloading...
+ins_bepinex = Creating the "Jarvis" profile: downloading BepInEx (the mod loader)...
+ins_cortex_absent = Cortex is not in this version: download it from the releases page.
+ins_jeu_ouvert = The game is running: the installation will happen when you close it.
+ins_ferme = The launcher closes for a few seconds to install, then comes back.
+ins_antivirus = Your antivirus may be suspicious: this program downloads files and replaces the mod's files. That is normal: it is not signed (signing is expensive). If a file disappears, look in the antivirus quarantine.
+ins_fini = Installation complete: {nom} {version}.
+ins_rate = The installation did not complete. The details open now ("Mise à jour.log").
+aide_r2modman = Download r2modman
+aide_versions = Releases page
+ok = OK
+
+[mode_emploi]
+WHAT YOU NEED
+• Windows 10 or 11, Dyson Sphere Program on Steam, and a microphone.
+• Windows speech recognition in your language: Windows Settings > Time & language > Language & region > your language > Options > Speech recognition.
+
+INSTALL
+1. Choose your language at the top of the window.
+2. Click "Install Jarvis". If there is no mod profile yet, the launcher creates one ("Jarvis"): it downloads BepInEx, the game's mod loader, from Thunderstore.
+3. Click "Play". The game starts with Jarvis. The first time, the launcher puts two small files in the game folder (winhttp.dll and doorstop_config.ini), as r2modman does: without them, no mod loads. Started from Steam, the game stays without mods.
+4. In Settings: "Create the desktop shortcut". Check "starts the game directly" to skip this window.
+
+UPDATE
+"Update" fetches the latest version and installs it. Nothing is checked on its own, unless you check the box in Settings.
+
+IF THE AUTOMATIC INSTALLATION FAILS
+1. Install r2modman (button below). In r2modman: choose Dyson Sphere Program, create a profile, install "BepInExPack" by xiaoye97 (Online tab).
+2. On the releases page (button below), download "Jarvis_Voice_DSP-<version>.zip" (not "Source code"), unzip it (right-click > Extract all), then double-click "Installer Jarvis.cmd".
+3. Start the game from r2modman with "Start modded".
+
+ANTIVIRUS
+The launcher and the voice are not signed (signing is expensive). Windows may show "Windows protected your PC": click "More info", then "Run anyway". If a file disappears, look in the antivirus quarantine.
+
+WHAT LEAVES YOUR PC
+Nothing while playing: speech recognition is Windows', offline. Only "Install", "Update" and "Check" go online (GitHub for Jarvis, Thunderstore for BepInEx). Jarvis never flies the mecha.

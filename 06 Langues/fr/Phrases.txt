@@ -1,0 +1,433 @@
+﻿# Phrases de la voix de Jarvis, en français : textes, commandes vocales, manuel, règles de lecture. Pour une autre langue : copier tout le dossier « fr » sous le code de la langue (« pt », « de »...) et traduire Phrases.txt et Réponses.txt.
+# {nom} est remplacé par le nom choisi pour l'assistant.
+
+[reglages]
+langue = fr-FR
+
+[textes]
+# Prononciations acceptées quand l'assistant s'appelle Jarvis
+reveil = Jarvis; Djarvis; Jarvisse; Djarvisse
+# Comment la voix dit « Jarvis » quand on remet ce nom
+prononce = Jarvissse
+en_ligne = {nom}, en ligne.
+# « onne » : sinon la voix lit « on » comme dans « on mange »
+dit_marche = {nom} {pause} onne.
+dit_arret = {nom} {pause} off.
+dit_volume = {nom}, volume à {n} pour cent.
+en_ligne_aide = Micro ouvert. Dis : {nom}, le filon / l'énergie / qu'est-ce qui bloque / combien de charbon / stop
+hors_ligne = {nom}, hors ligne. Micro coupé.
+hors_ligne_aide = Micro coupé. {nom} ne t'écoute plus.
+micro_coupe = Micro coupé.
+micro_coupe_aide = Micro coupé. {nom} ne t'écoute plus.
+micro_ouvert = Micro ouvert.
+micro_ouvert_aide = Micro ouvert. {nom} t'écoute.
+pas_de_reponse = Je n'arrive pas à joindre le jeu.
+sans_micro = {nom} ne peut pas écouter : micro ou reconnaissance vocale introuvable.
+deja = {nom} tourne déjà. Clic droit sur son icône près de l'horloge, puis « Réglage de la voix ».
+menu_pause = Pause (micro coupé)
+menu_reglage = Réglage de la voix...
+menu_annonces = Lire les annonces du jeu
+menu_manuel = Manuel des commandes
+menu_manuel_auto = Ouvrir le manuel à chaque lancement
+menu_quitter = Quitter
+manuel_titre = Les commandes de {nom}
+manuel_aide = Dis « {nom} » puis la phrase. En vert : un exemple. Clique sur une phrase pour voir les autres façons de la dire.
+manuel_chercher = Chercher une commande
+manuel_deplier = Tout déplier
+manuel_replier = Tout replier
+manuel_petit = Écrire plus petit
+manuel_grand = Écrire plus grand
+manuel_langue = Langue
+manuel_autres = Autres commandes
+
+# Annonces du jeu. {lieu} = planète ou étoile, {nom} = minerai. Après | : phrase sans lieu. Supprimer une ligne = ne pas la lire.
+annonce_9 = Alerte. Attaque au sol de la Nuée des ombres sur {lieu}. | Alerte. Attaque au sol de la Nuée des ombres.
+annonce_10 = Alerte. Attaque spatiale de la Nuée des ombres vers {lieu}. | Alerte. Attaque spatiale de la Nuée des ombres.
+annonce_11 = Un relais de la Nuée des ombres arrive sur {lieu}. | Un relais de la Nuée des ombres arrive.
+annonce_12 = Alerte. Le bouclier planétaire de {lieu} est tombé. | Alerte. Un bouclier planétaire est tombé.
+annonce_13 = Une graine de la Nuée des ombres approche de {lieu}. | Une graine de la Nuée des ombres est en route.
+annonce_17 = Un bâtiment a été détruit sur {lieu}. | Un bâtiment a été détruit.
+annonce_18 = Une base de la Nuée des ombres est détruite.
+annonce_19 = Noyau de ruche détruit.
+annonce_20 = Filon épuisé sur {lieu}. {nom}. | Filon épuisé. {nom}.
+annonce_21 = Puits de pétrole épuisé sur {lieu}. | Puits de pétrole épuisé.
+annonce_minerai = minerai
+
+# Copilote de vol. Plusieurs variantes possibles, séparées par ;; (tirées au hasard). Tu peux remplacer « distorsion » par « quantum ».
+# {lieu}, {temps}, {arrets} et {recharge} sont remplis par Jarvis.
+annonce_110 = Distorsion engagée. {lieu} dans {temps}. ;; Passage en distorsion. Cap sur {lieu}, {temps} estimées. ;; En distorsion vers {lieu}. Temps estimé : {temps}.
+annonce_111 = Distorsion engagée vers {lieu}. {temps} de vol. Arrêts prévus : {arrets}. Recharge : {recharge} au total. ;; Cap sur {lieu}, {temps} de vol. L'énergie ne suffira pas d'une traite. Arrêts : {arrets}, avec {recharge} de recharge.
+annonce_112 = Distorsion engagée. Aucune destination devant nous. ;; Distorsion engagée, sans destination.
+annonce_113 = Arrivée sur {lieu}. Sortie imminente.
+annonce_114 = Énergie vide. On va sortir.
+annonce_115 = Système {lieu}. | Espace profond.
+annonce_116 = Arrêt recharge. {recharge} avant de repartir vers {lieu}. ;; Sortie de distorsion. Il faut {recharge} de recharge pour continuer vers {lieu}.
+annonce_117 = Énergie suffisante. On peut repartir vers {lieu}. ;; Recharge terminée. Prêt pour la distorsion.
+annonce_118 = Distorsion engagée, mais l'énergie ne suffira pas pour {lieu}, et rien ne recharge le mécha. Mets du combustible.
+annonce_122 = Attention, {lieu} est sur notre route. Change de cap. ;; Danger sur la trajectoire : {lieu}. Fais un détour.
+annonce_123 = Danger, {lieu}. Dégage ! ;; {lieu}, vire de bord !
+annonce_124 = Sortie.
+# Petit saut dans un même système
+annonce_125 = Arrivée, {temps}.
+annonce_120 = Freine. ;; Arrivée. Freine.
+annonce_121 = {lieu} dans {temps}.
+annonce_130 = Le réacteur du mécha est vide. Pense à remettre du combustible. ;; Plus de combustible dans le mécha. Une petite recharge s'impose. ;; Réacteur à sec. Remets du combustible.
+annonce_131 = Combustible du mécha bientôt épuisé. Pense à faire le plein. ;; Réserve de combustible faible. Encore {temps} à pleine puissance.
+# Vagues de la Nuée des ombres venues de l'espace
+annonce_140 = Flotte ennemie en route vers {lieu}. Vaisseaux : {vaisseaux}. Arrivée dans {temps}. ;; Alerte. Une vague ennemie fonce sur {lieu}. Vaisseaux : {vaisseaux}. Contact dans {temps}.
+annonce_141 = Arrivée de la flotte ennemie dans {temps}. ;; Contact dans {temps}. ;; La flotte ennemie sera sur {lieu} dans {temps}.
+annonce_142 = La flotte ennemie est sur {lieu}. ;; Contact. Ils sont sur {lieu}.
+annonce_143 = La vague ennemie n'est pas arrivée jusqu'à {lieu}. Beau travail. ;; Menace écartée avant d'atteindre {lieu}.
+annonce_144 = L'attaque sur {lieu} est terminée.
+annonce_150 = Combat terminé. Rapport. {nom}. ;; Fin du combat. {nom}.
+annonce_151 = Trop loin. Rapproche-toi, chef.
+annonce_152 = Énergie basse. J'arrête l'attaque.
+annonce_153 = Plus aucune cible.
+annonce_154 = {vaisseaux} vaisseaux perdus.
+annonce_155 = {nom}
+annonce_156 = {nom}. On attaque quoi ?
+annonce_157 = Flotte à bord.
+annonce_158 = Flotte à bord. Saute !
+annonce_159 = On attaque quoi ?
+# Graines de la Nuée : seulement ce que tes recherches permettent de voir
+annonce_160 = Une graine part vers {lieu}. Arrivée dans {temps}.
+annonce_161 = Graine à portée. Feu !
+annonce_162 = Dépassée. Demi-tour.
+annonce_163 = Graine détruite. ;; Détruite. ;; Une de moins.
+annonce_171 = Elle file devant nous. Accélère.
+annonce_174 = Recentre la graine.
+annonce_173 = {temps}. Coupe au bip long.
+annonce_172 = Prochaine graine {nom}
+annonce_164 = Une graine s'est plantée à {lieu}. Jeune ruche.
+# Planètes et systèmes nettoyés
+annonce_165 = Plus de relais sur {lieu}, mais il reste {nombre} bases au sol.
+annonce_166 = {lieu} est nettoyée.
+annonce_167 = Plus rien sur les planètes. On affame {lieu}.
+annonce_168 = Système {lieu} entièrement nettoyé.
+annonce_175 = {lieu} : encore {nombre} à détruire. Je mets le cap ?
+annonce_176 = On continue ici : encore {nombre} à détruire.
+annonce_177 = Cible suivante : {lieu}, niveau {nombre}. Je mets le cap ?
+# Exploite la planète : quand les drones ont tout construit
+annonce_178 = Mise en production terminée.
+annonce_179 = Mise en production terminée. {nombre} sans courant : {lieu}.
+# Balises holographiques : sur la bonne planète, puis devant la balise (avec ton commentaire)
+annonce_169 = Balise {nom}.
+annonce_170 = Balise {nom}. On y est.
+annonce_180 = Station {nom}.
+annonce_181 = Station {nom}. On y est.
+annonce_182 = {lieu} est bétonnée : {nombre} fondations.
+annonce_183 = Bétonnage arrêté : {lieu}. {nombre} fondations posées.
+duree_s = secondes
+duree_min = minutes
+duree_h = heures
+# Vol et danger : coupent une annonce moins importante. Les annonces de vol trop vieilles sont jetées.
+annonces_urgentes = 113; 114; 119; 120; 123; 158; 161; 162; 171; 174
+# En plein combat, ces annonces attendent la fin (20 = filon épuisé, 21 = puits de pétrole épuisé)
+annonces_secondaires = 20; 21
+annonces_gardees = Pendant le combat :
+annonces_autres = Et {n} autres annonces.
+
+# Fenêtre de réglage
+reg_nom = Nom
+reg_voix = Voix
+reg_radio = Effet radio
+reg_ecouter = Écouter
+reg_intro = On fait connaissance
+reg_explique = Des phrases vont s'afficher, une par une. Attends le bip, puis lis la phrase à voix haute. Automatique : elles s'enchaînent. Sinon, clique sur Suivant à ton rythme. Aucun son n'est enregistré.
+reg_niveau = niveau de ton micro
+reg_demarrer = Démarrer
+reg_suivant = Suivant
+reg_auto_oui = Automatique : OUI
+reg_auto_non = Automatique : NON
+reg_pause = Pause
+reg_reprendre = Reprendre
+reg_en_pause = En pause. Prends ton temps.
+reg_prepare = Lis la phrase dans ta tête...
+reg_clique = Quand tu es prêt, clique sur Suivant.
+reg_parle = PARLE MAINTENANT
+reg_compris = Compris !
+reg_refaire = Pas compris, on la refera à la fin.
+reg_termine = Terminé.
+reg_sur = sur
+reg_parfait = Parfait, tout est compris !
+reg_rates = Clique sur Recommencer pour refaire seulement les phrases ratées.
+reg_recommencer = Recommencer
+reg_jouer = C'est bon, on joue
+reg_fermer = Tu peux fermer cette fenêtre et jouer.
+acc_configurer = Configurer {nom}
+reg_phrases = appel: ; filon: le filon; energie: l'énergie; goulots: qu'est-ce qui bloque; menace: la menace; recherche: la recherche; sphere: la sphère; objet: combien de charbon; objet: stock de processeur; stop: stop
+
+# Commandes suivies du nom d'un objet
+commandes_objets = objet; ou_produire; ou_trouver; ressource
+# Surnoms d'objets : « ce que tu dis|nom dans le jeu ». Ajoute les tiens.
+surnoms_objets = goutte jaune|Acide sulfurique; gouttes jaunes|Acide sulfurique; goutte bleue|Eau; moteur vert|Turbine électromagnétique; moteurs verts|Turbine électromagnétique
+
+# Tests automatiques
+test_objet = charbon
+test_lieu = Terre
+test_objets = Lingot de fer; Acier; Charbon; Minerai de titane; Processeur; Minerai de fer; Minerai de cuivre; Minerai de silice; Pierre; Pétrole brut; Pétrole raffiné; Hydrogène; Aimant; Bobine magnétique; Lingot de cuivre; Lingot de titane; Moteur; Moteur électrique; Engrenage; Verre; Prisme; Acide sulfurique; Graphène; Nanotube de carbone; Eau; Plastique; Cristal de titane; Cristal organique; Matière étrange; Turbine électromagnétique; Alliage de titane; Tube à particules; Propulseur amélioré; Accumulateur; Convertisseur de photons; Puce quantique; Verre titané; Lentille gravitationnelle; Module combustible; Filtre dimensionnel
+# Commandes suivies du nom d'une balise holographique (noms lus dans la partie, en plus de ceux-ci)
+commandes_balises = cap_balise; ou_balise; cap_balise_nom; ou_balise_nom
+noms_cap_balise = la plus proche|proche
+noms_ou_balise = la plus proche|proche
+noms_cap_balise_nom = la balise proche|proche
+noms_ou_balise_nom = la balise proche|proche
+# Noms acceptés après certaines commandes : « ce que tu dis|valeur » ; 1-60 = tous les nombres de 1 à 60.
+noms_cap_menace = la plus grave|pire; la plus urgente|pire; 1-60
+noms_flotte_attaque_ruche = alpha; bêta; gamma; delta; epsilon; zêta; êta; thêta; iota; kappa; lambda
+noms_flotte_noyau_ruche = alpha; bêta; gamma; delta; epsilon; zêta; êta; thêta; iota; kappa; lambda
+noms_flotte_scan_ruche = alpha; bêta; gamma; delta; epsilon; zêta; êta; thêta; iota; kappa; lambda
+noms_flotte_unite = A; B; C; D; E; F; G; H
+# Comment on prononce les 26 lettres, de A à Z (pour les étoiles comme NTR)
+lettres_dites = a; bé; cé; dé; e; effe; gé; ache; i; ji; ka; elle; emme; enne; o; pé; ku; erre; esse; té; u; vé; double vé; ixe; i grec; zède
+noms_cap_ruche = la plus proche|proche; alpha; bêta; gamma; delta; epsilon; zêta; êta; thêta; iota; kappa; lambda
+# 24 = touche de distorsion, 8 = petit saut au sol, 9 = décoller, 92 = combat, 44 = carte (numéros : commande /touches). Les autres noms viennent du jeu.
+noms_touche = la distorsion|24; passer en distorsion|24; entrer en distorsion|24; sauter en distorsion|24; le mode distorsion|24; le quantum|24; passer en quantum|24; le mode quantum|24; sauter|8; décoller|9; accélérer dans l'espace|22; le mode combat|92; passer en mode combat|92; la carte de la galaxie|44; la carte|44; les statistiques|38; la sphère de Dyson|46; les plans|87
+
+test_lieux = NTR J2159-14; NTR J2159-14 II; Dyson 1; Terre; Vénus; Mars; Mercure; Sirius; Sirius II; Sirius III; Sirius IV; Alpha du Centaure; Alpha du Centaure I; Véga; Véga II; Altaïr; Altaïr III; Bételgeuse; Kappa Virginis; Kappa Virginis II; Gamma Draconis IV
+test_leurres = Il faut annuler le rendez-vous; On attaque le repas; Lance la machine à laver; Quelle est la couleur de la touche; La flotte monte dans la cave; On part en vacances vers la mer; Mets la table s'il te plaît; Je vais sur la Terre chercher du fer; Tu viens manger ce soir; Attends je regarde la production; Il fait froid aujourd'hui; J'arrive dans cinq minutes; On manque de fer sur la planète; Regarde le filon là-bas; Je vais construire une autre usine
+
+# cle = chemin | nombre de lignes lues | phrases séparées par ;
+[commandes]
+filon = /filon?max=1 | 1 | le filon; ce filon; combien de temps pour ce filon; quand est-ce que ce filon sera vide
+goulots = /goulots?max=3 | 3 | les goulots; qu'est-ce qui bloque; quels sont les problèmes; qu'est-ce qui ne va pas
+energie = /energie | 1 | l'énergie; état de l'énergie; état du courant
+menace = /menace | 3 | la menace; la nuée des ombres; est-ce qu'on est attaqué
+recherche = /recherche | 2 | la recherche; où en est la recherche
+minerais = /minerais?max=2 | 2 | les minerais; quel filon sera vide en premier
+sphere = /sphere | 3 | la sphère; état de la sphère
+evolution = /evolution?max=1 | 6 | qu'est-ce qui a changé; lis le journal
+evolution_menace = /evolution?quoi=menace | 3 | comment évolue la menace; l'évolution de la menace
+evolution_energie = /evolution?quoi=energie | 3 | comment évolue l'énergie; l'évolution de l'énergie
+objet = /objet?nom= | 2 | combien de; combien d'; production de; stock de
+ou_produire = /ou?produit= | 1 | où je produis; où je produis des; où je produis du; où je produis de la; où est-ce que je produis des; où est-ce que je produis du; où sont produits les; où sont produites les; où sont fabriqués les; où sont fabriquées les; où je fabrique des; où je fabrique du; où je fabrique de la; où est produit le; où est produite la
+ou_trouver = /ou?trouve= | 1 | où trouver; où trouver des; où trouver du; où trouver de la; où est-ce qu'il y a des; où est-ce qu'il y a du; où est-ce qu'il y a de la; dans quelle station il y a des; dans quelle station il y a du; dans quelle station il y a de la; quelle station a des; quelle station a du; quelle station a de la; où je trouve des; où je trouve du; où je trouve de la
+ressource = /ressource?nom= | 1 | cherche une planète qui a du; cherche une planète qui a de la; cherche une planète qui a des; cherche une planète avec du; cherche une planète avec de la; cherche une planète qui produit du
+prevu = /prevu | 3 | prévu contre réel; est-ce que je produis assez
+oui = /oui | 1 | oui; oui vas-y; oui s'il te plaît
+non = /non | 1 | non; non merci; non laisse tomber
+mes_planetes = /mesplanetes | 1 | mes planètes; quelles sont mes planètes; liste de mes planètes
+ou_base = /mesplanetes?base=1 | 1 | où est ma base principale; où est la base principale
+cap_base = /itineraire?base=1 | 1 | itinéraire vers la base principale; cap sur la base principale; retour à la base principale
+graines = /graines | 1 | rapport sur les graines; les graines; des graines en vue
+cap_graine = /graines?cap=1 | 1 | cap sur la graine; cap sur une graine; cap vers la graine; cap vers une graine; itinéraire vers la graine; mets le cap sur la graine; mets le cap vers une graine
+itineraire = /itineraire?vers= | 1 | itinéraire vers; itinéraire vers la planète; mets-moi l'itinéraire vers; mets-moi l'itinéraire vers la planète; itinéraire vers la; itinéraire sur; mets le cap sur; cap sur; cap sur la
+mes_balises = /balises | 1 | mes balises; quelles sont mes balises; liste de mes balises
+cap_balise = /itineraire?balise= | 1 | itinéraire balise; itinéraire sur balise; itinéraire sur la balise; itinéraire vers la balise; cap sur la balise; mets le cap sur la balise
+ou_balise = /balises?ou= | 1 | où est la balise
+# Le mot « balise » sous-entendu : « itinéraire sur munitions »
+cap_balise_nom = /itineraire?balise= | 1 | itinéraire sur; itinéraire vers; itinéraire; cap sur; mets le cap sur
+ou_balise_nom = /balises?ou= | 1 | où est; où sont les
+balise_visee = /balises?ou=visee | 1 | où est ma balise
+annule_itineraire = /itineraire?annule=1 | 1 | annule l'itinéraire; efface l'itinéraire
+annuler = /annuler | 1 | annule; annule ça; annule la dernière commande
+cap_menace = /itineraire?menace= | 1 | cap sur la menace; cap vers la menace; mets le cap sur la menace; mets le cap vers la menace; itinéraire vers la menace
+cap_pire = /itineraire?menace=pire | 1 | cap sur la menace; mets le cap sur la menace; cap vers la menace
+defense = /defense | 1 | défense de la planète; défense de la base; état des défenses; comment va la défense
+cap_ruche = /itineraire?ruche= | 1 | cap sur la ruche; mets le cap sur la ruche; itinéraire vers la ruche
+cap_dernier = /itineraire?dernier=1 | 1 | retour à la dernière planète; cap sur la dernière planète; itinéraire vers la dernière planète
+cap_devant = /itineraire?devant=1 | 1 | itinéraire droit devant; mets-moi un itinéraire droit devant moi; cap droit devant
+touche = /touche?id= | 1 | quelle est la touche pour; quelle touche pour; c'est quoi la touche pour; rappelle-moi la touche pour
+combat = /combat?ordre=mode | 1 | mode combat; volet d'attaque; passe en mode combat
+combat_fin = /combat?ordre=quitter | 1 | fin du combat; quitte le mode combat
+flotte = /combat?ordre=lancer | 1 | lance la flotte; sors la flotte; sors les vaisseaux; envoie la flotte; envoie les vaisseaux
+flotte_toutes = /combat?ordre=lancer&unites=toutes | 1 | lance toutes les flottes; sors toute la flotte; lance toute la flotte; sors toutes les flottes; lance toutes les unités; sors tous les vaisseaux
+flotte_deux = /combat?ordre=lancer&unites=deux | 1 | sors les deux flottes; lance les deux flottes
+flotte_spatiale = /combat?ordre=lancer&unites=spatiale | 1 | lance la flotte spatiale; sors la flotte spatiale; sors la flotte spatiale sur la planète
+flotte_attaque_ruche = /combat?ordre=attaquer&ruche= | 1 | attaque la ruche; engage la ruche; explose la ruche; détruis la ruche
+flotte_noyau = /combat?ordre=attaquer&cible=noyau | 1 | attaque le noyau; explose le noyau; détruis le noyau; concentre-toi sur le noyau
+flotte_noyau_ruche = /combat?ordre=attaquer&cible=noyau&ruche= | 1 | attaque le noyau de la ruche
+flotte_noyau_seul = /combat?ordre=attaquer&cible=noyau&lieu=espace | 1 | attaque le noyau de la ruche; détruis le noyau de la ruche
+flotte_usines = /combat?ordre=attaquer&cible=usines | 1 | attaque les usines; détruis les usines; explose les usines
+flotte_tourelles = /combat?ordre=attaquer&cible=tourelles | 1 | attaque les tourelles; détruis les tourelles; explose les tourelles
+flotte_recepteurs = /combat?ordre=attaquer&cible=recepteurs | 1 | attaque les récepteurs; détruis les récepteurs; explose les récepteurs; coupe leur énergie
+flotte_ponts = /combat?ordre=attaquer&cible=ponts | 1 | attaque les ponts; détruis les ponts; coupe les ponts
+flotte_boucliers = /combat?ordre=attaquer&cible=boucliers | 1 | attaque les boucliers; détruis les boucliers
+flotte_ennemis = /combat?ordre=attaquer&cible=flotte | 1 | détruis la flotte ennemie; attaque la flotte ennemie; attaque la flotte; attaque les vaisseaux; détruis la flotte; attaque leurs vaisseaux
+flotte_scan = /combat?ordre=scan | 1 | scanne la ruche; plan de bataille; plan de bataille pour la ruche
+flotte_scan_ruche = /combat?ordre=scan&ruche= | 1 | scanne la ruche; plan de bataille pour la ruche
+flotte_scan_sol = /combat?ordre=scan&lieu=sol | 1 | scanne les bases; scanne la planète; plan de bataille pour les bases
+flotte_reserves = /combat?ordre=reserves | 1 | réserves de la ruche; quelles sont les réserves de la ruche
+purge = /purge | 1 | purge du système; purge le système; nettoie le système
+purge_ruche = /purge?depart=ruche | 1 | commence par la ruche; purge en commençant par la ruche
+purge_planetes = /purge?depart=planetes | 1 | commence par les planètes; purge en commençant par les planètes
+purge_fin = /purge?fin=1 | 1 | arrête la purge; fin de la purge
+reboucher = /reboucher | 1 | rebouche les trous; bouche les trous; remplis les trous
+exploiter = /exploiter?voix=1 | 1 | exploite la planète; exploite cette planète; mets la planète en exploitation
+exploiter_auto = /exploiter?voix=1&auto=1 | 1 | exploitation automatique; exploitation auto; exploite la planète auto; exploite la planète en automatique; exploite la planète en mode automatique; exploite cette planète en automatique
+betonner = /betonner | 1 | bétonne la planète; bétonne toute la planète; mets des fondations partout
+betonner_fin = /betonner?fin=1 | 1 | arrête le bétonnage; stoppe le bétonnage
+chantier_valider = /exploiter?voix=1&valider=1 | 1 | valide le chantier; construis le chantier
+chantier_annuler = /exploiter?voix=1&annuler=1 | 1 | annule le chantier; retire le chantier
+flotte_evasion = /combat?ordre=evasion | 1 | manœuvre d'évasion; lance une manœuvre d'évasion
+flotte_bases = /combat?ordre=attaquer&cible=bases | 1 | attaque les bases; attaque la base; explose les bases; détruis les bases
+flotte_relais = /combat?ordre=attaquer&cible=relais | 1 | attaque les relais; sors la flotte spatiale et attaque les relais; attaque le relais; explose les relais; détruis les relais
+flotte_graine = /combat?ordre=attaquer&cible=graine | 1 | attaque la graine; attaque une graine; détruis la graine; explose la graine
+flotte_moitie = /combat?ordre=lancer&unites=moitie | 1 | lance la moitié des flottes; lance la moitié des unités; sors la moitié des vaisseaux
+flotte_unite = /combat?ordre=lancer&unites= | 1 | lance l'unité; sors l'unité
+rapport = /combat?ordre=rapport | 1 | rapport de combat; fais-moi un rapport de combat; rapport de bataille
+flotte_pertes = /combat?ordre=pertes | 1 | rapport de pertes; rapport des pertes; combien de pertes
+flotte_etat = /combat?ordre=etat | 1 | état de la flotte; où en est la flotte
+flotte_attaque = /combat?ordre=attaquer | 1 | attaque la ruche; engage la ruche; explose la ruche; détruis la ruche; envoie la flotte sur la ruche; flotte à l'attaque
+flotte_proche = /combat?ordre=attaquer&cible=proche | 1 | attaque
+flotte_retour = /combat?ordre=rappeler | 1 | rappelle la flotte; rappelle les vaisseaux; la flotte avec moi
+flotte_rentre = /combat?ordre=rentrer | 1 | rentre la flotte; rentre les vaisseaux; range la flotte; flotte au hangar
+arrivee = /itineraire | 1 | on arrive quand; quand est-ce qu'on arrive; temps d'arrivée; combien de temps avant l'arrivée
+stop = | 0 | stop; silence; tais-toi
+# Pause à la voix : il n'attend plus que « Jarvis, réveille-toi » (pratique pour parler à quelqu'un d'autre). Les alertes du jeu restent dites.
+veille = | 0 | pause; mets-toi en pause; mets-toi en veille
+fin_veille = | 0 | réveille-toi; reprends; reprends l'écoute
+manuel = | 0 | ouvre le manuel; ouvre le manuel des commandes; montre-moi les commandes
+reglages = | 0 | réglages; ouvre les réglages; réglage de la voix
+
+# Manuel (page « 11 Manuel.html », refaite à chaque lancement).
+# theme = bloc à déplier ; colonne = une colonne de ce bloc ; note = remarque ; <commande> = explication | exemple pour les commandes qui attendent un nom.
+[manuel]
+theme = Parler à Jarvis
+note = Boutons de départ : souris « précédent » maintenu = parler sans dire {nom} ; souris « suivant » = arrêt, puis marche. À changer dans le jeu : Options, page des touches, tout en bas.
+note = À l'arrêt, le bouton « parler » marche quand même : il n'écoute alors que quand tu appuies.
+colonne = Pause et marche
+veille = Il n'écoute plus les ordres. Les alertes du jeu restent dites.
+fin_veille = Il écoute de nouveau.
+stop = Il se tait tout de suite.
+colonne = Répondre et corriger
+oui = Répondre à sa question, sans redire son nom.
+non = Refuser sa proposition.
+annuler = Défait le dernier ordre. Pendant qu'il lit une information, le fait taire.
+colonne = Aide
+manuel = Ouvre cette page.
+reglages = Ouvre la fenêtre de réglage : voix, langue, ordres de combat.
+touche = Rappelle une touche du clavier. | la distorsion
+
+theme = Vol et itinéraires
+note = Distorsion vers une graine : trois bips courts, puis un bip long. Coupe sur le bip long.
+colonne = Aller quelque part
+itineraire = Pose le repère du jeu sur une planète ou une étoile. C'est toi qui pilotes. | Dyson 1
+cap_devant = Vise ce qui est droit devant toi.
+cap_dernier = Cap sur la dernière planète où tu étais posé.
+cap_base = Cap sur ta planète principale.
+colonne = Pendant le vol
+arrivee = Temps de vol restant.
+annule_itineraire = Enlève le repère.
+colonne = Viser l'ennemi
+cap_menace = Cap sur une base au sol, par son numéro. | 8
+cap_pire = Cap sur la base ou la ruche la plus menaçante.
+cap_ruche = Cap sur une ruche, par sa lettre. | alpha
+cap_graine = Cap sur la graine repérée.
+
+theme = Combat
+colonne = Avant le combat
+menace = Ruches et bases les plus menaçantes.
+evolution_menace = Si la menace monte ou descend.
+graines = Graines de la Nuée des ombres en route.
+flotte_scan = Compte ce qu'il y a dans la ruche du système, puis demande quoi attaquer.
+flotte_scan_ruche = La même chose pour une ruche précise. | alpha
+flotte_scan_sol = Compte ce qui reste debout dans les bases de la planète.
+flotte_reserves = Matière et énergie de la ruche.
+defense = Tourelles, munitions, bouclier et bases de la planète où tu es.
+combat = Passe en mode combat.
+combat_fin = Quitte le mode combat.
+colonne = Pendant : la flotte
+flotte =
+flotte_toutes = Sort toutes les unités.
+flotte_moitie = Sort la moitié des unités.
+flotte_deux = Sort la flotte au sol et la flotte spatiale.
+flotte_spatiale = Sort seulement la flotte spatiale.
+flotte_unite = Sort une seule unité, par sa lettre. | B
+flotte_retour = La flotte revient près de toi.
+flotte_rentre = La flotte rentre à bord.
+flotte_evasion = Rappelle la flotte, la rentre, et vise la dernière planète où tu étais posé. Il te dit quand tout est à bord.
+flotte_etat = Où en est la flotte.
+colonne = Pendant : les cibles
+flotte_attaque = Celle du système.
+flotte_proche = La graine suivie si elle est à portée, sinon la ruche.
+flotte_attaque_ruche = Une ruche précise. | alpha
+flotte_noyau =
+flotte_noyau_ruche = D'une ruche précise. | alpha
+flotte_noyau_seul = Même depuis le sol.
+flotte_usines = Celles qui fabriquent les vaisseaux.
+flotte_tourelles =
+flotte_recepteurs = Ils donnent l'énergie à la ruche.
+flotte_ponts = Ils relient les morceaux de la ruche.
+flotte_boucliers = Ceux des bases au sol.
+flotte_ennemis =
+flotte_bases = Celles au sol.
+flotte_relais = Ceux au-dessus de la planète.
+flotte_graine = Quand elle est à moins de 2 unités astronomiques.
+colonne = Après le combat
+rapport = Ce qui est détruit et ce qui reste.
+flotte_pertes = Tes vaisseaux perdus.
+purge = Nettoie tout le système : dit par où commencer (une jeune ruche d'abord, ou la planète où tu es), met le cap sur « oui », puis propose la cible suivante.
+purge_ruche = Purge, en commençant par la ruche.
+purge_planetes = Purge, en commençant par les planètes.
+purge_fin = Arrête de proposer les cibles.
+reboucher = Comble d'un coup les trous des bases rasées de la planète où tu es, après « oui ». Coûte des fondations et du sable de ton inventaire.
+
+theme = Usine et planètes
+colonne = Production
+goulots = Ce qui bloque le plus ton usine.
+prevu = Compare la production prévue et la vraie.
+objet = Stock et production d'un objet. | plaque de fer
+ou_produire = Planètes où tu fabriques un objet. | graphène
+ou_trouver = Station la plus proche qui en a. | graphène
+colonne = Énergie et recherche
+energie = État du courant.
+evolution_energie = Si le courant s'améliore ou non.
+recherche = Recherche en cours.
+sphere = État de ta sphère de Dyson.
+evolution = Ce qui a changé ces dernières heures.
+colonne = Planètes et filons
+mes_planetes = Liste de tes planètes.
+ou_base = Où est ta base principale.
+ressource = Cherche une planète qui a un minerai ou un gaz. | titane
+filon = Temps restant du filon le plus proche de toi.
+minerais = Filons qui seront vides en premier.
+exploiter = Exploite la planète où tu es, en fantômes : géothermie, fondations pour faire ressortir les filons enterrés (1er « oui »), grandes foreuses, stations, courant. 2e « oui » : les drones construisent ; « non » : tout est retiré.
+exploiter_auto = Exploite la planète sans questions, comme si tu disais deux fois « oui » : fondations, fantômes, puis les drones construisent tout de suite.
+betonner = Fondations sur toute la planète où tu es, de la couleur et du motif choisis dans l'outil de fondations du mécha. Les fondations d'une autre couleur sont repeintes, gratuitement. Dit le coût, puis attend « oui ». Fondations prises dans le mécha. S'il en manque, fait ce qu'il peut : relance plus tard, il reprend la suite.
+betonner_fin = Arrête le bétonnage en cours.
+chantier_valider = Lance les drones sur le chantier en attente, après les 40 s du « oui ».
+chantier_annuler = Retire les fantômes du chantier en attente et libère les drones.
+colonne = Balises
+mes_balises = Liste de tes balises holographiques.
+cap_balise = Cap sur une balise, par son nom. | A
+cap_balise_nom = Pareil, sans dire « balise ». | munitions
+ou_balise = Direction et distance d'une balise. | A
+ou_balise_nom = Pareil, sans dire « balise ». | munitions
+balise_visee = Où est la balise que tu suis.
+
+
+# motif (expression régulière) => remplacement ; _ = espace
+[lecture]
+([\p{L}\d]) VIII\b => $1_huit
+([\p{L}\d]) VII\b => $1_sept
+([\p{L}\d]) VI\b => $1_six
+([\p{L}\d]) IV\b => $1_quatre
+([\p{L}\d]) V\b => $1_cinq
+([\p{L}\d]) III\b => $1_trois
+([\p{L}\d]) II\b => $1_deux
+([\p{L}\d]) I\b => $1_un
+(?i)\bcaps ?lock\b => Verrouillage_majuscule
+(?i)\bspace\b => Espace
+(?i)\bshift\b => Majuscule
+(?i)\bctrl\b => Contrôle
+(?i)\besc(ape)?\b => Échap
+(\w) \+ (\w) => $1_plus_$2
+(\d)k\b => $1_mille
+(\d)M\b => $1_millions
+(\d)G\b => $1_milliards
+>100 h => plus_de_cent_heures
+(\d) h\b => $1_heures
+(\d) min\b => $1_minutes
+/min\b => _par_minute
+\bréf\b => référence
+\s*MW\b => _mégawatts
+\s*GW\b => _gigawatts
+\s*TW\b => _térawatts
+\s*kW\b => _kilowatts
+(\d) m\b => $1_mètres
+\s+/\s+ => _sur_
+(\d)/(\d) => $1_sur_$2
+\s*->\s*(\d) => _à_$1
+\s*->\s* => ,_
+[«»()] => ,_

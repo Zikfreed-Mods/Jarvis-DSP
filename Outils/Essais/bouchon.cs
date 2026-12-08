@@ -1,0 +1,1 @@
+namespace JarvisDSP { static class Rapport { public static string N(double x){ return System.Math.Round(x,1).ToString(); } } }

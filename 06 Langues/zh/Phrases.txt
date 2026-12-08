@@ -1,0 +1,425 @@
+﻿# Jarvis 语音的语句（简体中文）：文字、语音命令、手册、朗读规则。由不会中文的法语使用者借助 AI 从法语翻译，欢迎指正。要添加其他语言：将整个文件夹复制为该语言代码（如 “pt”、“de”）并翻译 Phrases.txt 和 Réponses.txt。
+# “=”前面的词和以“/”开头的路径请保持原样。{nom} 会替换为助手的名字。
+
+[reglages]
+langue = zh-CN
+
+[textes]
+# 助手名为 Jarvis 时可接受的叫法，以及语音如何念这个名字
+reveil = 贾维斯; Jarvis
+prononce = 贾维斯
+en_ligne = {nom}已上线。
+dit_marche = {nom}已开启。
+dit_arret = {nom}已关闭。
+dit_volume = {nom}，音量百分之{n}。
+en_ligne_aide = 麦克风已开启。请说：{nom}，这个矿脉 / 电力情况 / 哪里堵住了 / 查询煤矿 / 停
+hors_ligne = {nom}已下线。麦克风已关闭。
+hors_ligne_aide = 麦克风已关闭。{nom}不再聆听。
+micro_coupe = 麦克风已关闭。
+micro_coupe_aide = 麦克风已关闭。{nom}不再聆听。
+micro_ouvert = 麦克风已开启。
+micro_ouvert_aide = 麦克风已开启。{nom}正在聆听。
+pas_de_reponse = 无法连接到游戏。
+sans_micro = {nom}无法聆听：找不到麦克风或语音识别。
+deja = {nom}已在运行。请右键点击时钟旁的图标，然后选择“语音设置”。
+menu_pause = 暂停（关闭麦克风）
+menu_reglage = 语音设置...
+menu_annonces = 朗读游戏播报
+menu_manuel = 指令手册
+menu_manuel_auto = 每次启动时打开手册
+menu_quitter = 退出
+manuel_titre = {nom} 的指令
+manuel_aide = 先说“{nom}”，再说指令。绿色部分是示例。点击指令可查看其他说法。
+manuel_chercher = 搜索指令
+manuel_deplier = 全部展开
+manuel_replier = 全部收起
+manuel_petit = 缩小文字
+manuel_grand = 放大文字
+manuel_langue = 语言
+manuel_autres = 其他指令
+
+# 游戏播报。{lieu} = 行星或恒星，{nom} = 矿物。| 之后是没有地点时的说法。删除一行 = 不朗读。
+annonce_9 = 警报。黑雾正在从地面进攻{lieu}。 | 警报。黑雾正在从地面进攻。
+annonce_10 = 警报。黑雾正在从太空进攻{lieu}。 | 警报。黑雾正在从太空进攻。
+annonce_11 = 一座黑雾中继站正飞向{lieu}。 | 一座黑雾中继站正在飞来。
+annonce_12 = 警报。{lieu}的行星护盾已失效。 | 警报。一个行星护盾已失效。
+annonce_13 = 一颗黑雾火种正在接近{lieu}。 | 一颗黑雾火种正在途中。
+annonce_17 = {lieu}上有建筑被摧毁。 | 有建筑被摧毁。
+annonce_18 = 一个黑雾基地已被摧毁。
+annonce_19 = 巢穴核心已被摧毁。
+annonce_20 = {lieu}的矿脉已枯竭。{nom}。 | 矿脉已枯竭。{nom}。
+annonce_21 = {lieu}的油井已枯竭。 | 油井已枯竭。
+annonce_minerai = 矿物
+
+# 飞行副驾驶。可以有多种说法，用 ;; 分隔（随机选择）。
+# {lieu}、{temps}、{arrets} 和 {recharge} 由 Jarvis 填写。
+annonce_110 = 曲速已启动。{temps}后到达{lieu}。 ;; 进入曲速。航向{lieu}，预计{temps}。 ;; 正以曲速飞往{lieu}。预计时间：{temps}。
+annonce_111 = 曲速已启动，飞往{lieu}。航程{temps}。计划停靠：{arrets}次。充能共需{recharge}。 ;; 航向{lieu}，航程{temps}。能量不足以一次飞完。停靠：{arrets}次，充能{recharge}。
+annonce_112 = 曲速已启动。前方没有目的地。 ;; 曲速已启动，没有目的地。
+annonce_113 = 即将到达{lieu}，准备脱离曲速。
+annonce_114 = 能量耗尽。即将脱离曲速。
+annonce_115 = {lieu}恒星系。 | 深空。
+annonce_116 = 停靠充能。{recharge}后继续飞往{lieu}。 ;; 已脱离曲速。需要充能{recharge}才能继续飞往{lieu}。
+annonce_117 = 能量充足。可以继续飞往{lieu}。 ;; 充能完成。可以启动曲速。
+annonce_118 = 曲速已启动，但能量不够飞到{lieu}，而且机甲没有在充能。请添加燃料。
+annonce_122 = 注意，{lieu}在航线上。请改变航向。 ;; 航线上有危险：{lieu}。请绕行。
+annonce_123 = 危险，{lieu}。快离开！ ;; {lieu}，快转向！
+annonce_124 = 已脱离。
+# 同一恒星系内的短途飞行
+annonce_125 = {temps}后到达。
+annonce_120 = 减速。 ;; 即将到达。减速。
+annonce_121 = {temps}后到达{lieu}。
+annonce_130 = 机甲反应堆已空。记得添加燃料。 ;; 机甲没有燃料了。该补充了。 ;; 反应堆已空。请添加燃料。
+annonce_131 = 机甲燃料即将耗尽。记得补充。 ;; 燃料储备不足。全功率下还能维持{temps}。
+# 来自太空的黑雾攻势
+annonce_140 = 敌方舰队正飞往{lieu}。舰船：{vaisseaux}。{temps}后到达。 ;; 警报。敌方攻势正冲向{lieu}。舰船：{vaisseaux}。{temps}后接触。
+annonce_141 = 敌方舰队{temps}后到达。 ;; {temps}后接触。 ;; 敌方舰队{temps}后到达{lieu}。
+annonce_142 = 敌方舰队已到达{lieu}。 ;; 接触。他们已到达{lieu}。
+annonce_143 = 敌方攻势没能到达{lieu}。干得漂亮。 ;; 威胁在到达{lieu}之前已被解除。
+annonce_144 = 对{lieu}的进攻已结束。
+annonce_150 = 战斗结束。报告。{nom}。 ;; 战斗结束。{nom}。
+annonce_151 = 太远了。请靠近一些，长官。
+annonce_152 = 能量不足。停止进攻。
+annonce_153 = 没有目标了。
+annonce_154 = 损失{vaisseaux}艘舰船。
+annonce_155 = {nom}
+annonce_156 = {nom}。攻击什么？
+annonce_157 = 舰队已返回。
+annonce_158 = 舰队已返回。跃迁！
+annonce_159 = 攻击什么？
+# 黑雾火种：只播报你的科技允许看到的内容
+annonce_160 = 一颗火种正飞往{lieu}。{temps}后到达。
+annonce_161 = 火种已进入射程。开火！
+annonce_162 = 飞过头了。掉头。
+annonce_163 = 火种已摧毁。 ;; 已摧毁。 ;; 又少一颗。
+annonce_171 = 它在我们前面逃跑。请加速。
+annonce_174 = 请重新对准火种。
+annonce_173 = {temps}。听到长音时关闭曲速。
+annonce_172 = 下一颗火种{nom}
+annonce_164 = 一颗火种已在{lieu}落定。新生巢穴。
+# 已清理的行星和恒星系
+annonce_165 = {lieu}上已没有中继站，但还剩{nombre}个地面基地。
+annonce_166 = {lieu}已清理完毕。
+annonce_167 = 行星上已经没有敌人。正在断绝{lieu}的补给。
+annonce_168 = {lieu}恒星系已完全清理。
+annonce_175 = {lieu}：还有{nombre}个目标。要设定航线吗？
+annonce_176 = 继续在这里清剿：还有{nombre}个目标。
+annonce_177 = 下一个目标：{lieu}，等级{nombre}。要设定航线吗？
+# 开发行星：无人机全部建造完成时
+annonce_178 = 已全部投入生产。
+annonce_179 = 已全部投入生产。{nombre} 个没有电力：{lieu}。
+# 全息信标：到达所在行星时，然后到达信标前时（附上你的备注）
+annonce_169 = 信标{nom}。
+annonce_170 = 信标{nom}。我们到了。
+annonce_180 = 物流站{nom}。
+annonce_181 = 物流站{nom}。我们到了。
+annonce_182 = {lieu}已铺满地基：{nombre} 个地基。
+annonce_183 = 地基铺设已停止：{lieu}。已铺 {nombre} 个地基。
+duree_s = 秒
+duree_min = 分钟
+duree_h = 小时
+# 飞行和危险：会打断不太重要的播报。
+annonces_urgentes = 113; 114; 119; 120; 123; 158; 161; 162; 171; 174
+# 激战中，这些播报会等到战斗结束（20 = 矿脉枯竭，21 = 油井枯竭）
+annonces_secondaires = 20; 21
+annonces_gardees = 战斗期间：
+annonces_autres = 还有{n}条其他播报。
+
+# 设置窗口
+reg_nom = 名字
+reg_voix = 语音
+reg_radio = 无线电效果
+reg_ecouter = 试听
+reg_intro = 我们来认识一下
+reg_explique = 语句会逐条显示。等待提示音，然后大声读出语句。自动：语句会连续出现。否则请按自己的节奏点击“下一句”。不会录制任何声音。
+reg_niveau = 麦克风音量
+reg_demarrer = 开始
+reg_suivant = 下一句
+reg_auto_oui = 自动：开
+reg_auto_non = 自动：关
+reg_pause = 暂停
+reg_reprendre = 继续
+reg_en_pause = 已暂停。慢慢来。
+reg_prepare = 先在心里读一遍...
+reg_clique = 准备好后，点击“下一句”。
+reg_parle = 请说话
+reg_compris = 听懂了！
+reg_refaire = 没听懂，最后会再试一次。
+reg_termine = 完成。
+reg_sur = /
+reg_parfait = 太好了，全部听懂了！
+reg_rates = 点击“重试”，只重做没听懂的语句。
+reg_recommencer = 重试
+reg_jouer = 好了，开始游戏
+reg_fermer = 你可以关闭此窗口，开始游戏。
+acc_configurer = 设置 {nom}
+reg_phrases = appel: ; filon: 这个矿脉; energie: 电力情况; goulots: 哪里堵住了; menace: 威胁情况; recherche: 研究进度; sphere: 戴森球情况; objet: 查询煤矿; objet: 库存处理器; stop: 停
+
+# 后面跟物品名称的指令
+commandes_objets = objet; ou_produire; ou_trouver; ressource
+# 物品的别名：“你的说法|游戏中的名称”。可以自行添加。
+surnoms_objets = 黄水滴|硫酸; 蓝水滴|水; 绿马达|电磁涡轮
+
+# 自动测试
+test_objet = 煤矿
+test_lieu = 地球
+test_objets = 铁块; 钢材; 煤矿; 钛石; 处理器; 铁矿; 铜矿; 硅石; 石矿; 原油; 精炼油; 氢; 磁铁; 磁线圈; 铜块; 钛块; 动力引擎; 电动机; 齿轮; 玻璃; 棱镜; 硫酸; 石墨烯; 碳纳米管; 水; 塑料; 钛晶石; 有机晶体; 奇异物质; 电磁涡轮; 钛合金; 粒子容器; 加力推进器; 蓄电器; 光子合并器; 量子芯片; 钛化玻璃; 引力透镜; 燃烧单元; 位面过滤器
+# 后面跟全息信标名称的指令（名称从存档中读取，另加以下这些）
+commandes_balises = cap_balise; ou_balise; cap_balise_nom; ou_balise_nom
+noms_cap_balise = 最近的|proche
+noms_ou_balise = 最近的|proche
+noms_cap_balise_nom = 最近的信标|proche
+noms_ou_balise_nom = 最近的信标|proche
+# 某些指令后可接受的名称：“你的说法|值”；1-60 = 从 1 到 60 的所有数字。
+noms_cap_menace = 最严重的|pire; 最紧急的|pire; 1-60
+noms_flotte_attaque_ruche = 阿尔法|alpha; 贝塔|beta; 伽马|gamma; 德尔塔|delta; 艾普西隆|epsilon; 泽塔|zeta; 伊塔|eta; 西塔|theta; 约塔|iota; 卡帕|kappa; 拉姆达|lambda
+noms_flotte_noyau_ruche = 阿尔法|alpha; 贝塔|beta; 伽马|gamma; 德尔塔|delta; 艾普西隆|epsilon; 泽塔|zeta; 伊塔|eta; 西塔|theta; 约塔|iota; 卡帕|kappa; 拉姆达|lambda
+noms_flotte_scan_ruche = 阿尔法|alpha; 贝塔|beta; 伽马|gamma; 德尔塔|delta; 艾普西隆|epsilon; 泽塔|zeta; 伊塔|eta; 西塔|theta; 约塔|iota; 卡帕|kappa; 拉姆达|lambda
+noms_flotte_unite = A; B; C; D; E; F; G; H
+# 26 个字母的读法，从 A 到 Z（留空 = 不需要）
+lettres_dites =
+noms_cap_ruche = 最近的|proche; 阿尔法|alpha; 贝塔|beta; 伽马|gamma; 德尔塔|delta; 艾普西隆|epsilon; 泽塔|zeta; 伊塔|eta; 西塔|theta; 约塔|iota; 卡帕|kappa; 拉姆达|lambda
+# 24 = 曲速键，8 = 跳跃，9 = 起飞，92 = 战斗，44 = 星图（编号见 /touches 指令）。其他名称来自游戏。
+noms_touche = 曲速|24; 进入曲速|24; 曲速飞行|24; 跳跃|8; 起飞|9; 太空加速|22; 战斗模式|92; 进入战斗模式|92; 星图|44; 统计面板|38; 戴森球面板|46; 蓝图|87
+
+test_lieux = NTR J2159-14; NTR J2159-14 II; Dyson 1; 地球; 金星; 火星; 水星; 天狼星; 天狼星 II; 天狼星 III; 天狼星 IV; 南门二; 南门二 I; 织女星; 织女星 II; 河鼓二; 河鼓二 III; 参宿四
+test_leurres = 我们得取消约会; 开始吃饭吧; 打开洗衣机; 那把钥匙是什么颜色; 我们去海边度假; 请摆好桌子; 你今晚来吃饭吗; 等一下我在看产量; 今天很冷; 我五分钟后到; 这颗行星缺铁; 看那边的矿脉; 我要再建一座工厂
+
+# 键 = 路径 | 朗读行数 | 用 ; 分隔的说法
+[commandes]
+filon = /filon?max=1 | 1 | 这个矿脉; 当前矿脉; 这个矿脉还能用多久; 这个矿脉什么时候枯竭
+goulots = /goulots?max=3 | 3 | 生产瓶颈; 哪里堵住了; 有什么问题; 哪里不对
+energie = /energie | 1 | 电力情况; 电网情况; 电力怎么样
+menace = /menace | 3 | 威胁情况; 黑雾情况; 我们被攻击了吗
+recherche = /recherche | 2 | 研究进度; 研究怎么样了
+minerais = /minerais?max=2 | 2 | 矿物情况; 哪个矿脉最先枯竭
+sphere = /sphere | 3 | 戴森球情况; 戴森球怎么样了
+evolution = /evolution?max=1 | 6 | 有什么变化; 读一下日志
+evolution_menace = /evolution?quoi=menace | 3 | 威胁变化; 威胁有什么变化
+evolution_energie = /evolution?quoi=energie | 3 | 电力变化; 电力有什么变化
+objet = /objet?nom= | 2 | 查询; 有多少; 产量; 库存
+ou_produire = /ou?produit= | 1 | 在哪里生产; 我在哪里生产; 哪里在生产; 在哪里制造
+ou_trouver = /ou?trouve= | 1 | 哪里有; 在哪里能找到; 哪个物流站有; 哪座物流站有
+ressource = /ressource?nom= | 1 | 寻找行星资源; 找一颗行星有; 哪颗行星有
+prevu = /prevu | 3 | 计划与实际; 我的产量够吗
+oui = /oui | 1 | 是的; 好的; 可以
+non = /non | 1 | 不用; 不用了; 算了
+mes_planetes = /mesplanetes | 1 | 我的行星; 我有哪些行星; 列出我的行星
+ou_base = /mesplanetes?base=1 | 1 | 我的主基地在哪里; 主基地在哪里
+cap_base = /itineraire?base=1 | 1 | 导航到主基地; 航向主基地; 返回主基地
+graines = /graines | 1 | 火种报告; 有没有火种
+cap_graine = /graines?cap=1 | 1 | 航向火种; 航向一颗火种; 导航到火种; 导航到一颗火种
+itineraire = /itineraire?vers= | 1 | 导航到; 导航到行星; 设定航线到; 航向; 飞往
+mes_balises = /balises | 1 | 我的信标; 我有哪些信标; 列出我的信标
+cap_balise = /itineraire?balise= | 1 | 导航到信标; 航向信标
+ou_balise = /balises?ou= | 1 | 在哪里信标; 查找信标
+# 省略「信标」一词
+cap_balise_nom = /itineraire?balise= | 1 | 导航到; 航向; 飞往
+ou_balise_nom = /balises?ou= | 1 | 查找
+balise_visee = /balises?ou=visee | 1 | 我的信标在哪里
+annule_itineraire = /itineraire?annule=1 | 1 | 取消导航; 清除导航
+annuler = /annuler | 1 | 取消; 取消刚才的; 撤销上一条指令
+cap_menace = /itineraire?menace= | 1 | 航向威胁; 航向威胁编号; 导航到威胁; 导航到威胁编号
+cap_pire = /itineraire?menace=pire | 1 | 航向最大威胁; 导航到最大威胁
+defense = /defense | 1 | 行星防御; 基地防御; 防御情况; 防御怎么样
+cap_ruche = /itineraire?ruche= | 1 | 航向巢穴; 导航到巢穴
+cap_dernier = /itineraire?dernier=1 | 1 | 返回上一颗行星; 航向上一颗行星; 导航到上一颗行星
+cap_devant = /itineraire?devant=1 | 1 | 导航到正前方; 航向正前方
+touche = /touche?id= | 1 | 按键查询; 哪个键是; 告诉我按键
+combat = /combat?ordre=mode | 1 | 战斗模式; 攻击面板; 进入战斗模式
+combat_fin = /combat?ordre=quitter | 1 | 结束战斗; 退出战斗模式
+flotte = /combat?ordre=lancer | 1 | 派出舰队; 出动舰队; 派出舰船; 发射舰队
+flotte_toutes = /combat?ordre=lancer&unites=toutes | 1 | 派出所有舰队; 派出全部舰队; 派出所有编队; 派出所有舰船
+flotte_deux = /combat?ordre=lancer&unites=deux | 1 | 派出两支舰队; 出动两支舰队
+flotte_spatiale = /combat?ordre=lancer&unites=spatiale | 1 | 派出太空舰队; 出动太空舰队
+flotte_attaque_ruche = /combat?ordre=attaquer&ruche= | 1 | 攻击巢穴; 摧毁巢穴
+flotte_noyau = /combat?ordre=attaquer&cible=noyau | 1 | 攻击核心; 摧毁核心; 集中攻击核心
+flotte_noyau_ruche = /combat?ordre=attaquer&cible=noyau&ruche= | 1 | 攻击核心巢穴
+flotte_noyau_seul = /combat?ordre=attaquer&cible=noyau&lieu=espace | 1 | 攻击巢穴核心; 摧毁巢穴核心
+flotte_usines = /combat?ordre=attaquer&cible=usines | 1 | 攻击工厂; 摧毁工厂
+flotte_tourelles = /combat?ordre=attaquer&cible=tourelles | 1 | 攻击炮塔; 摧毁炮塔
+flotte_recepteurs = /combat?ordre=attaquer&cible=recepteurs | 1 | 攻击接收站; 摧毁接收站; 切断他们的能量
+flotte_ponts = /combat?ordre=attaquer&cible=ponts | 1 | 攻击连接桥; 摧毁连接桥
+flotte_boucliers = /combat?ordre=attaquer&cible=boucliers | 1 | 攻击护盾; 摧毁护盾
+flotte_ennemis = /combat?ordre=attaquer&cible=flotte | 1 | 摧毁敌方舰队; 攻击敌方舰队; 攻击舰队; 攻击敌船
+flotte_scan = /combat?ordre=scan | 1 | 扫描巢穴; 作战计划; 巢穴作战计划
+flotte_scan_ruche = /combat?ordre=scan&ruche= | 1 | 扫描巢穴; 作战计划巢穴
+flotte_scan_sol = /combat?ordre=scan&lieu=sol | 1 | 扫描基地; 扫描行星; 基地作战计划
+flotte_reserves = /combat?ordre=reserves | 1 | 巢穴储备; 巢穴还有多少储备
+purge = /purge | 1 | 清剿星系; 清理星系; 清剿整个星系
+purge_ruche = /purge?depart=ruche | 1 | 先打巢穴; 从巢穴开始清剿
+purge_planetes = /purge?depart=planetes | 1 | 先打行星; 从行星开始清剿
+purge_fin = /purge?fin=1 | 1 | 停止清剿; 结束清剿
+reboucher = /reboucher | 1 | 填平深洞; 填坑; 填平所有深洞
+exploiter = /exploiter?voix=1 | 1 | 开发这颗行星; 开采这颗行星; 开发行星
+exploiter_auto = /exploiter?voix=1&auto=1 | 1 | 自动开发; 自动开发行星; 自动开发这颗行星; 自动开采行星
+betonner = /betonner | 1 | 铺满整个行星; 给行星铺满地基; 到处铺地基
+betonner_fin = /betonner?fin=1 | 1 | 停止铺设地基; 停止铺地基
+chantier_valider = /exploiter?voix=1&valider=1 | 1 | 确认工地; 开始建造工地
+chantier_annuler = /exploiter?voix=1&annuler=1 | 1 | 取消工地; 撤掉工地
+flotte_evasion = /combat?ordre=evasion | 1 | 规避机动; 开始规避机动
+flotte_bases = /combat?ordre=attaquer&cible=bases | 1 | 攻击基地; 摧毁基地
+flotte_relais = /combat?ordre=attaquer&cible=relais | 1 | 攻击中继站; 摧毁中继站
+flotte_graine = /combat?ordre=attaquer&cible=graine | 1 | 攻击火种; 摧毁火种; 击毁火种
+flotte_moitie = /combat?ordre=lancer&unites=moitie | 1 | 派出一半舰队; 派出一半编队; 派出一半舰船
+flotte_unite = /combat?ordre=lancer&unites= | 1 | 派出编队; 出动编队
+rapport = /combat?ordre=rapport | 1 | 战斗报告; 给我战斗报告; 作战报告
+flotte_pertes = /combat?ordre=pertes | 1 | 损失报告; 损失了多少
+flotte_etat = /combat?ordre=etat | 1 | 舰队情况; 舰队怎么样了
+flotte_attaque = /combat?ordre=attaquer | 1 | 攻击巢穴; 摧毁巢穴; 舰队进攻巢穴
+flotte_proche = /combat?ordre=attaquer&cible=proche | 1 | 进攻
+flotte_retour = /combat?ordre=rappeler | 1 | 召回舰队; 召回舰船; 舰队跟着我
+flotte_rentre = /combat?ordre=rentrer | 1 | 收回舰队; 舰队返航; 收回舰船; 舰队入库
+arrivee = /itineraire | 1 | 我们什么时候到; 到达时间; 还要多久到
+stop = | 0 | 停; 安静; 别说了
+# 语音暂停：只等待“贾维斯，醒醒”。游戏警报仍会朗读。
+veille = | 0 | 暂停; 休眠; 待机
+fin_veille = | 0 | 醒醒; 继续; 恢复聆听
+manuel = | 0 | 打开手册; 打开指令手册; 显示指令
+reglages = | 0 | 设置; 打开设置; 语音设置
+
+# 手册（“11 Manuel.html”页面，每次启动时重新生成）。
+# theme = 可展开的板块；colonne = 板块中的一列；note = 备注；<指令> = 说明 | 需要名称的指令的示例。
+[manuel]
+theme = 与 Jarvis 对话
+note = 默认按键：按住鼠标“后退”键 = 不用叫名字直接说话；鼠标“前进”键 = 关闭，再按一次开启。在游戏中修改：设置，按键页面，最下方。
+note = 关闭时，“说话”键仍然有效：只有按住时才会聆听。
+colonne = 暂停和恢复
+veille = 不再接受指令。游戏警报仍会朗读。
+fin_veille = 重新开始聆听。
+stop = 立即安静。
+colonne = 回答和更正
+oui = 回答它的问题，不用再叫名字。
+non = 拒绝它的建议。
+annuler = 撤销上一条指令。在它朗读信息时，让它安静。
+colonne = 帮助
+manuel = 打开本页面。
+reglages = 打开设置窗口：语音、语言、战斗指令。
+touche = 提醒你游戏按键。 | 曲速
+
+theme = 飞行和航线
+note = 曲速飞向火种时：三声短音，然后一声长音。听到长音时关闭曲速。
+colonne = 前往某处
+itineraire = 在行星或恒星上设置游戏的导航标记。由你自己驾驶。 | Dyson 1
+cap_devant = 瞄准正前方的目标。
+cap_dernier = 航向你上次降落的行星。
+cap_base = 航向你的主要行星。
+colonne = 飞行途中
+arrivee = 剩余飞行时间。
+annule_itineraire = 移除导航标记。
+colonne = 瞄准敌人
+cap_menace = 按编号航向地面基地。 | 8
+cap_pire = 航向威胁最大的基地或巢穴。
+cap_ruche = 按字母航向巢穴。 | 阿尔法
+cap_graine = 航向已发现的火种。
+
+theme = 战斗
+colonne = 战斗前
+menace = 威胁最大的巢穴和基地。
+evolution_menace = 威胁是上升还是下降。
+graines = 正在途中的黑雾火种。
+flotte_scan = 统计本恒星系巢穴的内容，然后询问攻击什么。
+flotte_scan_ruche = 同上，指定某个巢穴。 | 阿尔法
+flotte_scan_sol = 统计行星基地中剩余的建筑。
+flotte_reserves = 巢穴的物质和能量。
+defense = 你所在行星的炮塔、弹药、护盾和基地。
+combat = 进入战斗模式。
+combat_fin = 退出战斗模式。
+colonne = 战斗中：舰队
+flotte =
+flotte_toutes = 派出所有编队。
+flotte_moitie = 派出一半编队。
+flotte_deux = 派出地面舰队和太空舰队。
+flotte_spatiale = 只派出太空舰队。
+flotte_unite = 按字母派出单个编队。 | B
+flotte_retour = 舰队回到你身边。
+flotte_rentre = 舰队返回机甲。
+flotte_evasion = 召回并收回舰队，瞄准你上次降落的行星。全部返回后会告诉你。
+flotte_etat = 舰队的状况。
+colonne = 战斗中：目标
+flotte_attaque = 本恒星系的巢穴。
+flotte_proche = 追踪的火种在射程内时攻击火种，否则攻击巢穴。
+flotte_attaque_ruche = 指定的巢穴。 | 阿尔法
+flotte_noyau =
+flotte_noyau_ruche = 指定巢穴的核心。 | 阿尔法
+flotte_noyau_seul = 在地面上也可以。
+flotte_usines = 制造舰船的工厂。
+flotte_tourelles =
+flotte_recepteurs = 它们为巢穴提供能量。
+flotte_ponts = 它们连接巢穴的各个部分。
+flotte_boucliers = 地面基地的护盾。
+flotte_ennemis =
+flotte_bases = 地面上的基地。
+flotte_relais = 行星上空的中继站。
+flotte_graine = 距离在 2 个天文单位以内时。
+colonne = 战斗后
+rapport = 已摧毁的和剩余的。
+flotte_pertes = 你损失的舰船。
+purge = 清剿整个星系：告诉你从哪里开始（先打年轻的巢穴，或你所在的行星），回答“是”后设定航线，然后提出下一个目标。
+purge_ruche = 清剿，从巢穴开始。
+purge_planetes = 清剿，从行星开始。
+purge_fin = 不再提出目标。
+reboucher = 回答“是”后，一次填平你所在行星上被摧毁基地留下的所有深洞。消耗背包中的地基和沙土。
+
+theme = 工厂和行星
+colonne = 生产
+goulots = 最影响工厂的瓶颈。
+prevu = 比较计划产量和实际产量。
+objet = 物品的库存和产量。 | 铁块
+ou_produire = 生产某物品的行星。 | 石墨烯
+ou_trouver = 最近的有货物流站。 | 石墨烯
+colonne = 电力和研究
+energie = 电网状况。
+evolution_energie = 电力是否在改善。
+recherche = 当前研究。
+sphere = 戴森球的状况。
+evolution = 最近几小时的变化。
+colonne = 行星和矿脉
+mes_planetes = 你的行星列表。
+ou_base = 你的主基地在哪里。
+ressource = 寻找有某种矿物或气体的行星。 | 钛石
+filon = 离你最近的矿脉还能用多久。
+minerais = 最先枯竭的矿脉。
+exploiter = 以虚影方式开发你所在的行星：地热、用地基让埋藏的矿脉露出（第一次“是”）、大型采矿机、物流站、电力。第二次“是”：无人机开始建造；“不”：全部撤除。
+exploiter_auto = 不提问直接开发行星，相当于连说两次“是”：铺地基、放置虚影，然后无人机立即建造。
+betonner = 在你所在的整个行星铺上地基，颜色和图案取自机甲地基工具当前的选择。其他颜色的已铺地基会被免费重新上色。先报出消耗，再等你说“是”。地基从机甲取。不够时能铺多少铺多少：之后再次下令，会从停下的地方继续。
+betonner_fin = 停止正在进行的地基铺设。
+chantier_valider = “是”的 40 秒过后，让无人机去建造等待中的工地。
+chantier_annuler = 撤掉等待中工地的虚影，释放无人机。
+colonne = 信标
+mes_balises = 你的全息信标列表。
+cap_balise = 按名称航向信标。 | A
+cap_balise_nom = 同上，不用说「信标」。 | 弹药
+ou_balise = 信标的方向和距离。 | A
+ou_balise_nom = 同上，不用说「信标」。 | 弹药
+balise_visee = 你正在前往的信标在哪里。
+
+# 模式（正则表达式）=> 替换；_ = 空格
+[lecture]
+([\p{L}\d]) VIII\b => $1八号
+([\p{L}\d]) VII\b => $1七号
+([\p{L}\d]) VI\b => $1六号
+([\p{L}\d]) IV\b => $1四号
+([\p{L}\d]) V\b => $1五号
+([\p{L}\d]) III\b => $1三号
+([\p{L}\d]) II\b => $1二号
+([\p{L}\d]) I\b => $1一号
+(\w) \+ (\w) => $1加$2
+(\d)k(?![A-Za-z]) => $1千
+(\d)M(?![A-Za-z]) => $1百万
+(\d)G(?![A-Za-z]) => $1十亿
+>100 h => 超过一百小时
+(\d) h\b => $1小时
+(\d) min\b => $1分钟
+/min\b => 每分钟
+\bréf\b => 参考
+\s*MW\b => 兆瓦
+\s*GW\b => 吉瓦
+\s*TW\b => 太瓦
+\s*kW\b => 千瓦
+(\d) m\b => $1米
+\s+/\s+ => ，共
+(\d)/(\d) => $1，共$2
+\s*->\s*(\d) => 到$1
+\s*->\s* => ，
+[«»()] => ，

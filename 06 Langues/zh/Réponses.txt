@@ -1,0 +1,891 @@
+﻿# 模组回复（简体中文）。由不会中文的法语使用者借助 AI 从法语翻译，欢迎指正（GitHub issues）。每条：“fr:” 为代码中的原句，下一行 “zh:” 为译文。{0}、{1}…… = 数值；\n = 换行。留空 = 使用法语。
+
+# ---- 01 JarvisDSP.cs
+fr: Le jeu ne répond pas (chargement en cours, ou fenêtre en arrière-plan figée).
+zh: 游戏没有响应（正在加载，或后台窗口卡住）。
+fr: Aucune partie en cours (menu principal ou chargement).
+zh: 没有正在进行的游戏（主菜单或加载中）。
+fr: (sur {0})
+zh: （在 {0}）
+fr: (disponible sur {0}, attendu sur {1})
+zh: （{0} 有货，{1} 需要）
+fr: produit hors machines classiques (collecteur, fractionneur, récepteur...)
+zh: 由常规机器以外的设备生产（采集器、分馏塔、接收站……）
+fr: aucun producteur ici, stock {0} : voir le transport
+zh: 这里没有生产者，库存 {0}：检查运输
+fr: AUCUNE production
+zh: 完全没有生产
+fr: producteurs SANS COURANT ({0}/{1})
+zh: 生产设施断电（{0}/{1}）
+fr: en amont, manque de {0} ({1}/{2} producteurs à l'arrêt)
+zh: 上游缺少 {0}（{1}/{2} 个生产设施停工）
+fr: produit mais pas acheminé ({0}/{1} producteurs pleins) : transport
+zh: 有产出但没运走（{0}/{1} 个生产设施已满）：运输问题
+fr: capacité insuffisante : {0}/min possible pour {1}/min demandés
+zh: 产能不足：最多 {0}/分钟，需求 {1}/分钟
+fr: capacité suffisante, répartition ou transport à vérifier ({0}/{1} en marche)
+zh: 产能足够，请检查分配或运输（{0}/{1} 在运行）
+fr: aucun
+zh: 无
+fr: . Bloque aussi :
+zh: 。还卡住了：
+fr: (+{0} autres)
+zh: （另有 {0} 项）
+fr: Préciser ?nom=
+zh: 请加上 ?nom=
+fr: Objet introuvable : {0}
+zh: 找不到物品：{0}
+fr: Plusieurs objets : {0}
+zh: 有多个物品：{0}
+fr: {0} : ni produit ni consommé pour l'instant.
+zh: {0}：目前既没有生产也没有消耗。
+fr: Total : {0}
+zh: 总计：{0}
+fr: Attendu par {0} machines. Cause : {1}
+zh: {0} 台机器在等它。原因：{1}
+fr: prod {0}/min (réf {1}), conso {2}/min (réf {3}), stock {4}
+zh: 产出 {0}/分钟（理论 {1}），消耗 {2}/分钟（理论 {3}），库存 {4}
+fr: , producteurs {0}/{1} en marche
+zh: ，生产设施 {0}/{1} 在运行
+fr: , {0} en manque
+zh: ，{0} 个缺料
+fr: , {0} pleins
+zh: ，{0} 个已满
+fr: , {0} sans courant
+zh: ，{0} 个断电
+fr: , {0} réseaux sur {1}
+zh: ，{1} 个电网中有 {0} 个
+fr: , {0} réseau sur {1}
+zh: ，{1} 个电网中有 {0} 个
+fr: , à {0}
+zh: ，{0}
+fr: , satisfaction {0}
+zh: ，满足率 {0}
+fr: , {0} réseau(x) en déficit
+zh: ，{0} 个电网电力不足
+fr: , {0} générateur(s) sans combustible
+zh: ，{0} 台发电机没有燃料
+fr: , accumulé {0}J
+zh: ，已储存 {0}J
+fr: ({0} sans combustible)
+zh: （{0} 台没有燃料）
+fr: {0} planète(s) sans souci
+zh: {0} 个行星一切正常
+fr: Assez de courant partout
+zh: 所有地方电力充足
+fr: Manque de courant : {0}
+zh: 电力不足：{0}
+fr: . Et {0} autres planètes
+zh: 。还有另外 {0} 个行星
+fr: . Générateurs sans combustible : {0}
+zh: 。发电机没有燃料：{0}
+fr: et {0} autres
+zh: 以及另外 {0} 个
+fr: Stations : {0} ; batterie <10% : {1} ; interstellaires sans vaisseau : {2} ; avec vaisseaux mais sans propulseur de distorsion : {3} ; sans drone : {4}
+zh: 物流站：{0}；电量低于10%：{1}；星际物流站没有运输船：{2}；有运输船但没有空间翘曲器：{3}；没有无人机：{4}
+fr: mode pacifique
+zh: 和平模式
+fr: ennemi passif
+zh: 被动敌人
+fr: trêve : encore {0}
+zh: 停战：还剩 {0}
+fr: Ruche {0} ({1}) : niveau {2}, menace {3}, vagues {4}, unités {5}
+zh: 巢穴 {0}（{1}）：等级 {2}，威胁 {3}，波次 {4}，单位 {5}
+fr: , ATTAQUE EN COURS
+zh: ，正在进攻
+fr: Base au sol numéro {0} sur {1} : rasée, trou ouvert
+zh: {1} 的 {0} 号地面基地：已摧毁，坑还在
+fr: Base au sol numéro {0} sur {1} : niveau {2}, menace {3}, vagues {4}, unités {5}
+zh: {1} 的 {0} 号地面基地：等级 {2}，威胁 {3}，波次 {4}，单位 {5}
+fr: Défense {0} : {1} tourelles, {2} sans munitions
+zh: {0} 的防御：{1} 座炮塔，{2} 座没有弹药
+fr: {0} ruche(s)/base(s) proches sous 50% de menace
+zh: {0} 个附近的巢穴/基地威胁低于50%
+fr: {0} ruche(s) sans menace dans d'autres systèmes
+zh: 其他星系有 {0} 个没有威胁的巢穴
+fr: AUCUNE recherche en cours
+zh: 没有正在进行的研究
+fr: niv. {0}
+zh: 等级 {0}
+fr: , reste {0}
+zh: ，还剩 {0}
+fr: , À L'ARRÊT
+zh: ，已停止
+fr: Cubes : {0}
+zh: 矩阵：{0}
+fr: File : {0}
+zh: 队列：{0}
+fr: vide
+zh: 空
+fr: {0} sur {1} : {2} restants, {3}/min
+zh: {1} 的 {0}：剩余 {2}，{3}/分钟
+fr: , épuisé dans {0}
+zh: ，{0} 后耗尽
+fr: , pas d'extraction
+zh: ，没有开采
+fr: Icarus n'est pas sur une planète exploitée.
+zh: 伊卡洛斯不在已开发的行星上。
+fr: {0} à {1} m :
+zh: {0}，距离 {1} 米：
+fr: pétrole, ne s'épuise pas complètement (le débit baisse)
+zh: 原油，不会完全耗尽（产量会下降）
+fr: {0} restants, {1}/{2} filons exploités, {3} foreuse(s)
+zh: 剩余 {0}，{1}/{2} 条矿脉在开采，{3} 台采矿机
+fr: dont {0} à l'arrêt (pleine ou sans courant)
+zh: 其中 {0} 台停工（已满或断电）
+fr: , pas exploité
+zh: ，未开采
+fr: , inépuisable avec tes recherches
+zh: ，按你的研究不会耗尽
+fr: -> partie exploitée vidée dans {0}
+zh: -> 已开采部分 {0} 后耗尽
+fr: (à plein régime {0}/min : {1})
+zh: （全速 {0}/分钟：{1}）
+fr: {0} : produit {1}, demandé {2}, voiles {3}, structure {4}/{5}, cellules {6}/{7}
+zh: {0}：产出 {1}，需求 {2}，太阳帆 {3}，框架 {4}/{5}，壳面 {6}/{7}
+fr: aucune
+zh: 无
+
+# ---- 01a Journal.cs
+fr: Pas encore assez de relevés ({0}). Il en faut deux, un toutes les 5 minutes.
+zh: 记录还不够（{0} 次）。需要两次，每5分钟一次。
+fr: stable à {0}
+zh: 稳定在 {0}
+fr: Ruche {0} ({1}) :
+zh: 巢穴 {0}（{1}）：
+fr: Base au sol {0} ({1}) :
+zh: 地面基地 {0}（{1}）：
+fr: NOUVELLE, niveau {0}, menace {1}, unités {2}
+zh: 新出现，等级 {0}，威胁 {1}，单位 {2}
+fr: menace {0}, niveau {1}, unités {2}
+zh: 威胁 {0}，等级 {1}，单位 {2}
+fr: , {0} vague(s) lancée(s)
+zh: ，发动了 {0} 波进攻
+fr: {0} ({1}) : disparue
+zh: {0}（{1}）：已消失
+fr: {0} ruches ou bases sans changement
+zh: {0} 个巢穴或基地没有变化
+fr: Nuée des ombres : rien à signaler
+zh: 黑雾：没有异常
+fr: Énergie {0} : demande {1}, capacité {2}
+zh: {0} 的电力：需求 {1}，容量 {2}
+fr: , satisfaction tombée à {0}
+zh: ，满足率降到 {0}
+fr: Stock en baisse, {0} : {1} (prod {2}/min, conso {3}/min)
+zh: 库存下降，{0}：{1}（产出 {2}/分钟，消耗 {3}/分钟）
+fr: Production en baisse, {0} : {1} par minute
+zh: 产量下降，{0}：每分钟 {1}
+fr: Production en hausse, {0} : {1} par minute
+zh: 产量上升，{0}：每分钟 {1}
+fr: Production : pas de changement marquant
+zh: 生产：没有明显变化
+fr: Objet introuvable dans le journal : {0}
+zh: 日志里找不到物品：{0}
+fr: (heure | prod/min | conso/min | stock)
+zh: （时间 | 产出/分钟 | 消耗/分钟 | 库存）
+fr: Goulot qui s'aggrave, {0} : {1} machines bloquées
+zh: 瓶颈加重，{0}：{1} 台机器卡住
+fr: Goulot qui s'améliore, {0} : {1} machines bloquées
+zh: 瓶颈缓解，{0}：{1} 台机器卡住
+fr: Filon {0} sur {1} : {2}, vide dans {3} à ce rythme
+zh: {1} 的 {0} 矿脉：{2}，按这个速度 {3} 后耗尽
+
+# ---- 01b Copilote.cs
+fr: {0} années-lumière
+zh: {0} 光年
+fr: {0} unités astronomiques
+zh: {0} 天文单位
+fr: . Attention, {0} est sur la route. Fais un détour
+zh: 。注意，{0} 在航线上。绕个路
+fr: Distorsion impossible jusque là : pas assez d'énergie ni de recharge. Mets du combustible dans le mécha
+zh: 无法曲速到那里：能量和充能都不够。给机甲加燃料
+fr: Environ {0} en distorsion
+zh: 曲速约 {0}
+fr: Environ {0} à vitesse maximale
+zh: 全速约 {0}
+fr: , {0} arrêts et {1} de recharge
+zh: ，停 {0} 次，充能 {1}
+fr: , {0} arrêt et {1} de recharge
+zh: ，停 {0} 次，充能 {1}
+fr: , mais il faut {0} de recharge pour l'atteindre
+zh: ，但需要充能 {0} 才能到达
+fr: . Attention, pas assez de propulseurs de distorsion : {0} pour {1}
+zh: 。注意，空间翘曲器不够：有 {0} 个，需要 {1} 个
+fr: . Sans distorsion, c'est très long
+zh: 。不用曲速的话会非常久
+fr: {0} secondes
+zh: {0} 秒
+fr: {0} minutes
+zh: {0} 分钟
+fr: {0} heures
+zh: {0} 小时
+
+# ---- 01c Vol.cs
+fr: la ruche {0}
+zh: 巢穴 {0}
+fr: Ruche du système {0}
+zh: {0} 星系的巢穴
+fr: Base numéro {0}
+zh: {0} 号基地
+fr: , menace à {0}
+zh: ，威胁 {0}
+fr: Menace {0}
+zh: 威胁 {0}
+fr: Le repère de navigation est désactivé dans la configuration du mod
+zh: 导航标记已在模组设置中关闭
+fr: Itinéraire remis
+zh: 航线已恢复
+fr: Itinéraire annulé
+zh: 航线已取消
+fr: Je ne connais pas de planète ou d'étoile de ce nom : {0}
+zh: 我不知道叫这个名字的行星或恒星：{0}
+fr: Tu es déjà sur {0}
+zh: 你已经在 {0} 上了
+fr: Tu n'as encore aucune usine
+zh: 你还没有任何工厂
+fr: Tu es déjà dessus
+zh: 你已经在上面了
+fr: Je ne connais pas encore ta dernière planète
+zh: 我还不知道你上一个行星
+fr: Je ne trouve pas la menace numéro {0}
+zh: 找不到 {0} 号威胁
+fr: Aucune menace dans tes systèmes
+zh: 你的星系里没有威胁
+fr: Je ne trouve pas cette ruche
+zh: 找不到这个巢穴
+fr: Il faut être en vol dans l'espace
+zh: 需要在太空中飞行
+fr: Aucune étoile droit devant
+zh: 正前方没有恒星
+fr: Retour au cap précédent, {0}
+zh: 回到之前的航线，{0}
+fr: Aucun itinéraire en cours
+zh: 当前没有航线
+fr: Cap sur {0}
+zh: 前往 {0}
+
+# ---- 01d Ordres.cs
+fr: Rien à annuler
+zh: 没有可以撤销的
+fr: Les ordres de combat sont désactivés (fenêtre de réglage de la voix)
+zh: 战斗指令已关闭（语音设置窗口）
+fr: Le mécha est détruit
+zh: 机甲已被摧毁
+fr: Impossible en distorsion
+zh: 曲速中无法执行
+fr: Ferme d'abord la fenêtre ouverte
+zh: 先关闭打开的窗口
+fr: Mode combat annulé, la flotte rentre
+zh: 战斗模式已取消，舰队返回
+fr: Mode combat. {0}
+zh: 战斗模式。{0}
+fr: Fin du mode combat
+zh: 战斗模式结束
+fr: Au sol : {0}.
+zh: 地面：{0}。
+fr: Dans l'espace : {0}
+zh: 太空：{0}
+fr: Flotte au sol
+zh: 地面舰队
+fr: Flotte spatiale
+zh: 太空舰队
+fr: La flotte rentre
+zh: 舰队返回机甲
+fr: Ordres : mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+zh: 指令：mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+fr: {0} indisponible
+zh: {0} 不可用
+fr: {0} : toutes dehors
+zh: {0}：全部在外
+fr: {0} : toutes prêtes
+zh: {0}：全部就绪
+fr: Dehors
+zh: 在外
+fr: . Prêtes : {0}
+zh: 。就绪：{0}
+fr: Prêtes
+zh: 就绪
+fr: Décochées
+zh: 未勾选
+fr: Sans vaisseau
+zh: 没有战机
+fr: Pas de flotte en distorsion
+zh: 曲速中不能派出舰队
+fr: Aucune flotte disponible
+zh: 没有可用的舰队
+fr: La flotte est désactivée dans l'écran de combat
+zh: 舰队已在战斗界面中关闭
+fr: Impossible de sortir la flotte ici
+zh: 这里不能派出舰队
+fr: Je ne connais pas l'unité {0}
+zh: 我不知道 {0} 编队
+fr: Énergie du mécha trop basse
+zh: 机甲能量太低
+fr: . Unité décochée : {0}
+zh: 。未勾选的编队：{0}
+fr: L'unité {0} est déjà dehors
+zh: {0} 编队已经在外
+fr: La flotte est déjà dehors
+zh: 舰队已经在外
+fr: Aucun vaisseau prêt
+zh: 没有就绪的战机
+fr: Unité {0} lancée
+zh: {0} 编队已出动
+fr: Une unité lancée
+zh: 一个编队已出动
+fr: {0} unités lancées
+zh: {0} 个编队已出动
+fr: Aucune flotte dehors
+zh: 没有舰队在外
+fr: La flotte revient
+zh: 舰队正在返回
+fr: , couvre {0} de la planète avec {1} générateurs
+zh: ，用 {1} 台发生器覆盖行星的 {0}
+fr: , couvre {0} de la planète avec {1} générateur
+zh: ，用 {1} 台发生器覆盖行星的 {0}
+fr: Il faut être sur une planète
+zh: 需要在行星上
+fr: Attaque en cours.
+zh: 正在遭受进攻。
+fr: {0} tourelles, {1} sans munitions
+zh: {0} 座炮塔，{1} 座没有弹药
+fr: {0} tourelles, toutes armées
+zh: {0} 座炮塔，全部有弹药
+fr: Pas de bouclier
+zh: 没有护盾
+fr: Bouclier chargé à {0}
+zh: 护盾充能 {0}
+fr: Aucune base ennemie active
+zh: 没有活跃的敌方基地
+fr: {0} bases ennemies, la plus menaçante est la numéro {1}, à {2}
+zh: {0} 个敌方基地，威胁最大的是 {1} 号，{2}
+fr: {0} base ennemie, la numéro {1}, à {2}
+zh: {0} 个敌方基地，{1} 号，{2}
+fr: Je ne connais pas cette touche
+zh: 我不知道这个按键
+
+# ---- 01f Rapport de combat.cs
+fr: , et {0} autres
+zh: ，以及另外 {0} 个
+fr: Ennemis détruits : {0}. Vaisseaux perdus : {1}
+zh: 消灭敌人：{0}。损失战机：{1}
+fr: . Bâtiments perdus : {0}
+zh: 。损失建筑：{0}
+fr: Aucun vaisseau perdu
+zh: 没有损失战机
+fr: Vaisseaux perdus, {0} : {1}
+zh: 损失战机 {0} 架：{1}
+fr: . Bâtiments perdus, {0} : {1}
+zh: 。损失建筑 {0} 座：{1}
+fr: . Ennemis détruits : {0}
+zh: 。消灭敌人：{0}
+fr: Rien n'a été détruit pendant ce combat
+zh: 这场战斗中没有任何东西被摧毁
+
+# ---- 01g Bataille.cs
+fr: noyau
+zh: 核心
+fr: noyaux
+zh: 核心
+fr: usine
+zh: 工厂
+fr: usines
+zh: 工厂
+fr: tourelle
+zh: 炮塔
+fr: tourelles
+zh: 炮塔
+fr: récepteur
+zh: 接收器
+fr: récepteurs
+zh: 接收器
+fr: bouclier
+zh: 护盾
+fr: boucliers
+zh: 护盾
+fr: pont
+zh: 连接桥
+fr: ponts
+zh: 连接桥
+fr: vaisseau
+zh: 舰船
+fr: vaisseaux
+zh: 舰船
+fr: {0} bases rasées, trous ouverts
+zh: {0} 个基地已摧毁，坑还在
+fr: 1 base rasée, trou ouvert
+zh: 1 个基地已摧毁，坑还在
+fr: . Elle est morte
+zh: 。它已被消灭
+fr: , {0} autres morceaux debout
+zh: ，还有 {0} 个残余部件
+fr: , {0} graines
+zh: ，{0} 个火种
+fr: , {0} graine
+zh: ，{0} 个火种
+fr: , mais le jeu la compte encore vivante
+zh: ，但游戏仍认为它还活着
+fr: racine {0}, relais {1}, graines {2}, bâtiments {3}, morceaux {4}
+zh: 根 {0}，中继站 {1}，火种 {2}，建筑 {3}，部件 {4}
+fr: Il faut être sur la planète
+zh: 需要在这个行星上
+fr: Bases de {0}
+zh: {0} 的基地
+fr: Aucune ruche ici, on est entre deux étoiles
+zh: 这里没有巢穴，我们在两颗恒星之间
+fr: Aucune ruche active dans ce système
+zh: 这个星系没有活跃的巢穴
+fr: Pas de ruche {0} active dans ce système
+zh: 这个星系没有活跃的巢穴 {0}
+fr: {0} est trop loin pour un scan
+zh: {0} 太远，无法扫描
+fr: {0}, niveau {1}
+zh: {0}，等级 {1}
+fr: , {0} relais
+zh: ，{0} 个中继站
+fr: . Plus rien à détruire
+zh: 。没有可以摧毁的了
+fr: , sauf
+zh: ，除了
+fr: Noyau actif
+zh: 核心仍在运作
+fr: Noyau détruit
+zh: 核心已摧毁
+fr: . Attention, le remplissage automatique de la flotte est coupé
+zh: 。注意，舰队自动补充已关闭
+fr: . On attaque quoi ?
+zh: 。攻击什么?
+fr: Réserves de {0}. Matière {1}, énergie {2}
+zh: {0} 的储备。物质 {1}，能量 {2}
+fr: matière {0}/{1}, énergie {2}/{3}, matière produite {4}, dépensée {5}
+zh: 物质 {0}/{1}，能量 {2}/{3}，产出物质 {4}，消耗 {5}
+fr: Aucun combat suivi. Dis d'abord : scanne la ruche
+zh: 没有在跟踪的战斗。先说：扫描巢穴
+fr: {0} sur {1}
+zh: {0}/{1}
+fr: Rien à compter ici
+zh: 这里没有可以统计的
+fr: Noyau de {0} détruit, mais il reste {1} relais
+zh: {0} 的核心已摧毁，但还剩 {1} 个中继站
+fr: , surtout vers {0}
+zh: ，主要朝向 {0}
+fr: , vers {0}
+zh: ，朝向 {0}
+fr: . Je mets le cap ?
+zh: 。要我设定航线吗?
+fr: Plus de {0}
+zh: 没有{0}了
+fr: les relais
+zh: 中继站
+fr: la graine
+zh: 火种
+fr: les bases
+zh: 基地
+fr: Il n'y en a pas au sol
+zh: 地面上没有
+fr: les {0} ennemis
+zh: 敌方{0}
+fr: les {0} des bases
+zh: 基地的{0}
+fr: Il faut être dans l'espace
+zh: 需要在太空中
+fr: Rien à attaquer ici, on est entre deux étoiles
+zh: 这里没有可以攻击的，我们在两颗恒星之间
+fr: Il n'y en a pas sur une ruche
+zh: 巢穴上没有
+fr: le noyau de {0}
+zh: {0} 的核心
+fr: les {0} de {1}
+zh: {1} 的{0}
+fr: Ces cibles sont encore protégées. Détruis le reste d'abord
+zh: 这些目标仍受保护。先摧毁其他的
+fr: {0} ici
+zh: 这里{0}
+fr: Noyau déjà détruit.
+zh: 核心已经摧毁。
+fr: ce qui l'entourait
+zh: 它周围的东西
+fr: Aucune graine dans le coin
+zh: 附近没有火种
+fr: Aucun relais dans ce système
+zh: 这个星系没有中继站
+fr: Aucune base sur cette planète
+zh: 这个行星上没有基地
+fr: Je ne trouve aucune cible sur {0}
+zh: 在 {0} 上找不到目标
+fr: La cible la plus proche est à {0} mètres, trop loin pour la flotte. Rapproche-toi, chef
+zh: 最近的目标在 {0} 米外，舰队够不着。靠近一点，指挥官
+fr: Cible à {0} unités astronomiques. La flotte fait demi-tour à 2. Rapproche-toi, chef
+zh: 目标在 {0} 天文单位外。舰队到 2 天文单位就会返回。靠近一点，指挥官
+fr: . J'ai coché « Attaquer les structures »
+zh: 。我勾选了"攻击建筑"
+fr: . J'ai coché l'attaque des relais
+zh: 。我勾选了攻击中继站
+fr: La flotte attaque {0}
+zh: 舰队攻击{0}
+fr: Évasion
+zh: 撤离
+fr: . Cap sur {0}
+zh: 。前往 {0}
+fr: . Attention, {0} est sur la route
+zh: 。注意，{0} 在航线上
+fr: Évasion annulée
+zh: 撤离已取消
+fr: . La flotte revient
+zh: 。舰队正在返回
+
+# ---- 01h Recherche et graines.cs
+fr: Retour au cap précédent
+zh: 回到之前的航线
+fr: Je n'ai rien demandé
+zh: 我没有问什么
+fr: D'accord
+zh: 好的
+fr: Préciser ?produit= ou ?trouve=
+zh: 请加上 ?produit= 或 ?trouve=
+fr: Tu n'en produis nulle part
+zh: 你哪里都没有生产它
+fr: Sur {0}
+zh: 在 {0}
+fr: , {0} par minute
+zh: ，每分钟 {0}
+fr: , {0} en stock
+zh: ，库存 {0}
+fr: . Aussi sur {0}
+zh: 。{0} 也有
+fr: , à {0} mètres
+zh: ，距离 {0} 米
+fr: Aucune station n'en a
+zh: 没有物流站存有
+fr: Ici même
+zh: 就在这里
+fr: , station {0}
+zh: ，物流站 {0}
+fr: , {0} dedans
+zh: ，里面有 {0}
+fr: Base principale : {0}
+zh: 主基地：{0}
+fr: , elle fabrique {0} sortes de bâtiments
+zh: ，它生产 {0} 种建筑
+fr: {0} planètes avec des bâtiments. Les plus grosses : {1}
+zh: {0} 个行星有建筑。最大的：{1}
+fr: {0} planète avec des bâtiments. Les plus grosses : {1}
+zh: {0} 个行星有建筑。最大的：{1}
+fr: {0} ({1}) : {2} bâtiments
+zh: {0}（{1}）：{2} 座建筑
+fr: {0} kilomètres
+zh: {0} 公里
+fr: vers {0}, à {1}
+zh: 朝向 {0}，距离 {1}
+fr: . Elle se plantera dans {0}
+zh: 。它将在 {0} 后着陆
+fr: , {0} en distorsion
+zh: ，曲速 {0}
+fr: . Je ne vois que ce système. Il faudrait {0}
+zh: 。我只能看到这个星系。需要{0}
+fr: Aucune graine en vue
+zh: 视野内没有火种
+fr: {0} graines en route. La plus proche va {1}
+zh: {0} 个火种在路上。最近的一个{1}
+fr: Une graine {0}
+zh: 一个火种{0}
+fr: . Je mets le cap dessus ?
+zh: 。要我设定航线过去吗?
+fr: Graine {0}
+zh: 火种{0}
+fr: Elle n'est plus là
+zh: 它已经不在了
+fr: Cap sur la graine annulé
+zh: 前往火种的航线已取消
+fr: Cap sur la graine
+zh: 前往火种
+fr: . On y va ?
+zh: 。我们过去吗?
+
+# ---- 01i Exploration.cs
+fr: l'exploration de l'univers niveau {0}
+zh: 宇宙探索 {0} 级
+fr: géante gazeuse
+zh: 气态巨星
+fr: océan
+zh: 海洋
+fr: {0} veines
+zh: {0} 条矿脉
+fr: . {0} planètes cachées. Pour en voir plus, il faudrait {1}
+zh: 。有 {0} 个行星看不到。要看到更多，需要{1}
+fr: J'étudie {0} planètes. Redemande dans une minute
+zh: 我正在研究 {0} 个行星。一分钟后再问
+fr: Aucune planète connue n'en a
+zh: 已知行星都没有
+fr: {0}, à {1}
+zh: {0}，距离 {1}
+fr: . {0} autres
+zh: 。另外 {0} 个
+fr: . {0} autre
+zh: 。另外 {0} 个
+fr: Tout ce qui est demandé tourne comme prévu
+zh: 所有需求都按计划运行
+fr: {0} : {1} du prévu, {2} sur {3} par minute
+zh: {0}：达到计划的 {1}，每分钟 {2}/{3}
+fr: Purge arrêtée
+zh: 清剿已停止
+fr: Il faut être dans un système
+zh: 需要在星系里
+fr: La Nuée des ombres est désactivée dans cette partie
+zh: 本局游戏关闭了黑雾
+fr: Système {0} déjà propre
+zh: {0} 星系已经清理干净
+fr: {0} niveau {1}
+zh: {0} 等级 {1}
+fr: {0} relais
+zh: {0} 个中继站
+fr: {0} planètes occupées
+zh: {0} 个被占领的行星
+fr: {0} planète occupée
+zh: {0} 个被占领的行星
+fr: Purge de {0}.
+zh: 清剿 {0}。
+fr: Elle est jeune : on commence par {0}
+zh: 它还年轻：先打{0}
+fr: On commence par {0}
+zh: 先打{0}
+fr: Il ne reste que des relais en vol
+zh: 只剩下飞行中的中继站
+fr: {0} est trop forte pour l'instant.
+zh: {0} 目前太强。
+fr: On commence ici, {0} : {1}
+zh: 从这里开始，{0}：{1}
+fr: On commence par {0} : {1}
+zh: 先从 {0} 开始：{1}
+fr: {0} bases
+zh: {0} 个基地
+fr: {0} base
+zh: {0} 个基地
+
+# ---- 01j Balises.cs
+fr: numéro {0}
+zh: {0} 号
+fr: à droite
+zh: 在右边
+fr: à gauche
+zh: 在左边
+fr: droit devant
+zh: 正前方
+fr: devant, {0}
+zh: 前方，{0}
+fr: derrière, {0}
+zh: 后方，{0}
+fr: derrière toi
+zh: 在你身后
+fr: à {0} mètres
+zh: 距离 {0} 米
+fr: Tu n'as aucune balise holographique
+zh: 你没有任何全息信标
+fr: Je ne connais pas de balise de ce nom : {0}
+zh: 我不知道叫这个名字的信标：{0}
+fr: Balise {0}
+zh: 信标 {0}
+fr: , sur {0}
+zh: ，在 {0}
+fr: {0} balises.
+zh: {0} 个信标。
+fr: {0} balise.
+zh: {0} 个信标。
+fr: Sur {0} : {1}
+zh: {0}：{1}
+fr: . Attention, réglée pour attirer les relais : {0}
+zh: 。注意，设置为吸引中继站：{0}
+fr: Cette balise n'existe plus
+zh: 这个信标已经不存在了
+fr: Je laisse tomber la balise
+zh: 不再跟踪这个信标
+fr: . Je te guide ?
+zh: 。要我带你去吗？
+fr: Cette station n'existe plus
+zh: 这个物流站已经不存在了
+fr: Je laisse tomber la station
+zh: 不再跟踪这个物流站
+fr: Station {0}
+zh: 物流站 {0}
+
+# ---- 01l Touches.cs
+fr: Jarvis : parler (maintenir)
+zh: Jarvis：说话（按住）
+fr: Jarvis : marche
+zh: Jarvis：开启
+fr: Jarvis : arrêt
+zh: Jarvis：关闭
+
+# ---- 01n Trous.cs
+fr: Pose-toi sur la planète d'abord.
+zh: 先降落到行星上。
+fr: Aucun trou à reboucher sur {0}.
+zh: {0} 上没有需要填平的坑。
+fr: {0} trous sur {1}.
+zh: {1} 上有 {0} 个坑。
+fr: {0} trou sur {1}.
+zh: {1} 上有 {0} 个坑。
+fr: Tu as {0} fondations et {1} de sable. Je rebouche ?
+zh: 你有 {0} 个地基和 {1} 沙土。要我填平吗?
+fr: Tu as quitté la planète. Rien n'est rebouché.
+zh: 你已离开这个行星。什么都没有填平。
+fr: L'outil de terrassement du jeu n'est pas prêt. Rien n'est rebouché.
+zh: 游戏的地形工具还没准备好。什么都没有填平。
+fr: Coût : {0} fondations et {1} de sable.
+zh: 花费：{0} 个地基和 {1} 沙土。
+fr: {0} trous rebouchés.
+zh: 已填平 {0} 个坑。
+fr: Trou rebouché.
+zh: 坑已填平。
+fr: {0} trous rebouchés sur {1}. Il manque des fondations ou du sable.
+zh: 填平了 {1} 个坑中的 {0} 个。地基或沙土不够。
+
+# ---- 01p Options.cs
+fr: Attaques
+zh: 进攻
+fr: Nuée des ombres
+zh: 黑雾
+fr: Filons épuisés
+zh: 矿脉枯竭
+fr: Vol
+zh: 飞行
+fr: Mécha
+zh: 机甲
+fr: Rapports de combat
+zh: 战斗报告
+fr: Purge du système
+zh: 清剿星系
+fr: Balises
+zh: 信标
+fr: Volume de Jarvis
+zh: Jarvis 音量
+fr: Annonces
+zh: 播报
+fr: Essentielles
+zh: 必要
+fr: Importantes
+zh: 重要
+fr: Toutes
+zh: 全部
+fr: Types d'annonces
+zh: 播报类型
+fr: Filon épuisé
+zh: 矿脉枯竭
+fr: Chaque filon
+zh: 每条矿脉
+fr: Quand une foreuse n'a plus rien à extraire
+zh: 当某台采矿机已无矿可采时
+fr: Quand ce minerai n'est plus exploité sur la planète
+zh: 当该星球上不再开采这种矿物时
+fr: Ordres de combat à la voix
+zh: 语音战斗指令
+fr: Reprendre la dernière partie au lancement
+zh: 启动时继续上次的游戏
+fr: Je joue avec un casque
+zh: 我戴耳机玩
+fr: Réglages de la voix (nom, voix, langue, micro)
+zh: 语音设置（名字、声音、语言、麦克风）
+fr: Ouvrir
+zh: 打开
+fr: Changer ces touches
+zh: 更改这些按键
+fr: Changer
+zh: 更改
+fr: Le jeu lit aussi ses annonces (Son > Volume de diffusion système) : mets-le à 0 pour ne pas les entendre deux fois.
+zh: 游戏也会朗读自己的播报（声音 > 系统播报音量）：把它调到 0，就不会听到两遍。
+fr: Casque
+zh: 耳机
+fr: Avec un casque, Jarvis entend ton « oui » ou ton « non » pendant qu'il pose sa question : plus besoin d'attendre le bip. Sans casque, ne coche pas : le micro l'entendrait parler, il pourrait se répondre à lui-même et tourner en boucle.
+zh: 戴耳机时，Jarvis 在提问的同时就能听到你的“是”或“不”，不必等提示音。没戴耳机请不要勾选：麦克风会听到他自己说话，他可能自问自答，陷入无限循环。
+fr: Annonces dites. Clic : les couper.
+zh: 播报已开启。点击：关闭。
+fr: Annonces coupées. Clic : les remettre.
+zh: 播报已关闭。点击：重新开启。
+
+# ---- 01s Exploiter.cs
+fr: Aucune partie en cours.
+zh: 没有正在进行的游戏。
+fr: Un chantier attend déjà ton accord. Dis « valide le chantier » ou « annule le chantier ».
+zh: 已有一个工地在等待你的同意。请说“确认工地”或“取消工地”。
+fr: Planète vierge et liquide.
+zh: 未开发的海洋星球。
+fr: Planète vierge.
+zh: 未开发的星球。
+fr: {0} gisements sous l'eau.
+zh: 水下有 {0} 处矿脉。
+fr: {0} gisements enterrés ou sous l'eau.
+zh: {0} 个矿藏被掩埋或在水下。
+fr: Il manque jusqu'à {0} fondations.
+zh: 最多缺少 {0} 个地基。
+fr: Il manque jusqu'à {0} blocs de terre.
+zh: 最多缺少 {0} 沙土。
+fr: Je pose le socle de la base et je fais ressortir les filons ?
+zh: 要我铺设基地地基并让矿脉露出水面吗？
+fr: Je les fais ressortir ?
+zh: 要我让它们露出来吗？
+fr: Impossible pour l'instant.
+zh: 暂时无法完成。
+fr: Il manque {0} fondations.
+zh: 缺少 {0} 个地基。
+fr: Il manque {0} blocs de terre.
+zh: 缺少 {0} 沙土。
+fr: Il manque {0} grandes foreuses dans le mécha.
+zh: 机甲中缺少 {0} 台大型采矿机。
+fr: Il manque {0} stations dans le mécha.
+zh: 机甲中缺少 {0} 座物流站。
+fr: Rien à poser.
+zh: 没有需要放置的东西。
+fr: {0} grandes foreuses
+zh: {0} 台大型采矿机
+fr: {0} stations
+zh: {0} 座物流站
+fr: {0} échangeurs d'énergie
+zh: {0} 个能量枢纽
+fr: {0} pompes à eau
+zh: {0} 个抽水站
+fr: {0} centrales géothermiques
+zh: {0} 座地热发电站
+fr: Je lance les drones ?
+zh: 要我派出无人机吗？
+fr: Mise en production.
+zh: 投入生产。
+fr: Plus rien n'attend.
+zh: 已没有等待中的工地。
+fr: D'accord, j'ai tout retiré.
+zh: 好的，我已全部撤除。
+
+# ---- 01v Beton.cs
+fr: Aucun bétonnage en cours.
+zh: 当前没有在铺设地基。
+fr: Bétonnage arrêté.
+zh: 地基铺设已停止。
+fr: Le bétonnage est déjà en cours.
+zh: 地基铺设已在进行中。
+fr: {0} est déjà entièrement bétonnée.
+zh: {0}已全部铺满地基。
+fr: {0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge.
+zh: {0}：需铺设 {1} 格，重新上色 {2} 格，生产区为黄色，其余为红色。
+fr: {0} : {1} cases à bétonner et {2} à repeindre, toute la planète de la même couleur.
+zh: {0}：需铺设 {1} 格，重新上色 {2} 格，整个行星使用同一种颜色。
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations (stations, coffres de la planète et mécha) et {3} de sable.
+zh: 需要 {0} 个地基和约 {1} 沙土。你有 {2} 个地基（本行星物流站、储物箱和机甲）和 {3} 沙土。
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le mécha et {3} de sable.
+zh: 需要 {0} 个地基和约 {1} 沙土。机甲中有 {2} 个地基和 {3} 沙土。
+fr: Je m'arrêterai quand il n'y en aura plus.
+zh: 用完时我会停下。
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
+zh: 注意：行星有 {0} % 在水下。铺设地基会填平水面，抽水站将停止工作。
+fr: Je bétonne ?
+zh: 要开始铺设吗？
+fr: Tu as quitté la planète. Rien n'est bétonné.
+zh: 你已离开行星。没有铺设任何地基。
+fr: Bétonnage lancé. Je te préviens quand c'est fini.
+zh: 已开始铺设地基。完成后我会通知你。
+fr: {0} fondations posées, {1} cases repeintes, {2} de sable.
+zh: 铺设 {0} 个地基，重新上色 {1} 格，消耗 {2} 沙土。
+fr: tu as quitté la planète
+zh: 你已离开行星
+fr: il manque du sable
+zh: 沙土不足
+fr: il manque des fondations
+zh: 地基不足

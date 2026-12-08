@@ -1,0 +1,445 @@
+# Traductions des réponses du mod : français ||| anglais ||| chinois. Sert à remplir 06 Langues\en et \zh (Réponses.txt).
+# Termes du jeu : Nuée des ombres = Dark Fog = 黑雾 ; ruche = Hive = 巢穴 ; relais = Relay Station = 中继站 ; graine = Seed = 火种 ;
+# distorsion = warp = 曲速 ; propulseur de distorsion = Space Warper = 空间翘曲器 ; sable = soil pile = 沙土 ; fondation = foundation = 地基.
+Aucune partie en cours (menu principal ou chargement). ||| No game in progress (main menu or loading). ||| 没有正在进行的游戏（主菜单或加载中）。
+Le jeu ne répond pas (chargement en cours, ou fenêtre en arrière-plan figée). ||| The game is not responding (loading, or frozen window in the background). ||| 游戏没有响应（正在加载，或后台窗口卡住）。
+(sur {0}) ||| (on {0}) ||| （在 {0}）
+(disponible sur {0}, attendu sur {1}) ||| (available on {0}, needed on {1}) ||| （{0} 有货，{1} 需要）
+produit hors machines classiques (collecteur, fractionneur, récepteur...) ||| made outside regular machines (collector, fractionator, receiver...) ||| 由常规机器以外的设备生产（采集器、分馏塔、接收站……）
+aucun producteur ici, stock {0} : voir le transport ||| no producer here, stock {0}: check transport ||| 这里没有生产者，库存 {0}：检查运输
+AUCUNE production ||| NO production ||| 完全没有生产
+producteurs SANS COURANT ({0}/{1}) ||| producers WITHOUT POWER ({0}/{1}) ||| 生产设施断电（{0}/{1}）
+en amont, manque de {0} ({1}/{2} producteurs à l'arrêt) ||| upstream, short of {0} ({1}/{2} producers stopped) ||| 上游缺少 {0}（{1}/{2} 个生产设施停工）
+produit mais pas acheminé ({0}/{1} producteurs pleins) : transport ||| produced but not delivered ({0}/{1} producers full): transport ||| 有产出但没运走（{0}/{1} 个生产设施已满）：运输问题
+capacité insuffisante : {0}/min possible pour {1}/min demandés ||| not enough capacity: {0}/min possible for {1}/min needed ||| 产能不足：最多 {0}/分钟，需求 {1}/分钟
+capacité suffisante, répartition ou transport à vérifier ({0}/{1} en marche) ||| enough capacity, check distribution or transport ({0}/{1} running) ||| 产能足够，请检查分配或运输（{0}/{1} 在运行）
+aucun ||| none ||| 无
+. Bloque aussi : ||| . Also blocks: ||| 。还卡住了：
+(+{0} autres) ||| (+{0} more) ||| （另有 {0} 项）
+Préciser ?nom= ||| Add ?nom= ||| 请加上 ?nom=
+Objet introuvable : {0} ||| Item not found: {0} ||| 找不到物品：{0}
+Plusieurs objets : {0} ||| Several items: {0} ||| 有多个物品：{0}
+{0} : ni produit ni consommé pour l'instant. ||| {0}: neither produced nor consumed for now. ||| {0}：目前既没有生产也没有消耗。
+Total : {0} ||| Total: {0} ||| 总计：{0}
+Attendu par {0} machines. Cause : {1} ||| Needed by {0} machines. Cause: {1} ||| {0} 台机器在等它。原因：{1}
+prod {0}/min (réf {1}), conso {2}/min (réf {3}), stock {4} ||| prod {0}/min (ref {1}), use {2}/min (ref {3}), stock {4} ||| 产出 {0}/分钟（理论 {1}），消耗 {2}/分钟（理论 {3}），库存 {4}
+, producteurs {0}/{1} en marche ||| , producers {0}/{1} running ||| ，生产设施 {0}/{1} 在运行
+, {0} en manque ||| , {0} short of input ||| ，{0} 个缺料
+, {0} pleins ||| , {0} full ||| ，{0} 个已满
+, {0} sans courant ||| , {0} without power ||| ，{0} 个断电
+, {0} réseaux sur {1} ||| , {0} grids out of {1} ||| ，{1} 个电网中有 {0} 个
+, {0} réseau sur {1} ||| , {0} grid out of {1} ||| ，{1} 个电网中有 {0} 个
+, à {0} ||| , at {0} ||| ，{0}
+, satisfaction {0} ||| , satisfaction {0} ||| ，满足率 {0}
+, {0} réseau(x) en déficit ||| , {0} grid(s) short of power ||| ，{0} 个电网电力不足
+, {0} générateur(s) sans combustible ||| , {0} generator(s) out of fuel ||| ，{0} 台发电机没有燃料
+, accumulé {0}J ||| , stored {0}J ||| ，已储存 {0}J
+({0} sans combustible) ||| ({0} out of fuel) ||| （{0} 台没有燃料）
+{0} planète(s) sans souci ||| {0} planet(s) with no problem ||| {0} 个行星一切正常
+Assez de courant partout ||| Enough power everywhere ||| 所有地方电力充足
+Manque de courant : {0} ||| Power shortage: {0} ||| 电力不足：{0}
+. Et {0} autres planètes ||| . And {0} other planets ||| 。还有另外 {0} 个行星
+. Générateurs sans combustible : {0} ||| . Generators out of fuel: {0} ||| 。发电机没有燃料：{0}
+et {0} autres ||| and {0} more ||| 以及另外 {0} 个
+Stations : {0} ; batterie <10% : {1} ; interstellaires sans vaisseau : {2} ; avec vaisseaux mais sans propulseur de distorsion : {3} ; sans drone : {4} ||| Stations: {0}; battery <10%: {1}; interstellar without vessel: {2}; with vessels but no Space Warper: {3}; without drone: {4} ||| 物流站：{0}；电量低于10%：{1}；星际物流站没有运输船：{2}；有运输船但没有空间翘曲器：{3}；没有无人机：{4}
+mode pacifique ||| peaceful mode ||| 和平模式
+ennemi passif ||| passive enemy ||| 被动敌人
+trêve : encore {0} ||| truce: {0} left ||| 停战：还剩 {0}
+Ruche {0} ({1}) : niveau {2}, menace {3}, vagues {4}, unités {5} ||| Hive {0} ({1}): level {2}, threat {3}, waves {4}, units {5} ||| 巢穴 {0}（{1}）：等级 {2}，威胁 {3}，波次 {4}，单位 {5}
+, ATTAQUE EN COURS ||| , ATTACK IN PROGRESS ||| ，正在进攻
+Base au sol numéro {0} sur {1} : rasée, trou ouvert ||| Ground base number {0} on {1}: razed, hole open ||| {1} 的 {0} 号地面基地：已摧毁，坑还在
+Base au sol numéro {0} sur {1} : niveau {2}, menace {3}, vagues {4}, unités {5} ||| Ground base number {0} on {1}: level {2}, threat {3}, waves {4}, units {5} ||| {1} 的 {0} 号地面基地：等级 {2}，威胁 {3}，波次 {4}，单位 {5}
+Défense {0} : {1} tourelles, {2} sans munitions ||| Defense {0}: {1} turrets, {2} without ammo ||| {0} 的防御：{1} 座炮塔，{2} 座没有弹药
+{0} ruche(s)/base(s) proches sous 50% de menace ||| {0} nearby hive(s)/base(s) under 50% threat ||| {0} 个附近的巢穴/基地威胁低于50%
+{0} ruche(s) sans menace dans d'autres systèmes ||| {0} hive(s) with no threat in other systems ||| 其他星系有 {0} 个没有威胁的巢穴
+AUCUNE recherche en cours ||| NO research in progress ||| 没有正在进行的研究
+niv. {0} ||| lvl {0} ||| 等级 {0}
+, reste {0} ||| , {0} left ||| ，还剩 {0}
+, À L'ARRÊT ||| , STOPPED ||| ，已停止
+Cubes : {0} ||| Matrices: {0} ||| 矩阵：{0}
+File : {0} ||| Queue: {0} ||| 队列：{0}
+vide ||| empty ||| 空
+{0} sur {1} : {2} restants, {3}/min ||| {0} on {1}: {2} left, {3}/min ||| {1} 的 {0}：剩余 {2}，{3}/分钟
+, épuisé dans {0} ||| , depleted in {0} ||| ，{0} 后耗尽
+, pas d'extraction ||| , not mined ||| ，没有开采
+Icarus n'est pas sur une planète exploitée. ||| Icarus is not on a developed planet. ||| 伊卡洛斯不在已开发的行星上。
+{0} à {1} m : ||| {0} at {1} m: ||| {0}，距离 {1} 米：
+pétrole, ne s'épuise pas complètement (le débit baisse) ||| crude oil, never fully depleted (the rate drops) ||| 原油，不会完全耗尽（产量会下降）
+{0} restants, {1}/{2} filons exploités, {3} foreuse(s) ||| {0} left, {1}/{2} veins mined, {3} miner(s) ||| 剩余 {0}，{1}/{2} 条矿脉在开采，{3} 台采矿机
+dont {0} à l'arrêt (pleine ou sans courant) ||| of which {0} stopped (full or without power) ||| 其中 {0} 台停工（已满或断电）
+, pas exploité ||| , not mined ||| ，未开采
+, inépuisable avec tes recherches ||| , endless with your research ||| ，按你的研究不会耗尽
+-> partie exploitée vidée dans {0} ||| -> mined part empty in {0} ||| -> 已开采部分 {0} 后耗尽
+(à plein régime {0}/min : {1}) ||| (at full speed {0}/min: {1}) ||| （全速 {0}/分钟：{1}）
+{0} : produit {1}, demandé {2}, voiles {3}, structure {4}/{5}, cellules {6}/{7} ||| {0}: produces {1}, requested {2}, sails {3}, frame {4}/{5}, cells {6}/{7} ||| {0}：产出 {1}，需求 {2}，太阳帆 {3}，框架 {4}/{5}，壳面 {6}/{7}
+aucune ||| none ||| 无
+Pas encore assez de relevés ({0}). Il en faut deux, un toutes les 5 minutes. ||| Not enough readings yet ({0}). Two are needed, one every 5 minutes. ||| 记录还不够（{0} 次）。需要两次，每5分钟一次。
+stable à {0} ||| steady at {0} ||| 稳定在 {0}
+Ruche {0} ({1}) : ||| Hive {0} ({1}): ||| 巢穴 {0}（{1}）：
+Base au sol {0} ({1}) : ||| Ground base {0} ({1}): ||| 地面基地 {0}（{1}）：
+NOUVELLE, niveau {0}, menace {1}, unités {2} ||| NEW, level {0}, threat {1}, units {2} ||| 新出现，等级 {0}，威胁 {1}，单位 {2}
+menace {0}, niveau {1}, unités {2} ||| threat {0}, level {1}, units {2} ||| 威胁 {0}，等级 {1}，单位 {2}
+, {0} vague(s) lancée(s) ||| , {0} wave(s) launched ||| ，发动了 {0} 波进攻
+{0} ({1}) : disparue ||| {0} ({1}): gone ||| {0}（{1}）：已消失
+{0} ruches ou bases sans changement ||| {0} hives or bases unchanged ||| {0} 个巢穴或基地没有变化
+Nuée des ombres : rien à signaler ||| Dark Fog: nothing to report ||| 黑雾：没有异常
+Énergie {0} : demande {1}, capacité {2} ||| Power {0}: demand {1}, capacity {2} ||| {0} 的电力：需求 {1}，容量 {2}
+, satisfaction tombée à {0} ||| , satisfaction dropped to {0} ||| ，满足率降到 {0}
+Stock en baisse, {0} : {1} (prod {2}/min, conso {3}/min) ||| Stock falling, {0}: {1} (prod {2}/min, use {3}/min) ||| 库存下降，{0}：{1}（产出 {2}/分钟，消耗 {3}/分钟）
+Production en baisse, {0} : {1} par minute ||| Production falling, {0}: {1} per minute ||| 产量下降，{0}：每分钟 {1}
+Production en hausse, {0} : {1} par minute ||| Production rising, {0}: {1} per minute ||| 产量上升，{0}：每分钟 {1}
+Production : pas de changement marquant ||| Production: no notable change ||| 生产：没有明显变化
+Objet introuvable dans le journal : {0} ||| Item not found in the log: {0} ||| 日志里找不到物品：{0}
+(heure | prod/min | conso/min | stock) ||| (time | prod/min | use/min | stock) ||| （时间 | 产出/分钟 | 消耗/分钟 | 库存）
+Goulot qui s'aggrave, {0} : {1} machines bloquées ||| Bottleneck getting worse, {0}: {1} machines blocked ||| 瓶颈加重，{0}：{1} 台机器卡住
+Goulot qui s'améliore, {0} : {1} machines bloquées ||| Bottleneck improving, {0}: {1} machines blocked ||| 瓶颈缓解，{0}：{1} 台机器卡住
+Filon {0} sur {1} : {2}, vide dans {3} à ce rythme ||| Vein {0} on {1}: {2}, empty in {3} at this rate ||| {1} 的 {0} 矿脉：{2}，按这个速度 {3} 后耗尽
+{0} années-lumière ||| {0} light-years ||| {0} 光年
+{0} unités astronomiques ||| {0} astronomical units ||| {0} 天文单位
+. Attention, {0} est sur la route. Fais un détour ||| . Careful, {0} is on the way. Take a detour ||| 。注意，{0} 在航线上。绕个路
+Distorsion impossible jusque là : pas assez d'énergie ni de recharge. Mets du combustible dans le mécha ||| Cannot warp that far: not enough energy or recharge. Put fuel in the mecha ||| 无法曲速到那里：能量和充能都不够。给机甲加燃料
+Environ {0} en distorsion ||| About {0} in warp ||| 曲速约 {0}
+Environ {0} à vitesse maximale ||| About {0} at full speed ||| 全速约 {0}
+, {0} arrêts et {1} de recharge ||| , {0} stops and {1} of recharge ||| ，停 {0} 次，充能 {1}
+, {0} arrêt et {1} de recharge ||| , {0} stop and {1} of recharge ||| ，停 {0} 次，充能 {1}
+, mais il faut {0} de recharge pour l'atteindre ||| , but it needs {0} of recharge to get there ||| ，但需要充能 {0} 才能到达
+. Attention, pas assez de propulseurs de distorsion : {0} pour {1} ||| . Careful, not enough Space Warpers: {0} for {1} ||| 。注意，空间翘曲器不够：有 {0} 个，需要 {1} 个
+. Sans distorsion, c'est très long ||| . Without warp, it takes very long ||| 。不用曲速的话会非常久
+{0} secondes ||| {0} seconds ||| {0} 秒
+{0} minutes ||| {0} minutes ||| {0} 分钟
+{0} heures ||| {0} hours ||| {0} 小时
+la ruche {0} ||| hive {0} ||| 巢穴 {0}
+Ruche du système {0} ||| Hive of system {0} ||| {0} 星系的巢穴
+Base numéro {0} ||| Base number {0} ||| {0} 号基地
+, attaque en cours ||| , attack in progress ||| ，正在进攻
+, menace à {0} ||| , threat at {0} ||| ，威胁 {0}
+Menace {0} ||| Threat {0} ||| 威胁 {0}
+Le repère de navigation est désactivé dans la configuration du mod ||| The navigation marker is turned off in the mod settings ||| 导航标记已在模组设置中关闭
+Itinéraire remis ||| Route restored ||| 航线已恢复
+Itinéraire annulé ||| Route cancelled ||| 航线已取消
+Je ne connais pas de planète ou d'étoile de ce nom : {0} ||| I don't know any planet or star with that name: {0} ||| 我不知道叫这个名字的行星或恒星：{0}
+Tu es déjà sur {0} ||| You are already on {0} ||| 你已经在 {0} 上了
+Tu n'as encore aucune usine ||| You don't have any factory yet ||| 你还没有任何工厂
+Tu es déjà dessus ||| You are already on it ||| 你已经在上面了
+Je ne connais pas encore ta dernière planète ||| I don't know your last planet yet ||| 我还不知道你上一个行星
+Je ne trouve pas la menace numéro {0} ||| I can't find threat number {0} ||| 找不到 {0} 号威胁
+Aucune menace dans tes systèmes ||| No threat in your systems ||| 你的星系里没有威胁
+Je ne trouve pas cette ruche ||| I can't find that hive ||| 找不到这个巢穴
+Il faut être en vol dans l'espace ||| You need to be flying in space ||| 需要在太空中飞行
+Aucune étoile droit devant ||| No star straight ahead ||| 正前方没有恒星
+Retour au cap précédent, {0} ||| Back to the previous course, {0} ||| 回到之前的航线，{0}
+Aucun itinéraire en cours ||| No route in progress ||| 当前没有航线
+Cap sur {0} ||| Heading for {0} ||| 前往 {0}
+Rien à annuler ||| Nothing to undo ||| 没有可以撤销的
+Les ordres de combat sont désactivés (fenêtre de réglage de la voix) ||| Combat orders are turned off (voice settings window) ||| 战斗指令已关闭（语音设置窗口）
+Le mécha est détruit ||| The mecha is destroyed ||| 机甲已被摧毁
+Impossible en distorsion ||| Not possible while warping ||| 曲速中无法执行
+Ferme d'abord la fenêtre ouverte ||| Close the open window first ||| 先关闭打开的窗口
+Mode combat annulé, la flotte rentre ||| Combat mode cancelled, the fleet is coming back aboard ||| 战斗模式已取消，舰队返回
+Mode combat. {0} ||| Combat mode. {0} ||| 战斗模式。{0}
+Fin du mode combat ||| Combat mode off ||| 战斗模式结束
+Au sol : {0}. ||| On the ground: {0}. ||| 地面：{0}。
+Dans l'espace : {0} ||| In space: {0} ||| 太空：{0}
+Flotte au sol ||| Ground fleet ||| 地面舰队
+Flotte spatiale ||| Space fleet ||| 太空舰队
+La flotte rentre ||| The fleet is coming back aboard ||| 舰队返回机甲
+Ordres : mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat ||| Orders: mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat ||| 指令：mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+{0} indisponible ||| {0} unavailable ||| {0} 不可用
+{0} : toutes dehors ||| {0}: all out ||| {0}：全部在外
+{0} : toutes prêtes ||| {0}: all ready ||| {0}：全部就绪
+Dehors ||| Out ||| 在外
+. Prêtes : {0} ||| . Ready: {0} ||| 。就绪：{0}
+Prêtes ||| Ready ||| 就绪
+Décochées ||| Unchecked ||| 未勾选
+Sans vaisseau ||| No ship ||| 没有战机
+Pas de flotte en distorsion ||| No fleet while warping ||| 曲速中不能派出舰队
+Aucune flotte disponible ||| No fleet available ||| 没有可用的舰队
+La flotte est désactivée dans l'écran de combat ||| The fleet is turned off in the combat screen ||| 舰队已在战斗界面中关闭
+Impossible de sortir la flotte ici ||| Cannot launch the fleet here ||| 这里不能派出舰队
+Je ne connais pas l'unité {0} ||| I don't know unit {0} ||| 我不知道 {0} 编队
+Énergie du mécha trop basse ||| Mecha energy too low ||| 机甲能量太低
+. Unité décochée : {0} ||| . Unchecked unit: {0} ||| 。未勾选的编队：{0}
+L'unité {0} est déjà dehors ||| Unit {0} is already out ||| {0} 编队已经在外
+La flotte est déjà dehors ||| The fleet is already out ||| 舰队已经在外
+Aucun vaisseau prêt ||| No ship ready ||| 没有就绪的战机
+Unité {0} lancée ||| Unit {0} launched ||| {0} 编队已出动
+Une unité lancée ||| One unit launched ||| 一个编队已出动
+{0} unités lancées ||| {0} units launched ||| {0} 个编队已出动
+Aucune flotte dehors ||| No fleet out ||| 没有舰队在外
+La flotte revient ||| The fleet is coming back ||| 舰队正在返回
+, couvre {0} de la planète avec {1} générateurs ||| , covers {0} of the planet with {1} generators ||| ，用 {1} 台发生器覆盖行星的 {0}
+, couvre {0} de la planète avec {1} générateur ||| , covers {0} of the planet with {1} generator ||| ，用 {1} 台发生器覆盖行星的 {0}
+Il faut être sur une planète ||| You need to be on a planet ||| 需要在行星上
+Attaque en cours. ||| Attack in progress. ||| 正在遭受进攻。
+{0} tourelles, {1} sans munitions ||| {0} turrets, {1} without ammo ||| {0} 座炮塔，{1} 座没有弹药
+{0} tourelles, toutes armées ||| {0} turrets, all loaded ||| {0} 座炮塔，全部有弹药
+Pas de bouclier ||| No shield ||| 没有护盾
+Bouclier chargé à {0} ||| Shield charged at {0} ||| 护盾充能 {0}
+Aucune base ennemie active ||| No active enemy base ||| 没有活跃的敌方基地
+{0} bases ennemies, la plus menaçante est la numéro {1}, à {2} ||| {0} enemy bases, the most threatening is number {1}, at {2} ||| {0} 个敌方基地，威胁最大的是 {1} 号，{2}
+{0} base ennemie, la numéro {1}, à {2} ||| {0} enemy base, number {1}, at {2} ||| {0} 个敌方基地，{1} 号，{2}
+Je ne connais pas cette touche ||| I don't know this key ||| 我不知道这个按键
+, et {0} autres ||| , and {0} more ||| ，以及另外 {0} 个
+Ennemis détruits : {0}. Vaisseaux perdus : {1} ||| Enemies destroyed: {0}. Ships lost: {1} ||| 消灭敌人：{0}。损失战机：{1}
+. Bâtiments perdus : {0} ||| . Buildings lost: {0} ||| 。损失建筑：{0}
+Aucun vaisseau perdu ||| No ship lost ||| 没有损失战机
+Vaisseaux perdus, {0} : {1} ||| Ships lost, {0}: {1} ||| 损失战机 {0} 架：{1}
+. Bâtiments perdus, {0} : {1} ||| . Buildings lost, {0}: {1} ||| 。损失建筑 {0} 座：{1}
+. Ennemis détruits : {0} ||| . Enemies destroyed: {0} ||| 。消灭敌人：{0}
+Rien n'a été détruit pendant ce combat ||| Nothing was destroyed in this fight ||| 这场战斗中没有任何东西被摧毁
+noyau ||| core ||| 核心
+noyaux ||| cores ||| 核心
+usine ||| factory ||| 工厂
+usines ||| factories ||| 工厂
+tourelle ||| turret ||| 炮塔
+tourelles ||| turrets ||| 炮塔
+récepteur ||| receiver ||| 接收器
+récepteurs ||| receivers ||| 接收器
+bouclier ||| shield ||| 护盾
+boucliers ||| shields ||| 护盾
+pont ||| bridge ||| 连接桥
+ponts ||| bridges ||| 连接桥
+vaisseau ||| ship ||| 舰船
+vaisseaux ||| ships ||| 舰船
+{0} bases rasées, trous ouverts ||| {0} razed bases, holes open ||| {0} 个基地已摧毁，坑还在
+1 base rasée, trou ouvert ||| 1 razed base, hole open ||| 1 个基地已摧毁，坑还在
+. Elle est morte ||| . It is dead ||| 。它已被消灭
+, {0} autres morceaux debout ||| , {0} other pieces still standing ||| ，还有 {0} 个残余部件
+, {0} graines ||| , {0} seeds ||| ，{0} 个火种
+, {0} graine ||| , {0} seed ||| ，{0} 个火种
+, mais le jeu la compte encore vivante ||| , but the game still counts it as alive ||| ，但游戏仍认为它还活着
+racine {0}, relais {1}, graines {2}, bâtiments {3}, morceaux {4} ||| root {0}, relays {1}, seeds {2}, buildings {3}, pieces {4} ||| 根 {0}，中继站 {1}，火种 {2}，建筑 {3}，部件 {4}
+Il faut être sur la planète ||| You need to be on the planet ||| 需要在这个行星上
+Bases de {0} ||| Bases of {0} ||| {0} 的基地
+Aucune ruche ici, on est entre deux étoiles ||| No hive here, we are between two stars ||| 这里没有巢穴，我们在两颗恒星之间
+Aucune ruche active dans ce système ||| No active hive in this system ||| 这个星系没有活跃的巢穴
+Pas de ruche {0} active dans ce système ||| No active hive {0} in this system ||| 这个星系没有活跃的巢穴 {0}
+{0} est trop loin pour un scan ||| {0} is too far for a scan ||| {0} 太远，无法扫描
+{0}, niveau {1} ||| {0}, level {1} ||| {0}，等级 {1}
+, {0} relais ||| , {0} relays ||| ，{0} 个中继站
+. Plus rien à détruire ||| . Nothing left to destroy ||| 。没有可以摧毁的了
+, sauf ||| , except ||| ，除了
+Noyau actif ||| Core active ||| 核心仍在运作
+Noyau détruit ||| Core destroyed ||| 核心已摧毁
+. Attention, le remplissage automatique de la flotte est coupé ||| . Careful, automatic fleet refill is off ||| 。注意，舰队自动补充已关闭
+. On attaque quoi ? ||| . What do we attack? ||| 。攻击什么?
+Réserves de {0}. Matière {1}, énergie {2} ||| Reserves of {0}. Matter {1}, energy {2} ||| {0} 的储备。物质 {1}，能量 {2}
+matière {0}/{1}, énergie {2}/{3}, matière produite {4}, dépensée {5} ||| matter {0}/{1}, energy {2}/{3}, matter produced {4}, spent {5} ||| 物质 {0}/{1}，能量 {2}/{3}，产出物质 {4}，消耗 {5}
+Aucun combat suivi. Dis d'abord : scanne la ruche ||| No fight tracked. First say: scan the hive ||| 没有在跟踪的战斗。先说：扫描巢穴
+{0} sur {1} ||| {0} out of {1} ||| {0}/{1}
+Rien à compter ici ||| Nothing to count here ||| 这里没有可以统计的
+Noyau de {0} détruit, mais il reste {1} relais ||| Core of {0} destroyed, but {1} relays remain ||| {0} 的核心已摧毁，但还剩 {1} 个中继站
+, surtout vers {0} ||| , mostly toward {0} ||| ，主要朝向 {0}
+, vers {0} ||| , toward {0} ||| ，朝向 {0}
+. Je mets le cap ? ||| . Shall I set the course? ||| 。要我设定航线吗?
+Plus de {0} ||| No more {0} ||| 没有{0}了
+les relais ||| the relays ||| 中继站
+la graine ||| the seed ||| 火种
+les bases ||| the bases ||| 基地
+Il n'y en a pas au sol ||| There are none on the ground ||| 地面上没有
+les {0} ennemis ||| the enemy {0} ||| 敌方{0}
+les {0} des bases ||| the {0} of the bases ||| 基地的{0}
+Il faut être dans l'espace ||| You need to be in space ||| 需要在太空中
+Rien à attaquer ici, on est entre deux étoiles ||| Nothing to attack here, we are between two stars ||| 这里没有可以攻击的，我们在两颗恒星之间
+Il n'y en a pas sur une ruche ||| There are none on a hive ||| 巢穴上没有
+le noyau de {0} ||| the core of {0} ||| {0} 的核心
+les {0} de {1} ||| the {0} of {1} ||| {1} 的{0}
+Ces cibles sont encore protégées. Détruis le reste d'abord ||| These targets are still protected. Destroy the rest first ||| 这些目标仍受保护。先摧毁其他的
+{0} ici ||| {0} here ||| 这里{0}
+Noyau déjà détruit. ||| Core already destroyed. ||| 核心已经摧毁。
+ce qui l'entourait ||| what surrounded it ||| 它周围的东西
+Aucune graine dans le coin ||| No seed around ||| 附近没有火种
+Aucun relais dans ce système ||| No relay in this system ||| 这个星系没有中继站
+Aucune base sur cette planète ||| No base on this planet ||| 这个行星上没有基地
+Je ne trouve aucune cible sur {0} ||| I can't find any target on {0} ||| 在 {0} 上找不到目标
+La cible la plus proche est à {0} mètres, trop loin pour la flotte. Rapproche-toi, chef ||| The closest target is {0} meters away, too far for the fleet. Get closer, boss ||| 最近的目标在 {0} 米外，舰队够不着。靠近一点，指挥官
+Cible à {0} unités astronomiques. La flotte fait demi-tour à 2. Rapproche-toi, chef ||| Target {0} astronomical units away. The fleet turns back at 2. Get closer, boss ||| 目标在 {0} 天文单位外。舰队到 2 天文单位就会返回。靠近一点，指挥官
+. J'ai coché « Attaquer les structures » ||| . I checked "Attack structures" ||| 。我勾选了"攻击建筑"
+. J'ai coché l'attaque des relais ||| . I checked attacking relays ||| 。我勾选了攻击中继站
+La flotte attaque {0} ||| The fleet attacks {0} ||| 舰队攻击{0}
+Évasion ||| Escape ||| 撤离
+. Cap sur {0} ||| . Heading for {0} ||| 。前往 {0}
+. Attention, {0} est sur la route ||| . Careful, {0} is on the way ||| 。注意，{0} 在航线上
+Évasion annulée ||| Escape cancelled ||| 撤离已取消
+. La flotte revient ||| . The fleet is coming back ||| 。舰队正在返回
+Retour au cap précédent ||| Back to the previous course ||| 回到之前的航线
+Je n'ai rien demandé ||| I didn't ask anything ||| 我没有问什么
+D'accord ||| All right ||| 好的
+Préciser ?produit= ou ?trouve= ||| Add ?produit= or ?trouve= ||| 请加上 ?produit= 或 ?trouve=
+Tu n'en produis nulle part ||| You don't make it anywhere ||| 你哪里都没有生产它
+Sur {0} ||| On {0} ||| 在 {0}
+, {0} par minute ||| , {0} per minute ||| ，每分钟 {0}
+, {0} en stock ||| , {0} in stock ||| ，库存 {0}
+. Aussi sur {0} ||| . Also on {0} ||| 。{0} 也有
+, à {0} mètres ||| , {0} meters away ||| ，距离 {0} 米
+Aucune station n'en a ||| No station has any ||| 没有物流站存有
+Ici même ||| Right here ||| 就在这里
+, station {0} ||| , station {0} ||| ，物流站 {0}
+, {0} dedans ||| , {0} inside ||| ，里面有 {0}
+Base principale : {0} ||| Main base: {0} ||| 主基地：{0}
+, elle fabrique {0} sortes de bâtiments ||| , it makes {0} kinds of buildings ||| ，它生产 {0} 种建筑
+{0} planètes avec des bâtiments. Les plus grosses : {1} ||| {0} planets with buildings. The biggest: {1} ||| {0} 个行星有建筑。最大的：{1}
+{0} planète avec des bâtiments. Les plus grosses : {1} ||| {0} planet with buildings. The biggest: {1} ||| {0} 个行星有建筑。最大的：{1}
+{0} ({1}) : {2} bâtiments ||| {0} ({1}): {2} buildings ||| {0}（{1}）：{2} 座建筑
+{0} kilomètres ||| {0} kilometers ||| {0} 公里
+vers {0}, à {1} ||| toward {0}, {1} away ||| 朝向 {0}，距离 {1}
+. Elle se plantera dans {0} ||| . It will land in {0} ||| 。它将在 {0} 后着陆
+, {0} en distorsion ||| , {0} in warp ||| ，曲速 {0}
+. Je ne vois que ce système. Il faudrait {0} ||| . I can only see this system. You would need {0} ||| 。我只能看到这个星系。需要{0}
+Aucune graine en vue ||| No seed in sight ||| 视野内没有火种
+{0} graines en route. La plus proche va {1} ||| {0} seeds on the way. The closest is heading {1} ||| {0} 个火种在路上。最近的一个{1}
+Une graine {0} ||| One seed {0} ||| 一个火种{0}
+. Je mets le cap dessus ? ||| . Shall I set the course to it? ||| 。要我设定航线过去吗?
+Graine {0} ||| Seed {0} ||| 火种{0}
+Elle n'est plus là ||| It is gone ||| 它已经不在了
+Cap sur la graine annulé ||| Course to the seed cancelled ||| 前往火种的航线已取消
+Cap sur la graine ||| Heading for the seed ||| 前往火种
+. On y va ? ||| . Shall we go? ||| 。我们过去吗?
+l'exploration de l'univers niveau {0} ||| Universe Exploration level {0} ||| 宇宙探索 {0} 级
+géante gazeuse ||| gas giant ||| 气态巨星
+océan ||| ocean ||| 海洋
+{0} veines ||| {0} veins ||| {0} 条矿脉
+. {0} planètes cachées. Pour en voir plus, il faudrait {1} ||| . {0} planets hidden. To see more, you would need {1} ||| 。有 {0} 个行星看不到。要看到更多，需要{1}
+J'étudie {0} planètes. Redemande dans une minute ||| I'm studying {0} planets. Ask again in a minute ||| 我正在研究 {0} 个行星。一分钟后再问
+Aucune planète connue n'en a ||| No known planet has any ||| 已知行星都没有
+{0}, à {1} ||| {0}, {1} away ||| {0}，距离 {1}
+. {0} autres ||| . {0} others ||| 。另外 {0} 个
+. {0} autre ||| . {0} other ||| 。另外 {0} 个
+Tout ce qui est demandé tourne comme prévu ||| Everything requested runs as planned ||| 所有需求都按计划运行
+{0} : {1} du prévu, {2} sur {3} par minute ||| {0}: {1} of plan, {2} out of {3} per minute ||| {0}：达到计划的 {1}，每分钟 {2}/{3}
+Purge arrêtée ||| Purge stopped ||| 清剿已停止
+Il faut être dans un système ||| You need to be in a star system ||| 需要在星系里
+La Nuée des ombres est désactivée dans cette partie ||| The Dark Fog is turned off in this game ||| 本局游戏关闭了黑雾
+Système {0} déjà propre ||| System {0} already clean ||| {0} 星系已经清理干净
+{0} niveau {1} ||| {0} level {1} ||| {0} 等级 {1}
+{0} relais ||| {0} relays ||| {0} 个中继站
+{0} planètes occupées ||| {0} occupied planets ||| {0} 个被占领的行星
+{0} planète occupée ||| {0} occupied planet ||| {0} 个被占领的行星
+Purge de {0}. ||| Purge of {0}. ||| 清剿 {0}。
+Elle est jeune : on commence par {0} ||| It is young: we start with {0} ||| 它还年轻：先打{0}
+On commence par {0} ||| We start with {0} ||| 先打{0}
+Il ne reste que des relais en vol ||| Only relays in flight remain ||| 只剩下飞行中的中继站
+{0} est trop forte pour l'instant. ||| {0} is too strong for now. ||| {0} 目前太强。
+On commence ici, {0} : {1} ||| We start here, {0}: {1} ||| 从这里开始，{0}：{1}
+On commence par {0} : {1} ||| We start with {0}: {1} ||| 先从 {0} 开始：{1}
+{0} bases ||| {0} bases ||| {0} 个基地
+{0} base ||| {0} base ||| {0} 个基地
+numéro {0} ||| number {0} ||| {0} 号
+à droite ||| on the right ||| 在右边
+à gauche ||| on the left ||| 在左边
+droit devant ||| straight ahead ||| 正前方
+devant, {0} ||| ahead, {0} ||| 前方，{0}
+derrière, {0} ||| behind, {0} ||| 后方，{0}
+derrière toi ||| behind you ||| 在你身后
+à {0} mètres ||| {0} meters away ||| 距离 {0} 米
+Tu n'as aucune balise holographique ||| You don't have any holographic beacon ||| 你没有任何全息信标
+Je ne connais pas de balise de ce nom : {0} ||| I don't know any beacon with that name: {0} ||| 我不知道叫这个名字的信标：{0}
+Balise {0} ||| Beacon {0} ||| 信标 {0}
+, sur {0} ||| , on {0} ||| ，在 {0}
+{0} balises. ||| {0} beacons. ||| {0} 个信标。
+{0} balise. ||| {0} beacon. ||| {0} 个信标。
+Sur {0} : {1} ||| On {0}: {1} ||| {0}：{1}
+. Attention, réglée pour attirer les relais : {0} ||| . Careful, set to lure relays: {0} ||| 。注意，设置为吸引中继站：{0}
+Cette balise n'existe plus ||| This beacon no longer exists ||| 这个信标已经不存在了
+Je laisse tomber la balise ||| I'm dropping the beacon ||| 不再跟踪这个信标
+Jarvis : parler (maintenir) ||| Jarvis: talk (hold) ||| Jarvis：说话（按住）
+Jarvis : marche ||| Jarvis: on ||| Jarvis：开启
+Jarvis : arrêt ||| Jarvis: off ||| Jarvis：关闭
+Pose-toi sur la planète d'abord. ||| Land on the planet first. ||| 先降落到行星上。
+Aucun trou à reboucher sur {0}. ||| No hole to fill on {0}. ||| {0} 上没有需要填平的坑。
+{0} trous sur {1}. ||| {0} holes on {1}. ||| {1} 上有 {0} 个坑。
+{0} trou sur {1}. ||| {0} hole on {1}. ||| {1} 上有 {0} 个坑。
+Tu as {0} fondations et {1} de sable. Je rebouche ? ||| You have {0} foundations and {1} soil pile. Shall I fill them? ||| 你有 {0} 个地基和 {1} 沙土。要我填平吗?
+Tu as quitté la planète. Rien n'est rebouché. ||| You left the planet. Nothing was filled. ||| 你已离开这个行星。什么都没有填平。
+L'outil de terrassement du jeu n'est pas prêt. Rien n'est rebouché. ||| The game's terraforming tool is not ready. Nothing was filled. ||| 游戏的地形工具还没准备好。什么都没有填平。
+Coût : {0} fondations et {1} de sable. ||| Cost: {0} foundations and {1} soil pile. ||| 花费：{0} 个地基和 {1} 沙土。
+{0} trous rebouchés. ||| {0} holes filled. ||| 已填平 {0} 个坑。
+Trou rebouché. ||| Hole filled. ||| 坑已填平。
+{0} trous rebouchés sur {1}. Il manque des fondations ou du sable. ||| {0} holes filled out of {1}. Not enough foundations or soil pile. ||| 填平了 {1} 个坑中的 {0} 个。地基或沙土不够。
+Attaques ||| Attacks ||| 进攻
+Nuée des ombres ||| Dark Fog ||| 黑雾
+Filons épuisés ||| Depleted veins ||| 矿脉枯竭
+Vol ||| Flight ||| 飞行
+Mécha ||| Mecha ||| 机甲
+Rapports de combat ||| Combat reports ||| 战斗报告
+Purge du système ||| System purge ||| 清剿星系
+Balises ||| Beacons ||| 信标
+Volume de Jarvis ||| Jarvis volume ||| Jarvis 音量
+Annonces ||| Announcements ||| 播报
+Essentielles ||| Essential ||| 必要
+Importantes ||| Important ||| 重要
+Toutes ||| All ||| 全部
+Types d'annonces ||| Announcement types ||| 播报类型
+Filon épuisé ||| Depleted vein ||| 矿脉枯竭
+Chaque filon ||| Every vein ||| 每条矿脉
+Ordres de combat à la voix ||| Voice combat orders ||| 语音战斗指令
+Reprendre la dernière partie au lancement ||| Resume the last game at launch ||| 启动时继续上次的游戏
+Réglages de la voix (nom, voix, langue, micro) ||| Voice settings (name, voice, language, microphone) ||| 语音设置（名字、声音、语言、麦克风）
+Ouvrir ||| Open ||| 打开
+Le jeu lit aussi ses annonces (Son > Volume de diffusion système) : mets-le à 0 pour ne pas les entendre deux fois. ||| The game also reads its own announcements (Audio > System broadcast volume): set it to 0 so you don't hear them twice. ||| 游戏也会朗读自己的播报（声音 > 系统播报音量）：把它调到 0，就不会听到两遍。
+Annonces dites. Clic : les couper. ||| Announcements on. Click: turn them off. ||| 播报已开启。点击：关闭。
+Annonces coupées. Clic : les remettre. ||| Announcements off. Click: turn them back on. ||| 播报已关闭。点击：重新开启。
+Changer ces touches ||| Change these keys ||| 更改这些按键
+Changer ||| Change ||| 更改
+Quand une foreuse n'a plus rien à extraire ||| When a mining machine has nothing left to extract ||| 当某台采矿机已无矿可采时
+Quand ce minerai n'est plus exploité sur la planète ||| When this ore is no longer mined on the planet ||| 当该星球上不再开采这种矿物时
+Aucune partie en cours. ||| No game in progress. ||| 没有正在进行的游戏。
+Un chantier attend déjà ton accord. Dis « valide le chantier » ou « annule le chantier ». ||| A construction is already waiting for your approval. Say "approve the construction" or "cancel the construction". ||| 已有一个工地在等待你的同意。请说“确认工地”或“取消工地”。
+{0} gisements enterrés ou sous l'eau. ||| {0} ore deposits buried or under water. ||| {0} 个矿藏被掩埋或在水下。
+Il manque jusqu'à {0} fondations. ||| Up to {0} foundations missing. ||| 最多缺少 {0} 个地基。
+Il manque jusqu'à {0} blocs de terre. ||| Up to {0} soil pile missing. ||| 最多缺少 {0} 沙土。
+Je les fais ressortir ? ||| Shall I bring them back up? ||| 要我让它们露出来吗？
+Impossible pour l'instant. ||| Not possible right now. ||| 暂时无法完成。
+{0} filons ressortis sur {1}. ||| {0} veins brought back up out of {1}. ||| {1} 条矿脉中已露出 {0} 条。
+Il manque {0} fondations. ||| {0} foundations missing. ||| 缺少 {0} 个地基。
+Il manque {0} blocs de terre. ||| {0} soil pile missing. ||| 缺少 {0} 沙土。
+Rien à poser. ||| Nothing to place. ||| 没有需要放置的东西。
+{0} grandes foreuses, {1} stations, {2} centrales, {3} tours de Tesla. ||| {0} advanced mining machines, {1} stations, {2} power plants, {3} Tesla towers. ||| {0} 台大型采矿机，{1} 座物流站，{2} 座发电站，{3} 座电力感应塔。
+Il manque {0} grandes foreuses dans le mécha. ||| {0} advanced mining machines missing in the mecha. ||| 机甲中缺少 {0} 台大型采矿机。
+Il manque {0} stations dans le mécha. ||| {0} stations missing in the mecha. ||| 机甲中缺少 {0} 座物流站。
+{0} sans courant. ||| {0} without power. ||| {0} 个没有电力。
+Je lance les drones ? ||| Shall I send the drones? ||| 要我派出无人机吗？
+Mise en production. ||| Going into production. ||| 投入生产。
+Plus rien n'attend. ||| Nothing is waiting anymore. ||| 已没有等待中的工地。
+D'accord, j'ai tout retiré. ||| All right, I removed everything. ||| 好的，我已全部撤除。
+{0} grandes foreuses ||| {0} advanced mining machines ||| {0} 台大型采矿机
+{0} stations ||| {0} stations ||| {0} 座物流站
+{0} centrales géothermiques ||| {0} geothermal power stations ||| {0} 座地热发电站
+Casque ||| Headset ||| 耳机
+Je joue avec un casque ||| I play with a headset ||| 我戴耳机玩
+Avec un casque, Jarvis entend ton « oui » ou ton « non » pendant qu'il pose sa question : plus besoin d'attendre le bip. Sans casque, ne coche pas : le micro l'entendrait parler, il pourrait se répondre à lui-même et tourner en boucle. ||| With a headset, Jarvis hears your "yes" or "no" while he is asking his question: no need to wait for the beep. Without a headset, leave it unchecked: the microphone would hear him speak, he could answer himself and loop forever. ||| 戴耳机时，Jarvis 在提问的同时就能听到你的“是”或“不”，不必等提示音。没戴耳机请不要勾选：麦克风会听到他自己说话，他可能自问自答，陷入无限循环。
+Station {0} ||| Station {0} ||| 物流站 {0}
+. Je te guide ? ||| . Shall I guide you? ||| 。要我带你去吗？
+Cette station n'existe plus ||| This station no longer exists ||| 这个物流站已经不存在了
+Je laisse tomber la station ||| I'm dropping the station ||| 不再跟踪这个物流站
+Planète vierge et liquide. ||| Virgin ocean planet. ||| 未开发的海洋星球。
+{0} gisements sous l'eau. ||| {0} deposits under water. ||| 水下有 {0} 处矿脉。
+Je pose le socle de la base et je fais ressortir les filons ? ||| Shall I lay the base foundation and raise the veins? ||| 要我铺设基地地基并让矿脉露出水面吗？
+{0} échangeurs d'énergie ||| {0} energy exchangers ||| {0} 个能量枢纽
+{0} pompes à eau ||| {0} water pumps ||| {0} 个抽水站
+{0} bâtiments resteront sans courant. ||| {0} buildings will stay without power. ||| {0} 座建筑将没有电力。
+Planète vierge. ||| Untouched planet. ||| 未开发的星球。
+Aucun bétonnage en cours. ||| No paving in progress. ||| 当前没有在铺设地基。
+Bétonnage arrêté. ||| Paving stopped. ||| 地基铺设已停止。
+Le bétonnage est déjà en cours. ||| Paving is already in progress. ||| 地基铺设已在进行中。
+{0} est déjà entièrement bétonnée, aux bonnes couleurs. ||| {0} is already fully paved, in the right colors. ||| {0}已全部铺满地基，颜色也正确。
+{0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge. ||| {0}: {1} cells to pave and {2} to repaint, production area in yellow, the rest in red. ||| {0}：需铺设 {1} 格，重新上色 {2} 格，生产区为黄色，其余为红色。
+Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations (stations de la planète et mécha) et {3} de sable. ||| It takes {0} foundations and about {1} soil. You have {2} foundations (planet's stations and mecha) and {3} soil. ||| 需要 {0} 个地基和约 {1} 沙土。你有 {2} 个地基（本行星物流站和机甲）和 {3} 沙土。
+Je m'arrêterai quand il n'y en aura plus. ||| I will stop when there is none left. ||| 用完时我会停下。
+Je bétonne ? ||| Shall I pave? ||| 要开始铺设吗？
+Tu as quitté la planète. Rien n'est bétonné. ||| You left the planet. Nothing is paved. ||| 你已离开行星。没有铺设任何地基。
+Bétonnage lancé. Je te préviens quand c'est fini. ||| Paving started. I will tell you when it is done. ||| 已开始铺设地基。完成后我会通知你。
+{0} fondations posées, {1} cases repeintes, {2} de sable. ||| {0} foundations laid, {1} tiles repainted, {2} soil. ||| 铺设 {0} 个地基，重新上色 {1} 格，消耗 {2} 沙土。
+tu as quitté la planète ||| you left the planet ||| 你已离开行星
+il manque des fondations ||| not enough foundations ||| 地基不足
+il manque du sable ||| not enough soil ||| 沙土不足
+Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront. ||| Warning: {0} % of the planet is under water. The paving will fill it in and the water pumps will stop. ||| 注意：行星有 {0} % 在水下。铺设地基会填平水面，抽水站将停止工作。
+{0} : {1} cases à bétonner et {2} à repeindre, toute la planète de la même couleur. ||| {0}: {1} cells to pave and {2} to repaint, the whole planet in one color. ||| {0}：需铺设 {1} 格，重新上色 {2} 格，整个行星使用同一种颜色。
+{0} est déjà entièrement bétonnée. ||| {0} is already fully paved. ||| {0}已全部铺满地基。
+Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations (stations, coffres de la planète et mécha) et {3} de sable. ||| It takes {0} foundations and about {1} soil. You have {2} foundations (planet's stations, chests and mecha) and {3} soil. ||| 需要 {0} 个地基和约 {1} 沙土。你有 {2} 个地基（本行星物流站、储物箱和机甲）和 {3} 沙土。
+Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le mécha et {3} de sable. ||| It takes {0} foundations and about {1} soil. You have {2} foundations in the mecha and {3} soil. ||| 需要 {0} 个地基和约 {1} 沙土。机甲中有 {2} 个地基和 {3} 沙土。
+Touches de Jarvis (parler, marche, arrêt) ||| Jarvis keys (talk, on, off) ||| Jarvis 按键（说话、开启、关闭）
+Les drones sont lancés. ||| The drones are on their way. ||| 无人机已出发。
+Voir ||| View ||| 查看
+Changer ces touches (Commandes clavier, tout en bas) ||| Change these keys (Keyboard controls, at the very bottom) ||| 更改这些按键（键盘设置，最下方）
+Seulement quand ce minerai n'est plus exploité sur la planète ||| Only when this ore is no longer mined on the planet ||| 仅当该矿物在本行星上不再被开采时

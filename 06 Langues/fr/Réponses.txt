@@ -1,0 +1,461 @@
+﻿# Réponses du mod (fr). Une entrée : « fr: » la phrase du code, puis « fr: » sa traduction. {0}, {1}... = valeurs ; \n = retour à la ligne. Ligne vide = le français.
+
+# ---- 01 JarvisDSP.cs
+fr: Le jeu ne répond pas (chargement en cours, ou fenêtre en arrière-plan figée).
+fr: Aucune partie en cours (menu principal ou chargement).
+fr: (sur {0})
+fr: (disponible sur {0}, attendu sur {1})
+fr: produit hors machines classiques (collecteur, fractionneur, récepteur...)
+fr: aucun producteur ici, stock {0} : voir le transport
+fr: AUCUNE production
+fr: producteurs SANS COURANT ({0}/{1})
+fr: en amont, manque de {0} ({1}/{2} producteurs à l'arrêt)
+fr: produit mais pas acheminé ({0}/{1} producteurs pleins) : transport
+fr: capacité insuffisante : {0}/min possible pour {1}/min demandés
+fr: capacité suffisante, répartition ou transport à vérifier ({0}/{1} en marche)
+fr: aucun
+fr: . Bloque aussi :
+fr: (+{0} autres)
+fr: Préciser ?nom=
+fr: Objet introuvable : {0}
+fr: Plusieurs objets : {0}
+fr: {0} : ni produit ni consommé pour l'instant.
+fr: Total : {0}
+fr: Attendu par {0} machines. Cause : {1}
+fr: prod {0}/min (réf {1}), conso {2}/min (réf {3}), stock {4}
+fr: , producteurs {0}/{1} en marche
+fr: , {0} en manque
+fr: , {0} pleins
+fr: , {0} sans courant
+fr: , {0} réseaux sur {1}
+fr: , {0} réseau sur {1}
+fr: , à {0}
+fr: , satisfaction {0}
+fr: , {0} réseau(x) en déficit
+fr: , {0} générateur(s) sans combustible
+fr: , accumulé {0}J
+fr: ({0} sans combustible)
+fr: {0} planète(s) sans souci
+fr: Assez de courant partout
+fr: Manque de courant : {0}
+fr: . Et {0} autres planètes
+fr: . Générateurs sans combustible : {0}
+fr: et {0} autres
+fr: Stations : {0} ; batterie <10% : {1} ; interstellaires sans vaisseau : {2} ; avec vaisseaux mais sans propulseur de distorsion : {3} ; sans drone : {4}
+fr: mode pacifique
+fr: ennemi passif
+fr: trêve : encore {0}
+fr: Ruche {0} ({1}) : niveau {2}, menace {3}, vagues {4}, unités {5}
+fr: , ATTAQUE EN COURS
+fr: Base au sol numéro {0} sur {1} : rasée, trou ouvert
+fr: Base au sol numéro {0} sur {1} : niveau {2}, menace {3}, vagues {4}, unités {5}
+fr: Défense {0} : {1} tourelles, {2} sans munitions
+fr: {0} ruche(s)/base(s) proches sous 50% de menace
+fr: {0} ruche(s) sans menace dans d'autres systèmes
+fr: AUCUNE recherche en cours
+fr: niv. {0}
+fr: , reste {0}
+fr: , À L'ARRÊT
+fr: Cubes : {0}
+fr: File : {0}
+fr: vide
+fr: {0} sur {1} : {2} restants, {3}/min
+fr: , épuisé dans {0}
+fr: , pas d'extraction
+fr: Icarus n'est pas sur une planète exploitée.
+fr: {0} à {1} m :
+fr: pétrole, ne s'épuise pas complètement (le débit baisse)
+fr: {0} restants, {1}/{2} filons exploités, {3} foreuse(s)
+fr: dont {0} à l'arrêt (pleine ou sans courant)
+fr: , pas exploité
+fr: , inépuisable avec tes recherches
+fr: -> partie exploitée vidée dans {0}
+fr: (à plein régime {0}/min : {1})
+fr: {0} : produit {1}, demandé {2}, voiles {3}, structure {4}/{5}, cellules {6}/{7}
+fr: aucune
+
+# ---- 01a Journal.cs
+fr: Pas encore assez de relevés ({0}). Il en faut deux, un toutes les 5 minutes.
+fr: stable à {0}
+fr: Ruche {0} ({1}) :
+fr: Base au sol {0} ({1}) :
+fr: NOUVELLE, niveau {0}, menace {1}, unités {2}
+fr: menace {0}, niveau {1}, unités {2}
+fr: , {0} vague(s) lancée(s)
+fr: {0} ({1}) : disparue
+fr: {0} ruches ou bases sans changement
+fr: Nuée des ombres : rien à signaler
+fr: Énergie {0} : demande {1}, capacité {2}
+fr: , satisfaction tombée à {0}
+fr: Stock en baisse, {0} : {1} (prod {2}/min, conso {3}/min)
+fr: Production en baisse, {0} : {1} par minute
+fr: Production en hausse, {0} : {1} par minute
+fr: Production : pas de changement marquant
+fr: Objet introuvable dans le journal : {0}
+fr: (heure | prod/min | conso/min | stock)
+fr: Goulot qui s'aggrave, {0} : {1} machines bloquées
+fr: Goulot qui s'améliore, {0} : {1} machines bloquées
+fr: Filon {0} sur {1} : {2}, vide dans {3} à ce rythme
+
+# ---- 01b Copilote.cs
+fr: {0} années-lumière
+fr: {0} unités astronomiques
+fr: . Attention, {0} est sur la route. Fais un détour
+fr: Distorsion impossible jusque là : pas assez d'énergie ni de recharge. Mets du combustible dans le mécha
+fr: Environ {0} en distorsion
+fr: Environ {0} à vitesse maximale
+fr: , {0} arrêts et {1} de recharge
+fr: , {0} arrêt et {1} de recharge
+fr: , mais il faut {0} de recharge pour l'atteindre
+fr: . Attention, pas assez de propulseurs de distorsion : {0} pour {1}
+fr: . Sans distorsion, c'est très long
+fr: {0} secondes
+fr: {0} minutes
+fr: {0} heures
+
+# ---- 01c Vol.cs
+fr: la ruche {0}
+fr: Ruche du système {0}
+fr: Base numéro {0}
+fr: , menace à {0}
+fr: Menace {0}
+fr: Le repère de navigation est désactivé dans la configuration du mod
+fr: Itinéraire remis
+fr: Itinéraire annulé
+fr: Je ne connais pas de planète ou d'étoile de ce nom : {0}
+fr: Tu es déjà sur {0}
+fr: Tu n'as encore aucune usine
+fr: Tu es déjà dessus
+fr: Je ne connais pas encore ta dernière planète
+fr: Je ne trouve pas la menace numéro {0}
+fr: Aucune menace dans tes systèmes
+fr: Je ne trouve pas cette ruche
+fr: Il faut être en vol dans l'espace
+fr: Aucune étoile droit devant
+fr: Retour au cap précédent, {0}
+fr: Aucun itinéraire en cours
+fr: Cap sur {0}
+
+# ---- 01d Ordres.cs
+fr: Rien à annuler
+fr: Les ordres de combat sont désactivés (fenêtre de réglage de la voix)
+fr: Le mécha est détruit
+fr: Impossible en distorsion
+fr: Ferme d'abord la fenêtre ouverte
+fr: Mode combat annulé, la flotte rentre
+fr: Mode combat. {0}
+fr: Fin du mode combat
+fr: Au sol : {0}.
+fr: Dans l'espace : {0}
+fr: Flotte au sol
+fr: Flotte spatiale
+fr: La flotte rentre
+fr: Ordres : mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+fr: {0} indisponible
+fr: {0} : toutes dehors
+fr: {0} : toutes prêtes
+fr: Dehors
+fr: . Prêtes : {0}
+fr: Prêtes
+fr: Décochées
+fr: Sans vaisseau
+fr: Pas de flotte en distorsion
+fr: Aucune flotte disponible
+fr: La flotte est désactivée dans l'écran de combat
+fr: Impossible de sortir la flotte ici
+fr: Je ne connais pas l'unité {0}
+fr: Énergie du mécha trop basse
+fr: . Unité décochée : {0}
+fr: L'unité {0} est déjà dehors
+fr: La flotte est déjà dehors
+fr: Aucun vaisseau prêt
+fr: Unité {0} lancée
+fr: Une unité lancée
+fr: {0} unités lancées
+fr: Aucune flotte dehors
+fr: La flotte revient
+fr: , couvre {0} de la planète avec {1} générateurs
+fr: , couvre {0} de la planète avec {1} générateur
+fr: Il faut être sur une planète
+fr: Attaque en cours.
+fr: {0} tourelles, {1} sans munitions
+fr: {0} tourelles, toutes armées
+fr: Pas de bouclier
+fr: Bouclier chargé à {0}
+fr: Aucune base ennemie active
+fr: {0} bases ennemies, la plus menaçante est la numéro {1}, à {2}
+fr: {0} base ennemie, la numéro {1}, à {2}
+fr: Je ne connais pas cette touche
+
+# ---- 01f Rapport de combat.cs
+fr: , et {0} autres
+fr: Ennemis détruits : {0}. Vaisseaux perdus : {1}
+fr: . Bâtiments perdus : {0}
+fr: Aucun vaisseau perdu
+fr: Vaisseaux perdus, {0} : {1}
+fr: . Bâtiments perdus, {0} : {1}
+fr: . Ennemis détruits : {0}
+fr: Rien n'a été détruit pendant ce combat
+
+# ---- 01g Bataille.cs
+fr: noyau
+fr: noyaux
+fr: usine
+fr: usines
+fr: tourelle
+fr: tourelles
+fr: récepteur
+fr: récepteurs
+fr: bouclier
+fr: boucliers
+fr: pont
+fr: ponts
+fr: vaisseau
+fr: vaisseaux
+fr: {0} bases rasées, trous ouverts
+fr: 1 base rasée, trou ouvert
+fr: . Elle est morte
+fr: , {0} autres morceaux debout
+fr: , {0} graines
+fr: , {0} graine
+fr: , mais le jeu la compte encore vivante
+fr: racine {0}, relais {1}, graines {2}, bâtiments {3}, morceaux {4}
+fr: Il faut être sur la planète
+fr: Bases de {0}
+fr: Aucune ruche ici, on est entre deux étoiles
+fr: Aucune ruche active dans ce système
+fr: Pas de ruche {0} active dans ce système
+fr: {0} est trop loin pour un scan
+fr: {0}, niveau {1}
+fr: , {0} relais
+fr: . Plus rien à détruire
+fr: , sauf
+fr: Noyau actif
+fr: Noyau détruit
+fr: . Attention, le remplissage automatique de la flotte est coupé
+fr: . On attaque quoi ?
+fr: Réserves de {0}. Matière {1}, énergie {2}
+fr: matière {0}/{1}, énergie {2}/{3}, matière produite {4}, dépensée {5}
+fr: Aucun combat suivi. Dis d'abord : scanne la ruche
+fr: {0} sur {1}
+fr: Rien à compter ici
+fr: Noyau de {0} détruit, mais il reste {1} relais
+fr: , surtout vers {0}
+fr: , vers {0}
+fr: . Je mets le cap ?
+fr: Plus de {0}
+fr: les relais
+fr: la graine
+fr: les bases
+fr: Il n'y en a pas au sol
+fr: les {0} ennemis
+fr: les {0} des bases
+fr: Il faut être dans l'espace
+fr: Rien à attaquer ici, on est entre deux étoiles
+fr: Il n'y en a pas sur une ruche
+fr: le noyau de {0}
+fr: les {0} de {1}
+fr: Ces cibles sont encore protégées. Détruis le reste d'abord
+fr: {0} ici
+fr: Noyau déjà détruit.
+fr: ce qui l'entourait
+fr: Aucune graine dans le coin
+fr: Aucun relais dans ce système
+fr: Aucune base sur cette planète
+fr: Je ne trouve aucune cible sur {0}
+fr: La cible la plus proche est à {0} mètres, trop loin pour la flotte. Rapproche-toi, chef
+fr: Cible à {0} unités astronomiques. La flotte fait demi-tour à 2. Rapproche-toi, chef
+fr: . J'ai coché « Attaquer les structures »
+fr: . J'ai coché l'attaque des relais
+fr: La flotte attaque {0}
+fr: Évasion
+fr: . Cap sur {0}
+fr: . Attention, {0} est sur la route
+fr: Évasion annulée
+fr: . La flotte revient
+
+# ---- 01h Recherche et graines.cs
+fr: Retour au cap précédent
+fr: Je n'ai rien demandé
+fr: D'accord
+fr: Préciser ?produit= ou ?trouve=
+fr: Tu n'en produis nulle part
+fr: Sur {0}
+fr: , {0} par minute
+fr: , {0} en stock
+fr: . Aussi sur {0}
+fr: , à {0} mètres
+fr: Aucune station n'en a
+fr: Ici même
+fr: , station {0}
+fr: , {0} dedans
+fr: Base principale : {0}
+fr: , elle fabrique {0} sortes de bâtiments
+fr: {0} planètes avec des bâtiments. Les plus grosses : {1}
+fr: {0} planète avec des bâtiments. Les plus grosses : {1}
+fr: {0} ({1}) : {2} bâtiments
+fr: {0} kilomètres
+fr: vers {0}, à {1}
+fr: . Elle se plantera dans {0}
+fr: , {0} en distorsion
+fr: . Je ne vois que ce système. Il faudrait {0}
+fr: Aucune graine en vue
+fr: {0} graines en route. La plus proche va {1}
+fr: Une graine {0}
+fr: . Je mets le cap dessus ?
+fr: Graine {0}
+fr: Elle n'est plus là
+fr: Cap sur la graine annulé
+fr: Cap sur la graine
+fr: . On y va ?
+
+# ---- 01i Exploration.cs
+fr: l'exploration de l'univers niveau {0}
+fr: géante gazeuse
+fr: océan
+fr: {0} veines
+fr: . {0} planètes cachées. Pour en voir plus, il faudrait {1}
+fr: J'étudie {0} planètes. Redemande dans une minute
+fr: Aucune planète connue n'en a
+fr: {0}, à {1}
+fr: . {0} autres
+fr: . {0} autre
+fr: Tout ce qui est demandé tourne comme prévu
+fr: {0} : {1} du prévu, {2} sur {3} par minute
+fr: Purge arrêtée
+fr: Il faut être dans un système
+fr: La Nuée des ombres est désactivée dans cette partie
+fr: Système {0} déjà propre
+fr: {0} niveau {1}
+fr: {0} relais
+fr: {0} planètes occupées
+fr: {0} planète occupée
+fr: Purge de {0}.
+fr: Elle est jeune : on commence par {0}
+fr: On commence par {0}
+fr: Il ne reste que des relais en vol
+fr: {0} est trop forte pour l'instant.
+fr: On commence ici, {0} : {1}
+fr: On commence par {0} : {1}
+fr: {0} bases
+fr: {0} base
+
+# ---- 01j Balises.cs
+fr: numéro {0}
+fr: à droite
+fr: à gauche
+fr: droit devant
+fr: devant, {0}
+fr: derrière, {0}
+fr: derrière toi
+fr: à {0} mètres
+fr: Tu n'as aucune balise holographique
+fr: Je ne connais pas de balise de ce nom : {0}
+fr: Balise {0}
+fr: , sur {0}
+fr: {0} balises.
+fr: {0} balise.
+fr: Sur {0} : {1}
+fr: . Attention, réglée pour attirer les relais : {0}
+fr: Cette balise n'existe plus
+fr: Je laisse tomber la balise
+fr: . Je te guide ?
+fr: Cette station n'existe plus
+fr: Je laisse tomber la station
+fr: Station {0}
+
+# ---- 01l Touches.cs
+fr: Jarvis : parler (maintenir)
+fr: Jarvis : marche
+fr: Jarvis : arrêt
+
+# ---- 01n Trous.cs
+fr: Pose-toi sur la planète d'abord.
+fr: Aucun trou à reboucher sur {0}.
+fr: {0} trous sur {1}.
+fr: {0} trou sur {1}.
+fr: Tu as {0} fondations et {1} de sable. Je rebouche ?
+fr: Tu as quitté la planète. Rien n'est rebouché.
+fr: L'outil de terrassement du jeu n'est pas prêt. Rien n'est rebouché.
+fr: Coût : {0} fondations et {1} de sable.
+fr: {0} trous rebouchés.
+fr: Trou rebouché.
+fr: {0} trous rebouchés sur {1}. Il manque des fondations ou du sable.
+
+# ---- 01p Options.cs
+fr: Attaques
+fr: Nuée des ombres
+fr: Filons épuisés
+fr: Vol
+fr: Mécha
+fr: Rapports de combat
+fr: Purge du système
+fr: Balises
+fr: Volume de Jarvis
+fr: Annonces
+fr: Essentielles
+fr: Importantes
+fr: Toutes
+fr: Types d'annonces
+fr: Filon épuisé
+fr: Chaque filon
+fr: Quand une foreuse n'a plus rien à extraire
+fr: Quand ce minerai n'est plus exploité sur la planète
+fr: Ordres de combat à la voix
+fr: Reprendre la dernière partie au lancement
+fr: Je joue avec un casque
+fr: Réglages de la voix (nom, voix, langue, micro)
+fr: Ouvrir
+fr: Changer ces touches
+fr: Changer
+fr: Le jeu lit aussi ses annonces (Son > Volume de diffusion système) : mets-le à 0 pour ne pas les entendre deux fois.
+fr: Casque
+fr: Avec un casque, Jarvis entend ton « oui » ou ton « non » pendant qu'il pose sa question : plus besoin d'attendre le bip. Sans casque, ne coche pas : le micro l'entendrait parler, il pourrait se répondre à lui-même et tourner en boucle.
+fr: Annonces dites. Clic : les couper.
+fr: Annonces coupées. Clic : les remettre.
+
+# ---- 01s Exploiter.cs
+fr: Aucune partie en cours.
+fr: Un chantier attend déjà ton accord. Dis « valide le chantier » ou « annule le chantier ».
+fr: Planète vierge et liquide.
+fr: Planète vierge.
+fr: {0} gisements sous l'eau.
+fr: {0} gisements enterrés ou sous l'eau.
+fr: Il manque jusqu'à {0} fondations.
+fr: Il manque jusqu'à {0} blocs de terre.
+fr: Je pose le socle de la base et je fais ressortir les filons ?
+fr: Je les fais ressortir ?
+fr: Impossible pour l'instant.
+fr: Il manque {0} fondations.
+fr: Il manque {0} blocs de terre.
+fr: Il manque {0} grandes foreuses dans le mécha.
+fr: Il manque {0} stations dans le mécha.
+fr: Rien à poser.
+fr: {0} grandes foreuses
+fr: {0} stations
+fr: {0} échangeurs d'énergie
+fr: {0} pompes à eau
+fr: {0} centrales géothermiques
+fr: Je lance les drones ?
+fr: Mise en production.
+fr: Plus rien n'attend.
+fr: D'accord, j'ai tout retiré.
+
+# ---- 01v Beton.cs
+fr: Aucun bétonnage en cours.
+fr: Bétonnage arrêté.
+fr: Le bétonnage est déjà en cours.
+fr: {0} est déjà entièrement bétonnée.
+fr: {0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge.
+fr: {0} : {1} cases à bétonner et {2} à repeindre, toute la planète de la même couleur.
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations (stations, coffres de la planète et mécha) et {3} de sable.
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le mécha et {3} de sable.
+fr: Je m'arrêterai quand il n'y en aura plus.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
+fr: Je bétonne ?
+fr: Tu as quitté la planète. Rien n'est bétonné.
+fr: Bétonnage lancé. Je te préviens quand c'est fini.
+fr: {0} fondations posées, {1} cases repeintes, {2} de sable.
+fr: tu as quitté la planète
+fr: il manque du sable
+fr: il manque des fondations
