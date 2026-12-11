@@ -2,6 +2,13 @@
 
 Full notes, downloads and older versions: [Releases](https://github.com/Zikfreed-Mods/Jarvis-DSP/releases).
 
+## Jarvis Voice Command 1.3.1 — Jarvis Cortex 0.3.0 (2026-12-12)
+
+- Fixed: the GitHub launcher could not install or update anything ("No answer" error). This affects the 1.2.0 and 1.3.0 launchers:
+  they cannot update themselves, so download [Jarvis.Launcher.exe](https://github.com/Zikfreed-Mods/Jarvis-DSP/releases/latest/download/Jarvis.Launcher.exe) again.
+- Launcher guide: Jarvis Cortex is now on Thunderstore too.
+- This version is not on Thunderstore: with r2modman nothing is broken and nothing changes, so keep 1.3.0.
+
 ## Jarvis Voice Command 1.3.0 — Jarvis Cortex 0.3.0 (2026-12-11)
 
 - Three new languages: German, Spanish and Japanese (voice, answers, manual, launcher). Translated with AI: corrections welcome.

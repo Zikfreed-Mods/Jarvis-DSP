@@ -72,7 +72,7 @@ Jarvis устанавливается и обновляется через r2mod
 
 УСТАНОВКА
 • Лаунчером с GitHub: «Install / Update», затем «Jarvis + Cortex».
-• Cortex пока нет на Thunderstore: если у тебя r2modman, возьми лаунчер с GitHub (кнопка «Releases page» ниже).
+• С r2modman: найди «Jarvis Cortex DSP» и установи его.
 • Ещё нужен ИИ, установленный на этом ПК: приложение Claude (вкладка Code), VS Code, Claude Code, ChatGPT Codex, Qwen Code… Чат в браузере до игры не достаёт.
 
 ПОДКЛЮЧЕНИЕ

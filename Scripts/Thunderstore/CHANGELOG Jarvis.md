@@ -2,6 +2,10 @@
 
 Full notes, downloads and older versions: [Releases](https://github.com/Zikfreed-Mods/Jarvis-DSP/releases).
 
+## 1.3.1 (2026-12-12)
+
+- GitHub only: repairs the GitHub launcher. Not published on Thunderstore, where nothing was broken.
+
 ## 1.3.0 (2026-12-11)
 
 - Three new languages: German, Spanish and Japanese (voice, answers, manual, launcher). Translated with AI: corrections welcome.

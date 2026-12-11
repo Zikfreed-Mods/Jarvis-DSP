@@ -33,7 +33,7 @@ Dos formas, a elegir. El mod es el mismo; solo cambian la instalación y el laun
 | Actualizaciones | r2modman | el launcher: «Buscar actualizaciones» y luego «Actualizar» |
 | Iniciar el juego | «Start modded» en r2modman, o «Jugar» en el launcher | «Jugar» en el launcher, sin r2modman |
 | Internet | solo r2modman; su launcher nunca se conecta | el launcher, solo cuando haces clic |
-| Cortex (para una IA) | todavía no está en Thunderstore | opción «Jarvis + Cortex» al instalar |
+| Cortex (para una IA) | busca **Jarvis Cortex DSP** (Jarvis viene con él) | opción «Jarvis + Cortex» al instalar |
 
 En ambos casos, la primera vez Windows puede decir «Windows protegió su PC»: «Más información», y luego «Ejecutar de todas
 formas» (los programas no están firmados). La voz arranca y se detiene con el juego.
@@ -44,8 +44,8 @@ formas» (los programas no están firmados). La voz arranca y se detiene con el 
 2. Busca **Jarvis Voice DSP** e instálalo (BepInEx viene con él).
 3. **Start modded**. Las actualizaciones llegan por r2modman.
 
-> **Jarvis Cortex** (el segundo mod, para conectar una IA a tu partida) todavía no está en Thunderstore:
-> por ahora solo se instala con el launcher de GitHub. Jarvis funciona perfectamente sin él.
+> **Jarvis Cortex** (el segundo mod, para conectar una IA a tu partida) también está en Thunderstore:
+> busca **Jarvis Cortex DSP** e instálalo; r2modman añade Jarvis con él. Jarvis funciona perfectamente sin él.
 
 ### Con GitHub
 

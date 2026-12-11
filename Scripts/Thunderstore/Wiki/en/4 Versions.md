@@ -6,6 +6,11 @@
 
 The most recent version is at the top.
 
+## Version 1.3.1 — launcher repaired (2026-12-12)
+
+- **Fixed**: the GitHub launcher could not install or update anything ("No answer"). The 1.2.0 and 1.3.0 launchers cannot repair themselves: download **[Jarvis.Launcher.exe](https://github.com/Zikfreed-Mods/Jarvis-DSP/releases/latest/download/Jarvis.Launcher.exe)** again. This version is not on Thunderstore: with r2modman nothing is broken and nothing changes, so keep 1.3.0.
+- **Launcher guide**: Cortex is on Thunderstore too.
+
 ## Version 1.3.0 — German, Spanish, Japanese (2026-12-11)
 
 - **Three new languages**: German, Spanish and Japanese, for the voice, the answers, the manual and the launcher.

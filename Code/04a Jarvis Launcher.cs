@@ -1211,7 +1211,7 @@ static class Installation
         {
             Dictionary<string, object> r = new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Deserialize<Dictionary<string, object>>(Lire("https://api.github.com/repos/" + Depot + "/releases/latest", true));
             Version v = new Version();
-            foreach (Dictionary<string, object> a in ((object[])r["assets"]).Cast<Dictionary<string, object>>())
+            foreach (Dictionary<string, object> a in ((System.Collections.IEnumerable)r["assets"]).Cast<Dictionary<string, object>>())
             {
                 string nom = (string)a["name"];
                 string url = (string)a["browser_download_url"];

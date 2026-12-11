@@ -9,7 +9,7 @@ langue = es-ES
 cortex = Configurar Cortex (tu IA)
 cortex_titre = Configurar Cortex
 cortex_absent = Cortex no está instalado: elige «Jarvis + Cortex» en Instalar / Actualizar para conectar tu IA al juego.
-cortex_absent_r2modman = Cortex aún no está en Thunderstore: instálalo con el launcher de GitHub (Jarvis.Launcher.exe) eligiendo «Jarvis + Cortex».
+cortex_absent_r2modman = Cortex no está instalado: en r2modman, busca «Jarvis Cortex DSP» e instálalo.
 cortex_ia = Tu IA:
 cortex_etat_mod = Cortex {version} instalado
 cortex_etat_dossier = Carpeta de la IA lista (Documents\Dyson Sphere Program\Jarvis IA)
@@ -171,7 +171,7 @@ Un segundo mod, opcional, que conecta una IA (Claude, ChatGPT, Qwen…) a tu par
 
 INSTALARLO
 • Con el launcher de GitHub: «Instalar / Actualizar» y luego «Jarvis + Cortex».
-• Cortex aún no está en Thunderstore: con r2modman, usa el launcher de GitHub (botón «Página de versiones» abajo).
+• Con r2modman: busca «Jarvis Cortex DSP» e instálalo.
 • También necesitas una IA instalada en este PC: la aplicación de Claude (pestaña Code), VS Code, Claude Code, ChatGPT Codex, Qwen Code… Un chat en el navegador no puede llegar a tu partida.
 
 CONECTARLO

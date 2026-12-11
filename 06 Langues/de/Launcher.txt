@@ -9,7 +9,7 @@ langue = de-DE
 cortex = Cortex einrichten (deine KI)
 cortex_titre = Cortex einrichten
 cortex_absent = Cortex ist nicht installiert: Wähle „Jarvis + Cortex“ unter Installieren / Aktualisieren, um deine KI mit dem Spiel zu verbinden.
-cortex_absent_r2modman = Cortex ist noch nicht auf Thunderstore: Installiere es mit dem GitHub-Launcher (Jarvis.Launcher.exe) und wähle „Jarvis + Cortex“.
+cortex_absent_r2modman = Cortex ist nicht installiert: Suche in r2modman nach „Jarvis Cortex DSP“ und installiere es.
 cortex_ia = Deine KI:
 cortex_etat_mod = Cortex {version} installiert
 cortex_etat_dossier = KI-Ordner bereit (Documents\Dyson Sphere Program\Jarvis IA)
@@ -171,7 +171,7 @@ Ein zweiter, optionaler Mod, der eine KI (Claude, ChatGPT, Qwen…) mit deinem S
 
 INSTALLIEREN
 • Mit dem GitHub-Launcher: „Installieren / Aktualisieren“, dann „Jarvis + Cortex“.
-• Cortex ist noch nicht auf Thunderstore: Mit r2modman nimm den GitHub-Launcher (Schaltfläche „Release-Seite“ unten).
+• Mit r2modman: Suche nach „Jarvis Cortex DSP“ und installiere es.
 • Du brauchst außerdem eine auf diesem PC installierte KI: die Claude-App (Tab „Code“), VS Code, Claude Code, ChatGPT Codex, Qwen Code… Ein Chat im Browser erreicht dein Spiel nicht.
 
 VERBINDEN

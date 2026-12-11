@@ -9,7 +9,7 @@ langue = ja-JP
 cortex = Cortex の設定（あなたの AI）
 cortex_titre = Cortex の設定
 cortex_absent = Cortex がインストールされていません：「インストール / 更新」で「Jarvis + Cortex」を選ぶと、AI をゲームにつなげます。
-cortex_absent_r2modman = Cortex はまだ Thunderstore にありません：GitHub 版ランチャー（Jarvis.Launcher.exe）で「Jarvis + Cortex」を選んでインストールしてください。
+cortex_absent_r2modman = Cortex がインストールされていません：r2modman で「Jarvis Cortex DSP」を検索してインストールしてください。
 cortex_ia = あなたの AI：
 cortex_etat_mod = Cortex {version} インストール済み
 cortex_etat_dossier = AI フォルダーの準備完了（Documents\Dyson Sphere Program\Jarvis IA）
@@ -171,7 +171,7 @@ AI（Claude、ChatGPT、Qwen など）をゲームにつなぐ、任意の 2 つ
 
 インストール
 • GitHub 版ランチャーで：「インストール / 更新」、そして「Jarvis + Cortex」。
-• Cortex はまだ Thunderstore にありません：r2modman を使う場合は、GitHub 版ランチャーを入手してください（下の「リリースページ」ボタン）。
+• r2modman で：「Jarvis Cortex DSP」を検索してインストール。
 • この PC にインストールした AI も必要です：Claude アプリ（Code タブ）、VS Code、Claude Code、ChatGPT Codex、Qwen Code など。ブラウザーのチャットはゲームに届きません。
 
 接続

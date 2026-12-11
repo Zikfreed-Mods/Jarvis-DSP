@@ -33,7 +33,7 @@ Zwei Wege, nach Wahl. Der Mod ist derselbe; nur die Installation und der Launche
 | Updates | r2modman | der Launcher: „Nach Aktualisierungen suchen“, dann „Aktualisieren“ |
 | Spiel starten | „Start modded“ in r2modman, oder „Spielen“ im Launcher | „Spielen“ im Launcher, ohne r2modman |
 | Internet | nur r2modman; sein Launcher geht nie ins Internet | der Launcher, nur wenn du klickst |
-| Cortex (für eine KI) | noch nicht auf Thunderstore | Option „Jarvis + Cortex“ beim Installieren |
+| Cortex (für eine KI) | nach **Jarvis Cortex DSP** suchen (Jarvis kommt mit) | Option „Jarvis + Cortex“ beim Installieren |
 
 Auf beiden Wegen zeigt Windows beim ersten Mal vielleicht „Der Computer wurde durch Windows geschützt“: „Weitere Informationen“,
 dann „Trotzdem ausführen“ (die Programme sind nicht signiert). Die Stimme startet und endet mit dem Spiel.
@@ -44,8 +44,8 @@ dann „Trotzdem ausführen“ (die Programme sind nicht signiert). Die Stimme s
 2. Such **Jarvis Voice DSP** und installiere es (BepInEx kommt mit).
 3. **Start modded**. Updates kommen über r2modman.
 
-> **Jarvis Cortex** (der zweite Mod, um eine KI mit deinem Spiel zu verbinden) ist noch nicht auf Thunderstore:
-> Vorerst lässt er sich nur mit dem GitHub-Launcher installieren. Jarvis funktioniert auch ohne ihn bestens.
+> **Jarvis Cortex** (der zweite Mod, um eine KI mit deinem Spiel zu verbinden) ist auch auf Thunderstore:
+> Suche nach **Jarvis Cortex DSP** und installiere ihn; r2modman installiert Jarvis mit. Jarvis funktioniert auch ohne ihn bestens.
 
 ### Mit GitHub
 

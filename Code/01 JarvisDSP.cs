@@ -18,7 +18,7 @@ using BepInEx.Configuration;
 
 namespace JarvisDSP
 {
-    [BepInPlugin("zikfreed.dsp.jarvis", "Jarvis Voice Command - Dyson Sphere Program", "1.3.0")]
+    [BepInPlugin("zikfreed.dsp.jarvis", "Jarvis Voice Command - Dyson Sphere Program", "1.3.1")]
     [BepInProcess("DSPGAME.exe")]
     public class JarvisPlugin : BaseUnityPlugin
     {

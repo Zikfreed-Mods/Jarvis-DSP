@@ -9,7 +9,7 @@ langue = zh-CN
 cortex = 配置 Cortex（你的 AI）
 cortex_titre = 配置 Cortex
 cortex_absent = 未安装 Cortex：请在“安装 / 更新”中选择“Jarvis + Cortex”，把你的 AI 接入游戏。
-cortex_absent_r2modman = Cortex 尚未上架 Thunderstore：请用 GitHub 版启动器（Jarvis.Launcher.exe）安装，选择“Jarvis + Cortex”。
+cortex_absent_r2modman = Cortex 尚未安装：请在 r2modman 中搜索“Jarvis Cortex DSP”并安装。
 cortex_ia = 你的 AI：
 cortex_etat_mod = 已安装 Cortex {version}
 cortex_etat_dossier = AI 文件夹已就绪（Documents\Dyson Sphere Program\Jarvis IA）
@@ -171,7 +171,7 @@ JARVIS CORTEX 是什么
 
 安装
 • 用 GitHub 版启动器：“安装 / 更新”，然后选择“Jarvis + Cortex”。
-• Cortex 还没有上架 Thunderstore：使用 r2modman 的话，请下载 GitHub 版启动器（下方“版本页面”按钮）。
+• 用 r2modman：搜索“Jarvis Cortex DSP”并安装。
 • 你还需要在此电脑上安装一个 AI：Claude 应用（Code 标签页）、VS Code、Claude Code、ChatGPT Codex、Qwen Code……浏览器里的聊天无法连接你的游戏。
 
 连接
