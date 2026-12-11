@@ -1,0 +1,1065 @@
+﻿# Respuestas del mod en español. Traducido con IA desde el francés: se agradecen las correcciones (GitHub issues). Una entrada: «fr:» la frase del código, y luego «es:» su traducción. {0}, {1}... = valores; \n = salto de línea. Línea vacía = francés.
+
+# ---- 01 JarvisDSP.cs
+fr: Le jeu ne répond pas (chargement en cours, ou fenêtre en arrière-plan figée).
+es: El juego no responde (cargando, o ventana congelada en segundo plano).
+fr: Aucune partie en cours (menu principal ou chargement).
+es: Ninguna partida en curso (menú principal o cargando).
+fr: (sur {0})
+es: (en {0})
+fr: (disponible sur {0}, attendu sur {1})
+es: (disponible en {0}, necesario en {1})
+fr: produit hors machines classiques (collecteur, fractionneur, récepteur...)
+es: producido fuera de las máquinas normales (colector, fraccionador, receptor...)
+fr: aucun producteur ici, stock {0} : voir le transport
+es: ningún productor aquí, existencias {0}: revisa el transporte
+fr: AUCUNE production
+es: NINGUNA producción
+fr: producteurs SANS COURANT ({0}/{1})
+es: productores SIN ENERGÍA ({0}/{1})
+fr: en amont, manque de {0} ({1}/{2} producteurs à l'arrêt)
+es: aguas arriba, falta {0} ({1}/{2} productores parados)
+fr: produit mais pas acheminé ({0}/{1} producteurs pleins) : transport
+es: producido pero no transportado ({0}/{1} productores llenos): transporte
+fr: capacité insuffisante : {0}/min possible pour {1}/min demandés
+es: capacidad insuficiente: {0}/min posibles para {1}/min necesarios
+fr: capacité suffisante, répartition ou transport à vérifier ({0}/{1} en marche)
+es: capacidad suficiente, revisa el reparto o el transporte ({0}/{1} en marcha)
+fr: aucun
+es: ninguno
+fr: . Bloque aussi :
+es: . También bloquea:
+fr: (+{0} autres)
+es: (+{0} más)
+fr: Préciser ?nom=
+es: Indica ?nom=
+fr: Objet introuvable : {0}
+es: Objeto no encontrado: {0}
+fr: Plusieurs objets : {0}
+es: Varios objetos: {0}
+fr: {0} : ni produit ni consommé pour l'instant.
+es: {0}: ni producido ni consumido por ahora.
+fr: Total : {0}
+es: Total: {0}
+fr: Attendu par {0} machines. Cause : {1}
+es: Necesario para {0} máquinas. Causa: {1}
+fr: prod {0}/min (réf {1}), conso {2}/min (réf {3}), stock {4}
+es: prod {0}/min (ref {1}), consumo {2}/min (ref {3}), existencias {4}
+fr: , producteurs {0}/{1} en marche
+es: , productores {0}/{1} en marcha
+fr: , {0} en manque
+es: , {0} sin suministro
+fr: , {0} pleins
+es: , {0} llenos
+fr: , {0} sans courant
+es: , {0} sin energía
+fr: , {0} réseaux sur {1}
+es: , {0} redes de {1}
+fr: , {0} réseau sur {1}
+es: , {0} red de {1}
+fr: , à {0}
+es: , al {0}
+fr: , satisfaction {0}
+es: , satisfacción {0}
+fr: , {0} réseau(x) en déficit
+es: , {0} red(es) con déficit
+fr: , {0} générateur(s) sans combustible
+es: , {0} generador(es) sin combustible
+fr: , accumulé {0}J
+es: , acumulado {0}J
+fr: ({0} sans combustible)
+es: ({0} sin combustible)
+fr: {0} planète(s) sans souci
+es: {0} planeta(s) sin problemas
+fr: Assez de courant partout
+es: Energía suficiente en todas partes
+fr: Manque de courant : {0}
+es: Falta de energía: {0}
+fr: . Et {0} autres planètes
+es: . Y {0} planetas más
+fr: . Générateurs sans combustible : {0}
+es: . Generadores sin combustible: {0}
+fr: et {0} autres
+es: y {0} más
+fr: Stations : {0} ; batterie <10% : {1} ; interstellaires sans vaisseau : {2} ; avec vaisseaux mais sans propulseur de distorsion : {3} ; sans drone : {4}
+es: Estaciones: {0}; batería <10%: {1}; interestelares sin nave: {2}; con naves pero sin distorsionador espacial: {3}; sin dron: {4}
+fr: mode pacifique
+es: modo pacífico
+fr: ennemi passif
+es: enemigo pasivo
+fr: trêve : encore {0}
+es: tregua: quedan {0}
+fr: Ruche {0} ({1}) : niveau {2}, menace {3}, vagues {4}, unités {5}
+es: Colmena {0} ({1}): nivel {2}, amenaza {3}, oleadas {4}, unidades {5}
+fr: , ATTAQUE EN COURS
+es: , ATAQUE EN CURSO
+fr: Base au sol numéro {0} sur {1} : rasée, trou ouvert
+es: Base terrestre número {0} en {1}: arrasada, agujero abierto
+fr: Base au sol numéro {0} sur {1} : niveau {2}, menace {3}, vagues {4}, unités {5}
+es: Base terrestre número {0} en {1}: nivel {2}, amenaza {3}, oleadas {4}, unidades {5}
+fr: Défense {0} : {1} tourelles, {2} sans munitions
+es: Defensa {0}: {1} torretas, {2} sin munición
+fr: {0} ruche(s)/base(s) proches sous 50% de menace
+es: {0} colmena(s)/base(s) cercanas por debajo del 50% de amenaza
+fr: {0} ruche(s) sans menace dans d'autres systèmes
+es: {0} colmena(s) sin amenaza en otros sistemas
+fr: AUCUNE recherche en cours
+es: NINGUNA investigación en curso
+fr: niv. {0}
+es: niv. {0}
+fr: , reste {0}
+es: , quedan {0}
+fr: , À L'ARRÊT
+es: , PARADA
+fr: Cubes : {0}
+es: Matrices: {0}
+fr: File : {0}
+es: Cola: {0}
+fr: vide
+es: vacía
+fr: {0} sur {1} : {2} restants, {3}/min
+es: {0} en {1}: quedan {2}, {3}/min
+fr: , épuisé dans {0}
+es: , agotado en {0}
+fr: , pas d'extraction
+es: , sin extracción
+fr: Icarus n'est pas sur une planète exploitée.
+es: Icarus no está en un planeta explotado.
+fr: {0} à {1} m :
+es: {0} a {1} m:
+fr: pétrole, ne s'épuise pas complètement (le débit baisse)
+es: petróleo, nunca se agota del todo (el caudal baja)
+fr: {0} restants, {1}/{2} filons exploités, {3} foreuse(s)
+es: quedan {0}, {1}/{2} vetas explotadas, {3} máquina(s) de minería
+fr: dont {0} à l'arrêt (pleine ou sans courant)
+es: de ellas {0} paradas (llenas o sin energía)
+fr: , pas exploité
+es: , no explotado
+fr: , inépuisable avec tes recherches
+es: , inagotable con tus investigaciones
+fr: -> partie exploitée vidée dans {0}
+es: -> parte explotada vacía en {0}
+fr: (à plein régime {0}/min : {1})
+es: (a pleno rendimiento {0}/min: {1})
+fr: {0} : produit {1}, demandé {2}, voiles {3}, structure {4}/{5}, cellules {6}/{7}
+es: {0}: produce {1}, solicitado {2}, velas {3}, estructura {4}/{5}, células {6}/{7}
+fr: aucune
+es: ninguna
+
+# ---- 01a Journal.cs
+fr: Pas encore assez de relevés ({0}). Il en faut deux, un toutes les 5 minutes.
+es: Aún no hay suficientes registros ({0}). Hacen falta dos, uno cada 5 minutos.
+fr: stable à {0}
+es: estable en {0}
+fr: Ruche {0} ({1}) :
+es: Colmena {0} ({1}):
+fr: Base au sol {0} ({1}) :
+es: Base terrestre {0} ({1}):
+fr: NOUVELLE, niveau {0}, menace {1}, unités {2}
+es: NUEVA, nivel {0}, amenaza {1}, unidades {2}
+fr: menace {0}, niveau {1}, unités {2}
+es: amenaza {0}, nivel {1}, unidades {2}
+fr: , {0} vague(s) lancée(s)
+es: , {0} oleada(s) lanzada(s)
+fr: {0} ({1}) : disparue
+es: {0} ({1}): desaparecida
+fr: {0} ruches ou bases sans changement
+es: {0} colmenas o bases sin cambios
+fr: Nuée des ombres : rien à signaler
+es: Niebla Oscura: nada que señalar
+fr: Énergie {0} : demande {1}, capacité {2}
+es: Energía {0}: demanda {1}, capacidad {2}
+fr: , satisfaction tombée à {0}
+es: , satisfacción bajada al {0}
+fr: Stock en baisse, {0} : {1} (prod {2}/min, conso {3}/min)
+es: Existencias a la baja, {0}: {1} (prod {2}/min, consumo {3}/min)
+fr: Production en baisse, {0} : {1} par minute
+es: Producción a la baja, {0}: {1} por minuto
+fr: Production en hausse, {0} : {1} par minute
+es: Producción al alza, {0}: {1} por minuto
+fr: Production : pas de changement marquant
+es: Producción: ningún cambio destacable
+fr: Objet introuvable dans le journal : {0}
+es: Objeto no encontrado en el registro: {0}
+fr: (heure | prod/min | conso/min | stock)
+es: (hora | prod/min | consumo/min | existencias)
+fr: Goulot qui s'aggrave, {0} : {1} machines bloquées
+es: Cuello de botella que empeora, {0}: {1} máquinas bloqueadas
+fr: Goulot qui s'améliore, {0} : {1} machines bloquées
+es: Cuello de botella que mejora, {0}: {1} máquinas bloqueadas
+fr: Filon {0} sur {1} : {2}, vide dans {3} à ce rythme
+es: Veta {0} en {1}: {2}, vacía en {3} a este ritmo
+
+# ---- 01b Copilote.cs
+fr: {0} années-lumière
+es: {0} años luz
+fr: {0} unités astronomiques
+es: {0} unidades astronómicas
+fr: . Attention, {0} est sur la route. Fais un détour
+es: . Atención, {0} está en el camino. Da un rodeo
+fr: Distorsion impossible jusque là : pas assez d'énergie ni de recharge. Mets du combustible dans le mécha
+es: Curvatura imposible hasta allí: no hay energía ni recarga suficientes. Pon combustible en el mecha
+fr: Environ {0} en distorsion
+es: Unos {0} en curvatura
+fr: Environ {0} à vitesse maximale
+es: Unos {0} a velocidad máxima
+fr: , {0} arrêts et {1} de recharge
+es: , {0} paradas y {1} de recarga
+fr: , {0} arrêt et {1} de recharge
+es: , {0} parada y {1} de recarga
+fr: , mais il faut {0} de recharge pour l'atteindre
+es: , pero hacen falta {0} de recarga para llegar
+fr: . Attention, pas assez de propulseurs de distorsion : {0} pour {1}
+es: . Atención, no hay suficientes distorsionadores espaciales: {0} para {1}
+fr: . Sans distorsion, c'est très long
+es: . Sin curvatura, tarda muchísimo
+fr: {0} secondes
+es: {0} segundos
+fr: {0} minutes
+es: {0} minutos
+fr: {0} heures
+es: {0} horas
+
+# ---- 01c Vol.cs
+fr: la ruche {0}
+es: la colmena {0}
+fr: Ruche du système {0}
+es: Colmena del sistema {0}
+fr: Base numéro {0}
+es: Base número {0}
+fr: , menace à {0}
+es: , amenaza al {0}
+fr: Menace {0}
+es: Amenaza {0}
+fr: Le repère de navigation est désactivé dans la configuration du mod
+es: El marcador de navegación está desactivado en la configuración del mod
+fr: Itinéraire remis
+es: Ruta restablecida
+fr: Itinéraire annulé
+es: Ruta cancelada
+fr: Je ne connais pas de planète ou d'étoile de ce nom : {0}
+es: No conozco ningún planeta ni estrella con ese nombre: {0}
+fr: Tu es déjà sur {0}
+es: Ya estás en {0}
+fr: Tu n'as encore aucune usine
+es: Aún no tienes ninguna fábrica
+fr: Tu es déjà dessus
+es: Ya estás encima
+fr: Je ne connais pas encore ta dernière planète
+es: Aún no conozco tu último planeta
+fr: Je ne trouve pas la menace numéro {0}
+es: No encuentro la amenaza número {0}
+fr: Aucune menace dans tes systèmes
+es: Ninguna amenaza en tus sistemas
+fr: Je ne trouve pas cette ruche
+es: No encuentro esa colmena
+fr: Il faut être en vol dans l'espace
+es: Tienes que estar volando en el espacio
+fr: Aucune étoile droit devant
+es: Ninguna estrella justo delante
+fr: Retour au cap précédent, {0}
+es: Vuelta al rumbo anterior, {0}
+fr: Aucun itinéraire en cours
+es: Ninguna ruta en curso
+fr: Cap sur {0}
+es: Rumbo a {0}
+
+# ---- 01d Ordres.cs
+fr: Rien à annuler
+es: Nada que deshacer
+fr: Les ordres de combat sont désactivés (launcher, Paramètres)
+es: Las órdenes de combate están desactivadas (launcher, Ajustes)
+fr: Le mécha est détruit
+es: El mecha está destruido
+fr: Impossible en distorsion
+es: Imposible en curvatura
+fr: Ferme d'abord la fenêtre ouverte
+es: Cierra primero la ventana abierta
+fr: Mode combat annulé, la flotte rentre
+es: Modo combate cancelado, la flota vuelve a bordo
+fr: Mode combat. {0}
+es: Modo combate. {0}
+fr: Fin du mode combat
+es: Fin del modo combate
+fr: Au sol : {0}.
+es: En tierra: {0}.
+fr: Dans l'espace : {0}
+es: En el espacio: {0}
+fr: Flotte au sol
+es: Flota terrestre
+fr: Flotte spatiale
+es: Flota espacial
+fr: La flotte rentre
+es: La flota vuelve a bordo
+fr: Ordres : mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+es: Órdenes: mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+fr: {0} indisponible
+es: {0} no disponible
+fr: {0} : toutes dehors
+es: {0}: todas fuera
+fr: {0} : toutes prêtes
+es: {0}: todas listas
+fr: Dehors
+es: Fuera
+fr: . Prêtes : {0}
+es: . Listas: {0}
+fr: Prêtes
+es: Listas
+fr: Décochées
+es: Desmarcadas
+fr: Sans vaisseau
+es: Sin nave
+fr: Pas de flotte en distorsion
+es: No hay flota en curvatura
+fr: Aucune flotte disponible
+es: Ninguna flota disponible
+fr: La flotte est désactivée dans l'écran de combat
+es: La flota está desactivada en la pantalla de combate
+fr: Impossible de sortir la flotte ici
+es: Imposible sacar la flota aquí
+fr: Je ne connais pas l'unité {0}
+es: No conozco la unidad {0}
+fr: Énergie du mécha trop basse
+es: Energía del mecha demasiado baja
+fr: . Unité décochée : {0}
+es: . Unidad desmarcada: {0}
+fr: L'unité {0} est déjà dehors
+es: La unidad {0} ya está fuera
+fr: La flotte est déjà dehors
+es: La flota ya está fuera
+fr: Aucun vaisseau prêt
+es: Ninguna nave lista
+fr: Unité {0} lancée
+es: Unidad {0} lanzada
+fr: Une unité lancée
+es: Una unidad lanzada
+fr: {0} unités lancées
+es: {0} unidades lanzadas
+fr: Aucune flotte dehors
+es: Ninguna flota fuera
+fr: La flotte revient
+es: La flota vuelve
+fr: , couvre {0} de la planète avec {1} générateurs
+es: , cubre el {0} del planeta con {1} generadores
+fr: , couvre {0} de la planète avec {1} générateur
+es: , cubre el {0} del planeta con {1} generador
+fr: Il faut être sur une planète
+es: Tienes que estar en un planeta
+fr: Attaque en cours.
+es: Ataque en curso.
+fr: {0} tourelles, {1} sans munitions
+es: {0} torretas, {1} sin munición
+fr: {0} tourelles, toutes armées
+es: {0} torretas, todas cargadas
+fr: Pas de bouclier
+es: Sin escudo
+fr: Bouclier chargé à {0}
+es: Escudo cargado al {0}
+fr: Aucune base ennemie active
+es: Ninguna base enemiga activa
+fr: {0} bases ennemies, la plus menaçante est la numéro {1}, à {2}
+es: {0} bases enemigas, la más amenazante es la número {1}, a {2}
+fr: {0} base ennemie, la numéro {1}, à {2}
+es: {0} base enemiga, la número {1}, a {2}
+fr: Je ne connais pas cette touche
+es: No conozco esa tecla
+
+# ---- 01f Rapport de combat.cs
+fr: , et {0} autres
+es: , y {0} más
+fr: Ennemis détruits : {0}. Vaisseaux perdus : {1}
+es: Enemigos destruidos: {0}. Naves perdidas: {1}
+fr: . Bâtiments perdus : {0}
+es: . Edificios perdidos: {0}
+fr: Aucun vaisseau perdu
+es: Ninguna nave perdida
+fr: Vaisseaux perdus, {0} : {1}
+es: Naves perdidas, {0}: {1}
+fr: . Bâtiments perdus, {0} : {1}
+es: . Edificios perdidos, {0}: {1}
+fr: . Ennemis détruits : {0}
+es: . Enemigos destruidos: {0}
+fr: Rien n'a été détruit pendant ce combat
+es: No se destruyó nada en este combate
+
+# ---- 01g Bataille.cs
+fr: noyau
+es: núcleo
+fr: noyaux
+es: núcleos
+fr: usine
+es: fábrica
+fr: usines
+es: fábricas
+fr: tourelle
+es: torreta
+fr: tourelles
+es: torretas
+fr: récepteur
+es: receptor
+fr: récepteurs
+es: receptores
+fr: bouclier
+es: escudo
+fr: boucliers
+es: escudos
+fr: pont
+es: puente
+fr: ponts
+es: puentes
+fr: vaisseau
+es: nave
+fr: vaisseaux
+es: naves
+fr: {0} bases rasées, trous ouverts
+es: {0} bases arrasadas, agujeros abiertos
+fr: 1 base rasée, trou ouvert
+es: 1 base arrasada, agujero abierto
+fr: . Elle est morte
+es: . Está muerta
+fr: , {0} autres morceaux debout
+es: , {0} piezas más en pie
+fr: , {0} graines
+es: , {0} semillas
+fr: , {0} graine
+es: , {0} semilla
+fr: , mais le jeu la compte encore vivante
+es: , pero el juego aún la cuenta como viva
+fr: racine {0}, relais {1}, graines {2}, bâtiments {3}, morceaux {4}
+es: raíz {0}, repetidoras {1}, semillas {2}, edificios {3}, piezas {4}
+fr: Il faut être sur la planète
+es: Tienes que estar en el planeta
+fr: Bases de {0}
+es: Bases de {0}
+fr: Aucune ruche ici, on est entre deux étoiles
+es: No hay colmena aquí, estamos entre dos estrellas
+fr: Aucune ruche active dans ce système
+es: Ninguna colmena activa en este sistema
+fr: Pas de ruche {0} active dans ce système
+es: No hay ninguna colmena {0} activa en este sistema
+fr: {0} est trop loin pour un scan
+es: {0} está demasiado lejos para un escaneo
+fr: {0}, niveau {1}
+es: {0}, nivel {1}
+fr: , {0} relais
+es: , {0} repetidoras
+fr: . Plus rien à détruire
+es: . No queda nada que destruir
+fr: , sauf
+es: , salvo
+fr: Noyau actif
+es: Núcleo activo
+fr: Noyau détruit
+es: Núcleo destruido
+fr: . Attention, le remplissage automatique de la flotte est coupé
+es: . Atención, el rellenado automático de la flota está desactivado
+fr: . On attaque quoi ?
+es: . ¿Qué atacamos?
+fr: Réserves de {0}. Matière {1}, énergie {2}
+es: Reservas de {0}. Materia {1}, energía {2}
+fr: matière {0}/{1}, énergie {2}/{3}, matière produite {4}, dépensée {5}
+es: materia {0}/{1}, energía {2}/{3}, materia producida {4}, gastada {5}
+fr: Aucun combat suivi. Dis d'abord : scanne la ruche
+es: Ningún combate seguido. Di primero: escanea la colmena
+fr: {0} sur {1}
+es: {0} de {1}
+fr: Rien à compter ici
+es: Nada que contar aquí
+fr: Noyau de {0} détruit, mais il reste {1} relais
+es: Núcleo de {0} destruido, pero quedan {1} repetidoras
+fr: , surtout vers {0}
+es: , sobre todo hacia {0}
+fr: , vers {0}
+es: , hacia {0}
+fr: . Je mets le cap ?
+es: . ¿Pongo el rumbo?
+fr: Plus de {0}
+es: No quedan {0}
+fr: les relais
+es: las repetidoras
+fr: la graine
+es: la semilla
+fr: les bases
+es: las bases
+fr: Il n'y en a pas au sol
+es: No hay en tierra
+fr: les {0} ennemis
+es: los {0} enemigos
+fr: les {0} des bases
+es: los {0} de las bases
+fr: Il faut être dans l'espace
+es: Tienes que estar en el espacio
+fr: Rien à attaquer ici, on est entre deux étoiles
+es: Nada que atacar aquí, estamos entre dos estrellas
+fr: Il n'y en a pas sur une ruche
+es: No hay en una colmena
+fr: le noyau de {0}
+es: el núcleo de {0}
+fr: les {0} de {1}
+es: los {0} de {1}
+fr: Ces cibles sont encore protégées. Détruis le reste d'abord
+es: Estos objetivos siguen protegidos. Destruye primero el resto
+fr: {0} ici
+es: {0} aquí
+fr: Noyau déjà détruit.
+es: Núcleo ya destruido.
+fr: ce qui l'entourait
+es: lo que lo rodeaba
+fr: Aucune graine dans le coin
+es: Ninguna semilla por aquí
+fr: Aucun relais dans ce système
+es: Ninguna repetidora en este sistema
+fr: Aucune base sur cette planète
+es: Ninguna base en este planeta
+fr: Je ne trouve aucune cible sur {0}
+es: No encuentro ningún objetivo en {0}
+fr: La cible la plus proche est à {0} mètres, trop loin pour la flotte. Rapproche-toi, chef
+es: El objetivo más cercano está a {0} metros, demasiado lejos para la flota. Acércate, jefe
+fr: Cible à {0} unités astronomiques. La flotte fait demi-tour à 2. Rapproche-toi, chef
+es: Objetivo a {0} unidades astronómicas. La flota da media vuelta a 2. Acércate, jefe
+fr: . J'ai coché « Attaquer les structures »
+es: . He marcado «Atacar estructuras»
+fr: . J'ai coché l'attaque des relais
+es: . He marcado el ataque a las repetidoras
+fr: La flotte attaque {0}
+es: La flota ataca {0}
+fr: Évasion
+es: Evasión
+fr: . Cap sur {0}
+es: . Rumbo a {0}
+fr: . Attention, {0} est sur la route
+es: . Atención, {0} está en el camino
+fr: Évasion annulée
+es: Evasión cancelada
+fr: . La flotte revient
+es: . La flota vuelve
+
+# ---- 01h Recherche et graines.cs
+fr: Retour au cap précédent
+es: Vuelta al rumbo anterior
+fr: Je n'ai rien demandé
+es: No he preguntado nada
+fr: D'accord
+es: De acuerdo
+fr: Préciser ?produit= ou ?trouve=
+es: Indica ?produit= o ?trouve=
+fr: Tu n'en produis nulle part
+es: No lo produces en ningún sitio
+fr: Sur {0}
+es: En {0}
+fr: , {0} par minute
+es: , {0} por minuto
+fr: , {0} en stock
+es: , {0} en existencias
+fr: . Aussi sur {0}
+es: . También en {0}
+fr: , à {0} mètres
+es: , a {0} metros
+fr: Aucune station n'en a
+es: Ninguna estación tiene
+fr: Ici même
+es: Aquí mismo
+fr: , station {0}
+es: , estación {0}
+fr: , {0} dedans
+es: , {0} dentro
+fr: Base principale : {0}
+es: Base principal: {0}
+fr: , elle fabrique {0} sortes de bâtiments
+es: , fabrica {0} tipos de edificios
+fr: {0} planètes avec des bâtiments. Les plus grosses : {1}
+es: {0} planetas con edificios. Los más grandes: {1}
+fr: {0} planète avec des bâtiments. Les plus grosses : {1}
+es: {0} planeta con edificios. Los más grandes: {1}
+fr: {0} ({1}) : {2} bâtiments
+es: {0} ({1}): {2} edificios
+fr: {0} kilomètres
+es: {0} kilómetros
+fr: vers {0}, à {1}
+es: hacia {0}, a {1}
+fr: . Elle se plantera dans {0}
+es: . Se posará dentro de {0}
+fr: , {0} en distorsion
+es: , {0} en curvatura
+fr: . Je ne vois que ce système. Il faudrait {0}
+es: . Solo veo este sistema. Haría falta {0}
+fr: Aucune graine en vue
+es: Ninguna semilla a la vista
+fr: {0} graines en route. La plus proche va {1}
+es: {0} semillas en camino. La más cercana va {1}
+fr: Une graine {0}
+es: Una semilla {0}
+fr: . Je mets le cap dessus ?
+es: . ¿Pongo rumbo hacia ella?
+fr: Graine {0}
+es: Semilla {0}
+fr: Elle n'est plus là
+es: Ya no está
+fr: Cap sur la graine annulé
+es: Rumbo a la semilla cancelado
+fr: Cap sur la graine
+es: Rumbo a la semilla
+fr: . On y va ?
+es: . ¿Vamos?
+
+# ---- 01i Exploration.cs
+fr: l'exploration de l'univers niveau {0}
+es: la exploración del universo nivel {0}
+fr: géante gazeuse
+es: gigante gaseoso
+fr: océan
+es: océano
+fr: {0} veines
+es: {0} vetas
+fr: . {0} planètes cachées. Pour en voir plus, il faudrait {1}
+es: . {0} planetas ocultos. Para ver más, haría falta {1}
+fr: J'étudie {0} planètes. Redemande dans une minute
+es: Estoy estudiando {0} planetas. Vuelve a preguntar en un minuto
+fr: Aucune planète connue n'en a
+es: Ningún planeta conocido tiene
+fr: {0}, à {1}
+es: {0}, a {1}
+fr: . {0} autres
+es: . {0} más
+fr: . {0} autre
+es: . {0} más
+fr: Tout ce qui est demandé tourne comme prévu
+es: Todo lo solicitado funciona según lo previsto
+fr: {0} : {1} du prévu, {2} sur {3} par minute
+es: {0}: {1} de lo previsto, {2} de {3} por minuto
+fr: Purge arrêtée
+es: Purga detenida
+fr: Il faut être dans un système
+es: Tienes que estar en un sistema
+fr: La Nuée des ombres est désactivée dans cette partie
+es: La Niebla Oscura está desactivada en esta partida
+fr: Système {0} déjà propre
+es: Sistema {0} ya limpio
+fr: {0} niveau {1}
+es: {0} nivel {1}
+fr: {0} relais
+es: {0} repetidoras
+fr: {0} planètes occupées
+es: {0} planetas ocupados
+fr: {0} planète occupée
+es: {0} planeta ocupado
+fr: Purge de {0}.
+es: Purga de {0}.
+fr: Elle est jeune : on commence par {0}
+es: Es joven: empezamos por {0}
+fr: On commence par {0}
+es: Empezamos por {0}
+fr: Il ne reste que des relais en vol
+es: Solo quedan repetidoras en vuelo
+fr: {0} est trop forte pour l'instant.
+es: {0} es demasiado fuerte por ahora.
+fr: On commence ici, {0} : {1}
+es: Empezamos aquí, {0}: {1}
+fr: On commence par {0} : {1}
+es: Empezamos por {0}: {1}
+fr: {0} bases
+es: {0} bases
+fr: {0} base
+es: {0} base
+
+# ---- 01j Balises.cs
+fr: numéro {0}
+es: número {0}
+fr: à droite
+es: a la derecha
+fr: à gauche
+es: a la izquierda
+fr: droit devant
+es: justo delante
+fr: devant, {0}
+es: delante, {0}
+fr: derrière, {0}
+es: detrás, {0}
+fr: derrière toi
+es: detrás de ti
+fr: à {0} mètres
+es: a {0} metros
+fr: Tu n'as aucune balise holographique
+es: No tienes ninguna baliza holográfica
+fr: Je ne connais pas de balise de ce nom : {0}
+es: No conozco ninguna baliza con ese nombre: {0}
+fr: Balise {0}
+es: Baliza {0}
+fr: , sur {0}
+es: , en {0}
+fr: {0} balises.
+es: {0} balizas.
+fr: {0} balise.
+es: {0} baliza.
+fr: Sur {0} : {1}
+es: En {0}: {1}
+fr: . Attention, réglée pour attirer les relais : {0}
+es: . Atención, configurada para atraer repetidoras: {0}
+fr: Cette balise n'existe plus
+es: Esta baliza ya no existe
+fr: Je laisse tomber la balise
+es: Dejo la baliza
+fr: . Je te guide ?
+es: . ¿Te guío?
+fr: Cette station n'existe plus
+es: Esta estación ya no existe
+fr: Je laisse tomber la station
+es: Dejo la estación
+fr: Station {0}
+es: Estación {0}
+
+# ---- 01l Touches.cs
+fr: Jarvis : parler (maintenir)
+es: Jarvis: hablar (mantener)
+fr: Jarvis : marche
+es: Jarvis: activar
+fr: Jarvis : arrêt
+es: Jarvis: desactivar
+
+# ---- 01n Trous.cs
+fr: Pose-toi sur la planète d'abord.
+es: Aterriza primero en el planeta.
+fr: Aucun trou à reboucher sur {0}.
+es: Ningún agujero que rellenar en {0}.
+fr: {0} trous sur {1}.
+es: {0} agujeros en {1}.
+fr: {0} trou sur {1}.
+es: {0} agujero en {1}.
+fr: Tu as {0} fondations et {1} de sable. Je rebouche ?
+es: Tienes {0} cimientos y {1} de tierra. ¿Los relleno?
+fr: Tu as quitté la planète. Rien n'est rebouché.
+es: Has dejado el planeta. No se ha rellenado nada.
+fr: L'outil de terrassement du jeu n'est pas prêt. Rien n'est rebouché.
+es: La herramienta de terraformación del juego no está lista. No se ha rellenado nada.
+fr: Coût : {0} fondations et {1} de sable.
+es: Coste: {0} cimientos y {1} de tierra.
+fr: {0} trous rebouchés.
+es: {0} agujeros rellenados.
+fr: Trou rebouché.
+es: Agujero rellenado.
+fr: {0} trous rebouchés sur {1}. Il manque des fondations ou du sable.
+es: {0} agujeros rellenados de {1}. Faltan cimientos o tierra.
+
+# ---- 01p Options.cs
+fr: Attaques
+es: Ataques
+fr: Nuée des ombres
+es: Niebla Oscura
+fr: Filons épuisés
+es: Vetas agotadas
+fr: Vol
+es: Vuelo
+fr: Mécha
+es: Mecha
+fr: Rapports de combat
+es: Informes de combate
+fr: Purge du système
+es: Purga del sistema
+fr: Balises
+es: Balizas
+fr: Volume de Jarvis
+es: Volumen de Jarvis
+fr: Annonces
+es: Avisos
+fr: Essentielles
+es: Esenciales
+fr: Importantes
+es: Importantes
+fr: Toutes
+es: Todos
+fr: Types d'annonces
+es: Tipos de avisos
+fr: Filon épuisé
+es: Veta agotada
+fr: Chaque filon
+es: Cada veta
+fr: Quand une foreuse n'a plus rien à extraire
+es: Cuando una máquina de minería ya no tiene nada que extraer
+fr: Quand ce minerai n'est plus exploité sur la planète
+es: Cuando este mineral ya no se explota en el planeta
+fr: Ordres de combat à la voix
+es: Órdenes de combate por voz
+fr: Reprendre la dernière partie au lancement
+es: Continuar la última partida al iniciar
+fr: Je joue avec un casque
+es: Juego con auriculares
+fr: Quand Jarvis est à l'arrêt :
+es: Cuando Jarvis está en pausa:
+fr: – se taire (plus aucune annonce)
+es: – callarse (ningún anuncio)
+fr: – écouter la touche « parler »
+es: – escuchar la tecla «hablar»
+fr: Réglages de la voix (nom, voix, langue, micro)
+es: Ajustes de la voz (nombre, voz, idioma, micrófono)
+fr: Ouvrir
+es: Abrir
+fr: Changer ces touches
+es: Cambiar estas teclas
+fr: Changer
+es: Cambiar
+fr: Le jeu lit aussi ses annonces (Son > Volume de diffusion système) : mets-le à 0 pour ne pas les entendre deux fois.
+es: El juego también lee sus propios avisos (Sonido > Volumen de anuncios del sistema): ponlo a 0 para no oírlos dos veces.
+fr: Jarvis à l'arrêt
+es: Jarvis en pausa
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). La case suivante : à l'arrêt, maintenir la touche « parler » le fait quand même écouter, sans dire son nom.
+es: Jarvis tiene dos estados: activo, escucha cuando dices su nombre; en pausa (tecla «parar» o «pausa»), deja de escuchar. Marcado: en pausa también se calla (ningún anuncio ni pitido). Casilla siguiente: en pausa, mantener la tecla «hablar» lo hace escuchar igualmente, sin decir su nombre.
+fr: Casque
+es: Auriculares
+fr: Avec un casque, Jarvis entend ton « oui » ou ton « non » pendant qu'il pose sa question : plus besoin d'attendre le bip. Sans casque, ne coche pas : le micro l'entendrait parler, il pourrait se répondre à lui-même et tourner en boucle.
+es: Con auriculares, Jarvis oye tu «sí» o tu «no» mientras hace su pregunta: ya no hace falta esperar el pitido. Sin auriculares, no lo marques: el micrófono lo oiría hablar, podría responderse a sí mismo y entrar en bucle.
+fr: Annonces dites. Clic : les couper.
+es: Avisos activados. Clic: desactivarlos.
+fr: Annonces coupées. Clic : les remettre.
+es: Avisos desactivados. Clic: volver a activarlos.
+
+# ---- 01s Exploiter.cs
+fr: Aucune partie en cours.
+es: Ninguna partida en curso.
+fr: Un chantier attend déjà ton accord. Dis « valide le chantier » ou « annule le chantier ».
+es: Ya hay una obra esperando tu aprobación. Di «aprueba la obra» o «cancela la obra».
+fr: Planète vierge et liquide.
+es: Planeta oceánico virgen.
+fr: Planète vierge.
+es: Planeta virgen.
+fr: {0} gisements sous l'eau.
+es: {0} yacimientos bajo el agua.
+fr: {0} gisements enterrés ou sous l'eau.
+es: {0} yacimientos enterrados o bajo el agua.
+fr: Il manque jusqu'à {0} fondations.
+es: Faltan hasta {0} cimientos.
+fr: Il manque jusqu'à {0} blocs de terre.
+es: Faltan hasta {0} montones de tierra.
+fr: Je pose le socle de la base et je fais ressortir les filons ?
+es: ¿Pongo la base de cimientos y hago aflorar las vetas?
+fr: Je les fais ressortir ?
+es: ¿Las hago aflorar?
+fr: Impossible pour l'instant.
+es: Imposible por ahora.
+fr: Il manque {0} fondations.
+es: Faltan {0} cimientos.
+fr: Il manque {0} blocs de terre.
+es: Faltan {0} montones de tierra.
+fr: Il manque {0} grandes foreuses dans le mécha.
+es: Faltan {0} máquinas de minería avanzadas en el mecha.
+fr: Il manque {0} stations dans le mécha.
+es: Faltan {0} estaciones en el mecha.
+fr: Rien à poser.
+es: Nada que colocar.
+fr: {0} grandes foreuses
+es: {0} máquinas de minería avanzadas
+fr: {0} stations
+es: {0} estaciones
+fr: {0} échangeurs d'énergie
+es: {0} intercambiadores de energía
+fr: {0} pompes à eau
+es: {0} bombas de agua
+fr: {0} centrales géothermiques
+es: {0} plantas geotérmicas
+fr: {0} panneaux solaires
+es: {0} paneles solares
+fr: {0} éoliennes
+es: {0} turbinas eólicas
+fr: Je lance les drones ?
+es: ¿Lanzo los drones?
+fr: Mise en production.
+es: Puesta en producción.
+fr: Plus rien n'attend.
+es: Ya no hay nada pendiente.
+fr: D'accord, j'ai tout retiré.
+es: De acuerdo, lo he quitado todo.
+
+# ---- 01v Beton.cs
+fr: Aucun bétonnage en cours.
+es: Ningún pavimentado en curso.
+fr: Bétonnage arrêté.
+es: Pavimentado detenido.
+fr: Le bétonnage est déjà en cours.
+es: El pavimentado ya está en curso.
+fr: Rien à bétonner sur {0} : il ne reste que l'eau que je garde près de tes {1} pompes à eau.
+es: Nada que pavimentar en {0}: solo queda el agua que dejo junto a tus {1} bombas de agua.
+fr: {0} est déjà entièrement bétonnée.
+es: {0} ya está totalmente pavimentado.
+fr: {0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge.
+es: {0}: {1} casillas por pavimentar y {2} por repintar, zona de producción en amarillo, el resto en rojo.
+fr: {0} : {1} cases à bétonner et {2} à repeindre, toute la planète de la même couleur.
+es: {0}: {1} casillas por pavimentar y {2} por repintar, todo el planeta del mismo color.
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations (stations, coffres de la planète et mécha) et {3} de sable.
+es: Hacen falta {0} cimientos y unos {1} de tierra. Tienes {2} cimientos (estaciones, cofres del planeta y mecha) y {3} de tierra.
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le mécha et {3} de sable.
+es: Hacen falta {0} cimientos y unos {1} de tierra. Tienes {2} cimientos en el mecha y {3} de tierra.
+fr: Je m'arrêterai quand il n'y en aura plus.
+es: Pararé cuando no quede ninguno.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton la comble, sauf l'eau près de tes {1} pompes à eau, que je garde.
+es: Atención: el {0} % del planeta está bajo el agua. El cimiento la rellena, salvo el agua cerca de tus {1} bombas de agua, que conservo.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler.
+es: Atención: el {0} % del planeta está bajo el agua. El cimiento la va a rellenar.
+fr: Je bétonne ?
+es: ¿Pavimento?
+fr: {0} est bétonnée à {1} %.
+es: {0} está pavimentado al {1} %.
+fr: Zone de production en jaune, le reste en rouge.
+es: Zona de producción en amarillo, el resto en rojo.
+fr: Tes fondations (stations, coffres de la planète et mécha) suffisent pour tout finir.
+es: Tus cimientos (estaciones, cofres del planeta y meca) bastan para terminarlo todo.
+fr: Avec tes fondations (stations, coffres de la planète et mécha), je peux faire environ {0} % de ce qu'il reste.
+es: Con tus cimientos (estaciones, cofres del planeta y meca), puedo hacer cerca del {0} % de lo que queda.
+fr: Ça prendra environ {0} % de ton sable.
+es: Usará cerca del {0} % de tu arena.
+fr: Il te manque du sable : tu en as environ {0} % de ce qu'il faut.
+es: Te falta arena: tienes cerca del {0} % de lo necesario.
+fr: Je repeins aussi les fondations d'une autre couleur (gratuit).
+es: También repinto los cimientos de otro color (gratis).
+fr: Je garde un lac autour de tes {0} pompes à eau.
+es: Dejo un lago alrededor de tus {0} bombas de agua.
+fr: Aucune pompe à eau : je comble toute l'eau.
+es: Ninguna bomba de agua: relleno toda el agua.
+fr: (Détail : {0} cases à poser, {1} à repeindre, {2} fondations disponibles.)
+es: (Detalle: {0} casillas por poner, {1} por repintar, {2} cimientos disponibles.)
+fr: Tu as quitté la planète. Rien n'est bétonné.
+es: Has dejado el planeta. No se ha pavimentado nada.
+fr: Bétonnage lancé. Je te préviens quand c'est fini.
+es: Pavimentado iniciado. Te aviso cuando termine.
+fr: {0} fondations posées, {1} cases repeintes, {2} de sable.
+es: {0} cimientos colocados, {1} casillas repintadas, {2} de tierra.
+fr: Mesure : {0} cases couvertes ({1} de plus qu'au départ), {2} fondations parties de ton stock.
+es: Medida: {0} casillas cubiertas ({1} más que al principio), {2} cimientos salidos de tu reserva.
+fr: tu as quitté la planète
+es: has dejado el planeta
+fr: il manque du sable
+es: falta tierra
+fr: il manque des fondations
+es: faltan cimientos
+
+# ---- 01w Raser.cs
+fr: Rien à démonter sur {0}.
+es: Nada que desmontar en {0}.
+fr: Tes stations temporaires sont encore pleines à {0} % : attends que les vaisseaux les vident avant de relancer.
+es: Tus estaciones temporales siguen llenas al {0} %: espera a que las naves las vacíen antes de relanzar.
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations, entrepôts et réservoirs non vides gardés.
+es: {0}: {1} edificios por desmontar, {2} de ellos fantasmas; se conservan {3} estaciones, almacenes y tanques no vacíos.
+fr: Puis j'évacue : les ressources rangées sur la planète partent dans des stations temporaires, les demandées d'abord. J'évacue ?
+es: Luego evacúo: los recursos guardados en el planeta van a estaciones temporales, primero los que se piden. ¿Evacúo?
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas va dans des entrepôts à côté de toi. Je rase ?
+es: Todo va a tu inventario; lo que no cabe va a almacenes a tu lado. ¿Lo despejo?
+fr: Tu as quitté la planète. Rien n'est démonté.
+es: Has dejado el planeta. No se ha desmontado nada.
+fr: Sûr ? Tout sera démonté sur {0}, sauf les stations logistiques et le pod de départ. Pas de retour en arrière. Je rase vraiment ?
+es: ¿Seguro? Se desmontará todo en {0}, salvo las estaciones logísticas y la cápsula de inicio. No hay vuelta atrás. ¿Lo arraso de verdad?
+fr: Pas encore de démontage depuis le lancement du jeu.
+es: Ningún desmontaje desde que empezó el juego.
+fr: Au sol sur {0} : {1} objets, {2} sortes.
+es: En el suelo de {0}: {1} objetos, {2} tipos.
+fr: Entrepôts sur {0} : {1}, {2} cases libres sur {3}.
+es: Almacenes en {0}: {1}, {2} casillas libres de {3}.
+fr: {0} bâtiments démontés sur {1}.
+es: {0} edificios desmontados en {1}.
+fr: Je m'arrête : plus de place dans ton inventaire ni dans tes entrepôts. {0} bâtiments restent.
+es: Me detengo: no queda sitio en tu inventario ni en tus almacenes. Quedan {0} edificios.
+fr: {0} n'ont pas pu l'être.
+es: {0} no se pudieron desmontar.
+fr: Ce qui ne rentrait pas dans ton inventaire est dans {0} entrepôts à côté de toi.
+es: Lo que no cabía en tu inventario está en {0} almacenes a tu lado.
+fr: Les fluides sont dans {0} réservoirs.
+es: Los fluidos están en {0} tanques.
+fr: {0} objets ajoutés aux stations de la planète qui en avaient déjà.
+es: {0} objetos añadidos a las estaciones del planeta que ya los tenían.
+fr: Il manque des entrepôts : {0} objets restent au sol.
+es: Faltan almacenes: {0} objetos se quedan en el suelo.
+fr: Rien à évacuer : plus de ressources rangées sur la planète.
+es: Nada que evacuar: ya no hay recursos guardados en el planeta.
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes, dont {3} demandées ailleurs ; {4} entrepôts et réservoirs vidés démontés.
+es: Evacuación: {0} estaciones temporales, {1} objetos de {2} tipos, {3} de ellos pedidos en otro sitio; {4} almacenes y tanques vaciados desmontados.
+fr: Il manque des stations interstellaires dans ton inventaire pour tout évacuer.
+es: Te faltan estaciones interestelares en el inventario para evacuarlo todo.
+fr: Temporaire
+es: Temporal
+
+# ---- 01z Blocs.cs
+fr: Les blocs sont déjà peints.
+es: Los bloques ya están pintados.
+fr: Tu as quitté la planète. Rien n'est peint.
+es: Has dejado el planeta. No se ha pintado nada.
+fr: Blocs peints : la production en rouge, les fondations en jaune.
+es: Bloques pintados: la producción en rojo, los cimientos en amarillo.
+fr: {0} blocs de production, dont {1} pour les fondations. Je les peins en rouge, les fondations en jaune ?
+es: {0} bloques de producción, {1} de ellos para cimientos. ¿Los pinto de rojo, y los cimientos de amarillo?
+
+# ---- 01zf Espace.cs
+fr: Message n° {0}
+es: Mensaje n.º {0}
+
+# ---- 21 Jarvis Cortex.cs
+fr: Cortex en ligne.
+es: Cortex en línea.
+
+# ---- 21c IA.cs
+fr: Journal de BepInEx introuvable : {0}
+es: No se encuentra el registro de BepInEx: {0}
+fr: {0} erreurs depuis le lancement du jeu, dont {1} qui citent Jarvis.
+es: {0} errores desde el inicio del juego, {1} de ellos mencionan a Jarvis.
+fr: Les {0} plus récentes (la dernière en haut) :
+es: Los {0} más recientes (el último arriba):
+fr: Pas encore d'historique de la voix ({0}).
+es: Aún no hay historial de la voz ({0}).
+fr: Par jour : phrases comprises, score moyen, sous le seuil.
+es: Por día: frases entendidas, puntuación media, por debajo del umbral.
+fr: seuil {0}
+es: umbral {0}
+fr: Commandes les moins bien comprises (score moyen, nombre) :
+es: Comandos peor entendidos (puntuación media, número):
+fr: Phrases sous le seuil (les 30 dernières) :
+es: Frases por debajo del umbral (las 30 últimas):
+
+# ---- 21d Espace.cs
+fr: dans le vide, à {0} de {1}
+es: en el vacío, a {0} de {1}
+fr: donne {0}, délai {1}
+es: da {0}, espera {1}
+fr: Le repère est désactivé dans les réglages.
+es: El marcador está desactivado en los ajustes.
+fr: Rien à lire pour l'instant.
+es: Todavía no hay nada que leer.
+fr: Ce message n'est pas encore détecté.
+es: Todavía no está detectado.
+fr: Communicateur de la Nuée des ombres
+es: Comunicador de la Niebla Oscura
+fr: Repère posé sur {0} : {1}, à {2}. C'est toi qui voles.
+es: Marcador puesto en {0}: {1}, a {2}. Tú pilotas.
+fr: Par sorte d'objet : récoltés, en attente du délai, rien à prendre.
+es: Por tipo de objeto: recogidos, esperando el enfriamiento, nada que coger.
+fr: Messages cosmiques : {0} dans la galaxie, {1} détectés, {2} trouvés.
+es: Mensajes cósmicos: {0} en la galaxia, {1} detectados, {2} encontrados.
+fr: Communicateur de la Nuée des ombres : près de {0}, à {1}.
+es: Comunicador de la Niebla Oscura: cerca de {0}, a {1}.
+fr: Autres objets de l'espace (doodads) : {0}.
+es: Otros objetos del espacio (doodads): {0}.
+
+# ---- Plus utilisées (à effacer quand plus besoin)
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas est perdu. Je rase ?
+es: Todo va a tu inventario; lo que no cabe se pierde. ¿Lo despejo?
+fr: Puis j'évacue : ce qui est rangé sur la planète et demandé par une station va dans des stations temporaires. J'évacue ?
+es: Luego evacúo: lo que está guardado en el planeta y lo pide una estación va a estaciones temporales. ¿Evacúo?
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes demandés ailleurs ; {3} entrepôts et réservoirs vidés démontés.
+es: Evacuación: {0} estaciones temporales, {1} objetos de {2} tipos pedidos en otro sitio; {3} almacenes y tanques vaciados desmontados.
+fr: Rien à évacuer : aucun objet rangé autour de toi n'est demandé par une station.
+es: Nada que evacuar: ningún objeto guardado a tu alrededor lo pide una estación.
+fr: À l'arrêt, Jarvis se tait (plus aucune annonce)
+es: En pausa, Jarvis se calla (ningún anuncio)
+fr: Touche « parler » à l'arrêt
+es: Tecla «hablar» en pausa
+fr: Puis j'évacue : ce qui est rangé autour de toi et demandé par une station va dans des stations temporaires. J'évacue ?
+es: Luego evacúo: lo que está guardado a tu alrededor y lo pide una estación va a estaciones temporales. ¿Evacúo?
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). Dans tous les cas, maintenir la touche « parler » le fait écouter tout de suite, sans dire son nom, même à l'arrêt.
+es: Jarvis tiene dos estados: activo, escucha cuando dices su nombre; en pausa (tecla «parar» o «pausa»), deja de escuchar. Marcado: en pausa también se calla (ningún anuncio ni pitido). En cualquier caso, mantener la tecla «hablar» lo hace escuchar enseguida, sin decir su nombre, incluso en pausa.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
+es: Atención: el {0} % del planeta está bajo el agua. El pavimento lo rellenará y las bombas de agua se pararán.
+fr: Rien à évacuer : aucun objet rangé sur la planète n'est demandé par une station.
+es: Nada que evacuar: ningún objeto guardado en el planeta lo pide una estación.
+fr: Muet à l'arrêt (la touche « parler » marche toujours)
+es: Silencio en pausa (la tecla «hablar» siempre funciona)
+fr: Muet à l'arrêt
+es: Silencio en pausa
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations et entrepôts non vides gardés.
+es: {0}: {1} edificios por desmontar, {2} de ellos fantasmas; se conservan {3} estaciones y almacenes no vacíos.
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations gardées.
+es: {0}: {1} edificios que desmontar, de ellos {2} fantasmas; se conservan {3} estaciones.

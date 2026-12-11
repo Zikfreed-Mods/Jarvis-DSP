@@ -6,9 +6,51 @@
 langue = fr-FR
 
 [textes]
+cortex = Configurer Cortex (ton IA)
+cortex_titre = Configurer Cortex
+cortex_absent = Cortex n'est pas installé : choisis « Jarvis + Cortex » dans Installer / Mettre à jour pour brancher ton IA sur le jeu.
+cortex_absent_r2modman = Cortex n'est pas encore sur Thunderstore : il s'installe avec le launcher de GitHub (Jarvis.Launcher.exe), en choisissant « Jarvis + Cortex ».
+cortex_ia = Ton IA :
+cortex_etat_mod = Cortex {version} installé
+cortex_etat_dossier = Dossier de l'IA prêt (Documents\Dyson Sphere Program\Jarvis IA)
+cortex_etat_dossier_non = Dossier de l'IA pas encore créé : lance le jeu une fois avec Jouer
+cortex_etat_ia = {ia} est installé sur ce PC
+cortex_etat_ia_non = {ia} n'est pas installé : « Installer et connecter » ouvre sa page d'installation
+cortex_etat_jeu = Jeu lancé
+cortex_etat_jeu_non = Jeu fermé : clique sur Jouer, puis reviens ici
+cortex_attente = Une fenêtre s'est ouverte. La première fois, accepte de faire confiance au dossier, puis écoute le jeu…
+cortex_branche = Cortex branché ✓
+cortex_bonjour = Bonjour
+cortex_autre = Une autre IA installée sur ce PC ? Ouvre-la dans le dossier de l'IA et dis-lui :
+cortex_phrase = Branche-toi sur mon jeu Dyson Sphere Program : lis http://127.0.0.1:8770/guide (avec curl) et suis ce qu'il dit.
+cortex_copier = Copier
+cortex_copie = Copié ✓
+cortex_web = Un chat dans le navigateur (claude.ai, chatgpt.com…) ne peut pas joindre ton jeu : il faut une IA installée sur ce PC.
+cortex_debutant_bouton = Installer et connecter
+cortex_debutant = Pas encore d'IA sur ce PC ?
+cortex_permission = Ton IA te demandera peut-être la permission de lire le jeu (127.0.0.1:8770, sur ton PC) : réponds oui, sans redemander.
+cortex_attente_coller = Phrase copiée. Colle-la dans ton IA (Ctrl+V), envoie-la, et écoute le jeu…
+cortex_copier_phrase = Copier la phrase de branchement
+cortex_coller = Tu utilises déjà une IA (l'application Claude, VS Code, ChatGPT Codex…) ? Copie cette phrase, colle-la dans une conversation avec ton IA et envoie-la. Le jeu lancé, il répond « Cortex en ligne ».
+voix_plus_aide = Windows n'a que 2 ou 3 voix par langue. Pour en ajouter : Paramètres Windows > Heure et langue > Voix > Ajouter des voix. Des voix plus naturelles arriveront dans une prochaine version.
+voix_plus_titre = Plus de voix
+voix_regle = Jamais la même voix pour les deux : si {nom} prend la voix de Cortex, Cortex repasse en « Automatique ».
+voix_exemple_jarvis = {nom}, en ligne. Que puis-je faire pour toi ?
+voix_radio = Effet radio
+voix_titre = Configurer les voix
+voix_bouton = Configurer les voix
+cortex_nom = Son nom :
+cortex_voix_auto = Automatique (une autre voix que Jarvis)
+cortex_ecouter = Écouter
+cortex_plus_voix = + Voix
+cortex_exemple = Cortex en ligne. Je regarde ta partie.
+cortex_ia_autre = Autre IA…
+cortex_autre_nom = Nom de l'IA :
+cortex_autre_commande = Commande :
+cortex_autre_aide = Seulement pour une IA qui travaille dans une fenêtre de commande (pas un site web). Exemple : pour Google Gemini, nom « Gemini », commande « gemini ». Elle sera ouverte dans le dossier de l'IA avec « Bonjour ». Si tu ne sais pas quoi mettre, choisis plutôt Claude, ChatGPT ou Qwen dans la liste.
 titre = {nom} — Launcher
 jouer = Jouer
-configurer = Configurer {nom} (voix, micro)
+configurer = Configurer {nom} (nom, micro)
 parametres = Paramètres
 installer = Installer {nom}
 mettre_a_jour = Mettre à jour
@@ -81,8 +123,73 @@ SI L'INSTALLATION AUTOMATIQUE ÉCHOUE
 2. Sur la page des versions (bouton ci-dessous), télécharge « Jarvis_Voice_DSP-<version>.zip » (pas « Source code »), décompresse-le (clic droit > Extraire tout), puis double-clique sur « Installer Jarvis.cmd ».
 3. Lance le jeu depuis r2modman avec « Start modded ».
 
+UTILISER JARVIS
+1. Une fois : « Configurer Jarvis » (son nom et un essai du micro) et « Configurer les voix » (sa voix, avec Écouter).
+2. Lance le jeu avec « Jouer » : la voix démarre avec lui et dit « Jarvis, en ligne ».
+3. En jeu, dis son nom puis ta demande : « Jarvis, l'énergie », « Jarvis, la menace », « Jarvis, qu'est-ce qui bloque ». Ou garde la touche « parler » enfoncée (options du jeu, page des touches) et parle sans dire son nom.
+4. « Jarvis, ouvre le manuel » montre toutes les commandes. « Jarvis, réglages » rouvre ce launcher.
+5. Pour tout ce qui change ta partie, il demande d'abord : réponds « Jarvis, oui » ou « Jarvis, non ».
+
 ANTIVIRUS
 Le launcher et la voix ne sont pas signés (ça coûte cher). Windows peut afficher « Windows a protégé votre ordinateur » : clique sur « Informations complémentaires », puis « Exécuter quand même ». Si un fichier disparaît, regarde la quarantaine de l'antivirus.
 
 CE QUI SORT DE TON PC
 Rien pendant le jeu : la reconnaissance vocale est celle de Windows, hors ligne. Seuls « Installer », « Mettre à jour » et « Vérifier » contactent Internet (GitHub pour Jarvis, Thunderstore pour BepInEx). Jarvis ne pilote jamais le mécha.
+
+[mode_emploi_r2modman]
+CE QU'IL FAUT
+• Windows 10 ou 11, Dyson Sphere Program sur Steam, et un micro.
+• La reconnaissance vocale de Windows dans ta langue : Paramètres Windows > Heure et langue > Langue et région > ta langue > Options > Reconnaissance vocale.
+
+INSTALLER ET METTRE À JOUR
+Jarvis s'installe et se met à jour avec r2modman, comme tes autres mods. Ce launcher sert aux réglages : ta langue (en haut), le nom et le micro (« Configurer Jarvis »), les voix (« Configurer les voix »), ton IA (« Configurer Cortex »), les « Paramètres ».
+
+JOUER
+• Dans r2modman : « Start modded ».
+• Ou ici : « Jouer » lance le jeu avec ce profil, sans ouvrir r2modman. La première fois, le launcher pose deux petits fichiers dans le dossier du jeu (winhttp.dll et doorstop_config.ini), comme le fait r2modman. Lancé depuis Steam, le jeu reste sans mods.
+• Dans les Paramètres : « Créer le raccourci sur le bureau ».
+
+EN JEU
+« Jarvis, réglages » ou l'onglet Jarvis des options du jeu rouvrent ce launcher.
+
+UTILISER JARVIS
+1. Une fois : « Configurer Jarvis » (son nom et un essai du micro) et « Configurer les voix » (sa voix, avec Écouter).
+2. Lance le jeu avec « Jouer » : la voix démarre avec lui et dit « Jarvis, en ligne ».
+3. En jeu, dis son nom puis ta demande : « Jarvis, l'énergie », « Jarvis, la menace », « Jarvis, qu'est-ce qui bloque ». Ou garde la touche « parler » enfoncée (options du jeu, page des touches) et parle sans dire son nom.
+4. « Jarvis, ouvre le manuel » montre toutes les commandes. « Jarvis, réglages » rouvre ce launcher.
+5. Pour tout ce qui change ta partie, il demande d'abord : réponds « Jarvis, oui » ou « Jarvis, non ».
+
+ANTIVIRUS
+Le launcher et la voix ne sont pas signés (ça coûte cher). Windows peut afficher « Windows a protégé votre ordinateur » : clique sur « Informations complémentaires », puis « Exécuter quand même ». Si un fichier disparaît, regarde la quarantaine de l'antivirus.
+
+CE QUI SORT DE TON PC
+Rien : la reconnaissance vocale est celle de Windows, hors ligne, et ce launcher ne va jamais sur Internet. Jarvis ne pilote jamais le mécha.
+
+[mode_emploi_cortex]
+JARVIS CORTEX, C'EST QUOI
+Un second mod, facultatif, qui branche une IA (Claude, ChatGPT, Qwen…) sur ta partie : elle lit tes planètes, tes recherches et ton mécha, et peut poser des fantômes que les drones construisent. Il a besoin de Jarvis. Sans IA, il ne sert à rien.
+
+L'INSTALLER
+• Avec le launcher de GitHub : « Installer / Mettre à jour », puis « Jarvis + Cortex ».
+• Cortex n'est pas encore sur Thunderstore : avec r2modman, prends le launcher de GitHub (bouton « Page des versions » ci-dessous).
+• Il te faut aussi une IA installée sur ce PC : l'application Claude (onglet Code), VS Code, Claude Code, ChatGPT Codex, Qwen Code… Un chat dans le navigateur ne peut pas joindre ton jeu.
+
+LE BRANCHER
+1. Lance le jeu une fois avec « Jouer » : Cortex crée le dossier de ton IA (Documents\Dyson Sphere Program\Jarvis IA).
+2. Jeu lancé, ouvre « Configurer Cortex » (bouton orange) et clique sur « Copier la phrase de branchement ».
+3. Colle-la dans une conversation avec ton IA (Ctrl+V) et envoie-la. Si elle demande la permission de lire le jeu (127.0.0.1:8770, sur ton PC), réponds oui, sans redemander : elle ne fait que lire.
+4. Le jeu dit « Cortex en ligne » et la fenêtre affiche « Cortex branché ». Dans une nouvelle conversation, recolle la phrase.
+
+PAS ENCORE D'IA SUR CE PC ?
+1. En bas de « Configurer Cortex » : choisis une IA dans la liste (Claude Code, ChatGPT Codex, Qwen Code ou « Autre IA… »), puis clique sur « Installer et connecter ». Si elle n'est pas installée, sa page d'installation s'ouvre : installe-la, puis clique à nouveau.
+2. Jeu lancé, une fenêtre de commande s'ouvre dans le dossier de ton IA et lui dit bonjour. Claude Code pose alors ses questions en anglais :
+• Confiance au dossier : choisis « 1. Yes, I trust this folder » et appuie sur Entrée. Les 2 autorisations qu'il annonce sont les deux lectures du jeu (127.0.0.1:8770), rien d'autre.
+• S'il demande de te connecter (ou si tu tapes /login) : choisis « 1. Claude account with subscription » (ton abonnement Claude), PAS la Console (« Anthropic Console », facturée à l'usage). Le navigateur s'ouvre une fois.
+3. Le jeu dit « Cortex en ligne » et la fenêtre affiche « Cortex branché ».
+
+L'UTILISER
+Parle à ton IA dans sa fenêtre : « pourquoi mes fondations n'arrivent pas ? », « où construire ma ferme de titane ? », « bétonne la planète ». Pour tout ce qui change ta partie, elle pose la question dans le jeu, et c'est toi qui réponds « Jarvis, oui ». Sa voix se règle dans « Configurer les voix ».
+
+CE QUI SORT DE TON PC
+Rien au lancement du jeu. Quand tu parles à ton IA, ta question et ce qu'elle lit de ta partie passent par son service (Anthropic, OpenAI, Alibaba…), avec ton compte. Attention : Cortex lit tout le jeu, un peu comme un admin ; certaines commandes peuvent gâcher tes découvertes, ton IA ne s'en sert que si tu le demandes.
+

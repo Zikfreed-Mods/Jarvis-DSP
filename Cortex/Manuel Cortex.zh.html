@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis Cortex —— 手册</title>
+<style>
+  :root { --fond: #f6f5f2; --carte: #ffffff; --texte: #1f2328; --doux: #5b636b; --trait: #d9d6cf; --accent: #c4561a; --code: #f0ede6; --ecrit: #a3271b; --lit: #2d6a3e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #16181b; --carte: #1f2226; --texte: #e6e3dc; --doux: #9aa1a8; --trait: #33373c; --accent: #f0883e; --code: #2a2e33; --ecrit: #f07167; --lit: #7bc98f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header { padding: 28px 32px 12px; max-width: 1500px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .2px; }
+  h1 span { color: var(--accent); }
+  .sous { color: var(--doux); margin: 0 0 16px; }
+  #recherche { width: 100%; max-width: 520px; padding: 9px 12px; font: inherit; border: 1px solid var(--trait); border-radius: 8px; background: var(--carte); color: var(--texte); }
+  main { max-width: 1500px; margin: 0 auto; padding: 8px 32px 40px; columns: 2 640px; column-gap: 22px; }
+  details { break-inside: avoid; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; margin: 0 0 18px; padding: 4px 18px 10px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 10px 0 6px; list-style: none; }
+  summary::before { content: "▸ "; color: var(--accent); }
+  details[open] > summary::before { content: "▾ "; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 20px; }
+  code { background: var(--code); border-radius: 4px; padding: 1px 5px; font: 13px Consolas, monospace; }
+  .cmd { border-top: 1px solid var(--trait); padding: 9px 0 6px; }
+  .cmd:first-of-type { border-top: 0; }
+  .cmd b { font-family: Consolas, monospace; font-size: 14px; }
+  .etiq { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 10px; padding: 0 8px; margin-left: 6px; vertical-align: 1px; }
+  .lit { color: var(--lit); border: 1px solid var(--lit); }
+  .ecrit { color: var(--ecrit); border: 1px solid var(--ecrit); }
+  .args { color: var(--doux); font-size: 13.5px; }
+  .regle { border-left: 3px solid var(--accent); padding-left: 10px; }
+  .base { color: var(--doux); border: 1px solid var(--doux); }
+  .plus { border-left: 3px solid var(--accent); padding-left: 8px; margin: 4px 0 6px; }
+  .plus b:first-child { color: var(--accent); }
+  .prevu { font-style: italic; color: var(--doux); }
+  .cache { display: none; }
+  footer { text-align: center; color: var(--doux); font-size: 13px; padding: 0 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Jarvis <span>Cortex</span> —— 手册</h1>
+  <p class="sous">Jarvis 是声音，Cortex 是大脑。</p>
+  <input id="recherche" type="search" placeholder="搜索命令或关键词（机甲、虚影、地基……）" autofocus>
+</header>
+<main id="contenu">
+
+<details open>
+  <summary>Cortex 是什么</summary>
+  <p><b>没有 Cortex 时，Jarvis 是一位出色的管家</b>：他回答你的问题，执行你的命令，“全有或全无”（整颗星球、所有矿脉）。他不需要网络，也不需要 AI。</p>
+  <p><b>把一个 AI 接上 Cortex，管家就开始思考了。</b>它几乎能像你一样看到你的游戏：工厂、库存、星球、黑雾巢穴、你的机甲，甚至打开的窗口里的文字。它明白哪里出了问题，并告诉你该怎么做。就像超级英雄盔甲里的助手：它观察、计算、提出建议……而说“是”的永远是你。</p>
+  <p class="plus"><b>一句话</b>：没有 Cortex 的 Jarvis 会读报纸。有了 Cortex 的 Jarvis 读完报纸、看懂了经济，还会告诉你该买什么。</p>
+  <p class="args">AI 几乎可以读取整个游戏，但它守规矩：只告诉你你的研究已经揭示的内容。Cortex 需要 Jarvis；在你向 AI 提问之前，不会有任何内容离开你的电脑。</p>
+</details>
+
+<details open>
+  <summary>接入 AI</summary>
+  <ul>
+    <li>安装 <b>Jarvis + Cortex</b>（启动器的 <b>更新</b> 窗口）。</li>
+    <li>带着 Jarvis 启动游戏。游戏时，Jarvis 在 <code>http://127.0.0.1:8770/</code> 上以文字回答（仅限你的电脑）。</li>
+    <li>使用一个能在你电脑上运行命令的 AI，例如用你自己账号的 <b>Claude Code</b>（无需付费密钥）。</li>
+    <li><b>最简单</b>：游戏运行时，在启动器中打开 <b>配置 Cortex（你的 AI）</b>（橙色按钮），点击 <b>复制接入语句</b>，粘贴到与你的 AI 的对话中并发送。游戏会说“Cortex 在线”。你的 AI 也会在 Cortex 创建的 <code>Documents\Dyson Sphere Program\Jarvis IA</code> 文件夹中找到自己的说明。</li>
+    <li><b>此电脑上还没有 AI？</b> 在同一窗口底部：选择一个，然后点击 <b>安装并连接</b>。</li>
+    <li>然后像平常一样和它说话：“我的工厂哪里卡住了？”、“用我现有的东西给我做一台结实的机甲”……</li>
+  </ul>
+  <p class="args">连接被拒绝 = 游戏已关闭，或没有带着 Jarvis 启动。开发者也可以手动调用这些命令：<code>curl -s http://127.0.0.1:8770/resume</code>。</p>
+</details>
+
+<details open>
+  <summary>规则（始终有效）</summary>
+  <ul class="regle">
+    <li><b>默认只读。</b>任何会改变你游戏的操作都会先问你（“要铺地基吗？”）。回答“是”或“否”的是<b>你</b>，绝不是 AI。</li>
+    <li><b>不自动驾驶机甲。</b>AI 设置标记，由你来飞。</li>
+    <li><b>绝不替你应用机甲设计</b>：“应用”这一下由你来点。</li>
+    <li><b>不作弊</b>：Jarvis 只说你的研究已经揭示的内容。信息被隐藏 = 他会告诉你缺少哪项研究。</li>
+    <li><b>绝不动初始舱</b>（机甲第一次出现时所在的建筑）：一些多人模式和 Steam 成就依赖它。想移除它，请自己手动拆除。</li>
+    <li>回答简短：问题、原因、行动；最多三个优先事项。</li>
+  </ul>
+  <p>标有 <span class="etiq lit">只读</span> 的命令不会改变任何东西。标有 <span class="etiq ecrit">写入</span> 的命令会改变游戏，且只在你下令时执行。</p>
+  <p>标有 <span class="etiq base">（Jarvis）</span> 的命令在 Jarvis 中已经有了，用语音即可：Jarvis 做的是“全有或全无”。<b>Cortex 增加</b> 一行说明 AI 根据你的游戏额外带来了什么。</p>
+</details>
+
+<details open>
+  <summary>从哪里开始</summary>
+  <div class="cmd"><b>/guide</b><span class="etiq lit">只读</span><p>让 AI 首先阅读：谁做什么、如何查询游戏、规则、按需求分类的工具。</p></div>
+  <div class="cmd"><b>/resume</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">只读</span><p>你的游戏概况。</p></div>
+  <div class="cmd"><b>/recherches</b><span class="etiq lit">只读</span><p>你的进度：阶段（白糖之前或之后）、矩阵、已完成的研究、升级、进行中、下一步。在陌生的存档中首先阅读。</p></div>
+  <div class="cmd"><b>/aide</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">只读</span><p>所有命令的列表，包括 Jarvis 和 Cortex。</p></div>
+</details>
+
+<details>
+  <summary>了解工厂</summary>
+  <div class="cmd"><b>/goulots</b>、<b>/production</b>、<b>/objet?nom=</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">只读</span><p>什么卡住了机器以及原因；每种物品的产量和消耗；一种物品在各星球的情况（库存、生产者）。</p></div>
+  <div class="cmd"><b>/energie</b>、<b>/stations</b>、<b>/minerais</b>、<b>/filon</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">只读</span><p>电力、物流运输站、正在开采的矿脉及其剩余时间。</p></div>
+  <div class="cmd"><b>/evolution?heures=2&amp;quoi=</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">只读</span><p>发生了什么变化（威胁、电力、生产、瓶颈、矿脉），依据你电脑上保存的日志。</p>
+    <p class="plus"><b>Cortex 增加</b>：Jarvis 给你读数字；AI 把它们交叉分析（瓶颈 + 库存 + 变化），告诉你该做什么，最多三个优先事项。</p></div>
+  <div class="cmd"><b>/lignes?objet=</b><span class="etiq lit">只读</span><p>某种物品在星球之间由谁供给谁：供应和需求、库存、运输船航程、最低起运量、曲速；每个需求能被哪些供应送达。</p></div>
+  <div class="cmd"><b>/surveiller?planete=&amp;station=&amp;objet=</b><span class="etiq lit">只读</span><p>Jarvis 监视某个运输站里一种物品的库存，到一半时自动播报（根据实际到货给出剩余时间），然后播报“运输站已满”。不带物品：显示监视列表。<code>retirer=1</code> 停止。</p></div>
+</details>
+
+<details>
+  <summary>建造</summary>
+  <p>AI 放置<b>虚影</b>（待建的建筑）。无人机只有在你说“是”之后才会建造。</p>
+  <div class="cmd"><b>/planete?nom=</b><span class="etiq lit">只读</span><p>以建造的角度看星球：矿藏（位置、是否开采、每条矿脉的电力）、发电站、运输站、空闲的矿机、被摧毁基地留下的坑。<code>gisement=n</code>：一个矿藏的矿脉。</p></div>
+  <div class="cmd"><b>/foreuse?gisement=n</b><span class="etiq lit">只读</span><p>矿机的最佳位置和角度，以便尽量多地覆盖矿藏，然后下一步（旋转或移动）。</p></div>
+  <div class="cmd"><b>/fantome?objet=&amp;lat=&amp;lon=&amp;angle=</b><span class="etiq ecrit">写入</span><p>放置一个建筑虚影（角度制，北和东为正）。无人机等待你说“是”。</p></div>
+  <div class="cmd"><b>/fantomes</b><span class="etiq ecrit">写入</span><p>等待中的虚影。<code>valider=1</code> 只在你说“是”时使用，<code>annuler=1</code> 将其移除，<code>tous=1</code> 显示周围的所有虚影。</p></div>
+  <div class="cmd"><b>/exploiter</b><span class="etiq base">（Jarvis）</span><span class="etiq ecrit">写入</span><p>用虚影开发星球（地热、大型采矿机、运输站、电力），风电场（<code>eolien=1</code>）和太阳能电场（<code>solaire=1</code>）。在熔岩星球上：先建地热，绝不在熔岩上铺地基。先提问，再等你说“是”。</p>
+    <p class="plus"><b>Cortex 增加</b>：Jarvis 开采所有矿脉；AI 只拿你缺的（<code>minerais=fer,silice</code>），并告诉你下一个能源农场该选哪颗星球。</p></div>
+  <div class="cmd"><b>/geothermie</b><span class="etiq lit">只读</span><p>星球上的地热发电站：强度、相互干扰、MW。<code>carte=1</code>：熔岩、空闲位置及其强度。</p></div>
+</details>
+
+<details>
+  <summary>地面</summary>
+  <div class="cmd"><b>/betonner</b><span class="etiq base">（Jarvis）</span><span class="etiq ecrit">写入</span><p>用机甲地基工具的颜色和图案铺满整颗星球。先提问，再等你说“是”。<code>etat=1</code> = 进度。</p></div>
+  <div class="cmd"><b>/beton?couleur=&amp;zone=1</b><span class="etiq ecrit">写入</span><p>Cortex 的版本：任选颜色（名称或编号），<code>zone=1</code> = 生产区涂成黄色，也会从星球上的运输站和箱子里取地基。先报出成本，再等你说“是”。<code>fin=1</code> 停止。</p></div>
+  <div class="cmd"><b>/peindre?lat=&amp;lon=&amp;rayon=&amp;couleur=</b><span class="etiq ecrit">写入</span><p>免费重新涂色一个圆形范围内已铺好的地基。</p></div>
+  <div class="cmd"><b>/blocs</b><span class="etiq ecrit">写入</span><p>标出你的生产区块：建筑总线涂红色，地基区块涂黄色（免费，只涂已铺好的地基）。<code>voir=1</code>：只看列表。先提问，再等你说“是”。</p></div>
+  <div class="cmd"><b>/reboucher</b><span class="etiq base">（Jarvis）</span><span class="etiq ecrit">写入</span><p>填平星球上所有被摧毁基地留下的坑（用你的地基和沙土）。先提问，再等你说“是”。</p>
+    <p class="plus"><b>Cortex 增加</b> <span class="prevu">（计划中）</span>：只填部分坑，例如矿脉附近的，或者将来要建造的位置。</p></div>
+  <div class="cmd"><b>/raser</b>、<b>evacuer=1</b>、<b>etat=1</b><span class="etiq ecrit">写入</span><p>拆除整颗星球，物流运输站、初始舱以及装满的仓库和储液罐除外，需要玩家说两次“是”（语音）。背包放不下的东西放进机甲旁成列的仓库和储液罐；没有空间时停下，不会有东西掉在地上。<code>evacuer=1</code>：之后资源（从不包括建筑）放进名为“临时”的星际物流站，供运输船运走。<code>etat=1</code>：最近一次的结果。</p>
+    <p class="plus"><b>Cortex 增加</b> <span class="prevu">（计划中）</span>：只拆一个区域、除运输站外全部拆除，或只拆一种建筑（“拆掉旧的采矿机”）。</p></div>
+</details>
+
+<details>
+  <summary>机甲</summary>
+  <p>AI 用游戏的精确公式设计你的机甲。它会打开编辑器、加载和创建设计，但<b>从不应用</b>：由你来点。</p>
+  <div class="cmd"><b>/mecha</b><span class="etiq lit">只读</span><p>已应用的设计和编辑器里的设计（重量、能耗、耐久），逐根骨骼的装甲，8 个槽位（材料和颜色），30 种材料以及“整个设计换成这种材料”及其成本，设计储备。</p></div>
+  <div class="cmd"><b>/mecha?guide=1</b><span class="etiq lit">只读</span><p>全部知识：游戏的公式、设计的结构、“好看”的规则。</p></div>
+  <div class="cmd"><b>/mecha?etapes=&lt;材料&gt;</b><span class="etiq lit">只读</span><p>逐根骨骼升级，最划算的优先，按你的库存（背包和工厂）。游戏前期的理想选择：先强化收益最大的部位。</p></div>
+  <div class="cmd"><b>/mecha?creer=&lt;材料&gt;&amp;nom=</b>、<b>peindre=</b><span class="etiq ecrit">写入</span><p>在你的机甲设计中创建一份副本（全部换成一种材料，或用 <code>etapes=k</code> 只做前几步；或重新涂色，按身体部位分两种色调）。从不覆盖已有设计。</p></div>
+  <div class="cmd"><b>/mecha?ouvrir=1</b>、<b>charger=&lt;设计&gt;</b><span class="etiq lit">只读</span><p>打开编辑器（游戏会暂停）并加载一个设计，但不应用。</p></div>
+  <p class="args">小知识：每根骨骼都有填充上限（超过后，一个方块几乎没有收益）；把所有材料的坚固度翻倍，只增加约 1,700 点生命值；转移进去的材料留在设计储备中，换设计时旧装甲也会回到储备里。</p>
+</details>
+
+<details>
+  <summary>战斗与探索</summary>
+  <div class="cmd"><b>/menace</b>、<b>/defense</b>、<b>/purge</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">只读</span><p>黑雾、你的防御、逐个目标清理星系。</p></div>
+  <div class="cmd"><b>/ressource?nom=</b>、<b>/ou?produit=|trouve=</b>、<b>/mesplanetes</b>、<b>/lieux</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">只读</span><p>到哪里找矿石或物品、你的星球、已知的星体。</p></div>
+  <div class="cmd"><b>/combat</b>、<b>/graines</b>、<b>/itineraire</b><span class="etiq base">（Jarvis）</span><span class="etiq ecrit">写入</span><p>舰队、火种、飞行标记：<b>只在你下令时</b>。AI 绝不会自己启动它们。</p>
+    <p class="plus"><b>Cortex 增加</b>：进攻巢穴之前，AI 会读取它的构成、你的舰队、你的机甲和储备，并给你一个计划（先打什么、带什么）。</p></div>
+</details>
+
+<details>
+  <summary>游戏的代码与界面</summary>
+  <div class="cmd"><b>/fiche?quoi=recettes|batiments|objets&amp;nom=</b><span class="etiq lit">只读</span><p>已安装版本的精确数据（在主菜单也能用）。回答很长：请保存到文件。</p></div>
+  <div class="cmd"><b>/ui</b><span class="etiq lit">只读</span><p>打开的窗口（<code>fenetres=1</code>）、窗口中你看到的文字（<code>type=UIxxx&amp;textes=1</code>）、窗口的结构树。</p></div>
+  <div class="cmd"><b>/erreurs</b><span class="etiq lit">只读</span><p>游戏启动以来模组的错误，最新的在最上面。不用再截图：对你的 AI 说“我有个错误，看一下”。它会给你解释，并可以提出修复。</p>
+    <p class="plus"><b>注意</b>：在你电脑上做的修复会产生一个与官方不同的版本，下次更新会把它覆盖。请把修复发给我们（错误报告或 GitHub 上的提议）：大家都能受益。</p></div>
+  <div class="cmd"><b>/voix?jours=7</b><span class="etiq lit">只读</span><p>语音每天听懂了什么：句子、平均分、没听懂的句子、最难听懂的命令（<code>detail=1</code>：没听懂的句子）。如果分数下降，AI 会建议你重新做麦克风测试，或加入你自己的说法。如果有些词你不好发音，这会很有帮助。</p></div>
+  <div class="cmd"><b>/espace</b>、<b>cap=n</b><span class="etiq lit">读取</span><p>银河系中的宇宙讯息：数量、你探测到或找到了哪些、位置、距离；<code>cap=n</code> 在一个已探测的讯息上设置标记。注意：Cortex 能读取整个游戏，有点像管理员；<code>spoil=1</code> 还会显示你没找到的东西，可能破坏你的探索乐趣：只有你要求时，你的 AI 才会用它。</p></div>
+  <div class="cmd"><b>/touches</b>、<b>/annonces</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">只读</span><p>你的按键；Jarvis 朗读的游戏播报。</p></div>
+</details>
+
+<details>
+  <summary>计划中</summary>
+  <p class="prevu">Cortex 里还没有：即将推出的功能。</p>
+  <div class="cmd"><b>拆除 ++ 和填坑 ++</b><p>选择一个区域、保留运输站、只拆一种建筑、只填部分坑。</p></div>
+</details>
+
+</main>
+<footer>Jarvis Cortex 0.3.0 · 借助 AI（Claude）制作 · 一切都留在你的电脑上</footer>
+<script>
+  const champ = document.getElementById('recherche');
+  const blocs = [...document.querySelectorAll('#contenu details')];
+  const sans = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  champ.addEventListener('input', () => {
+    const q = sans(champ.value.trim());
+    blocs.forEach(d => {
+      const lignes = [...d.querySelectorAll('.cmd, p, li')];
+      if (!q) { d.classList.remove('cache'); lignes.forEach(l => l.classList.remove('cache')); return; }
+      let vu = sans(d.querySelector('summary').textContent).includes(q);
+      lignes.forEach(l => { const ok = vu || sans(l.textContent).includes(q); l.classList.toggle('cache', !ok); });
+      const trouve = vu || lignes.some(l => !l.classList.contains('cache'));
+      d.classList.toggle('cache', !trouve);
+      if (trouve) d.open = true;
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+﻿# Frases de la voz de Jarvis, en español: textos, comandos de voz, manual, reglas de lectura. Traducido con IA desde el francés: se agradecen las correcciones. Para otro idioma: copia toda la carpeta con el código del idioma («pt», «it»...) y traduce Phrases.txt y Réponses.txt.
+# Deja exactamente como están las palabras antes de «=» y las rutas que empiezan por «/». {nom} se sustituye por el nombre del asistente.
+
+[reglages]
+langue = es-ES
+
+[textes]
+# Pronunciaciones aceptadas cuando el asistente se llama Jarvis, y cómo dice su voz el nombre
+reveil = Jarvis; Yarvis; Llarvis
+prononce = Yarvis
+en_ligne = {nom}, en línea.
+dit_marche = {nom} {pause} activado.
+dit_arret = {nom} {pause} desactivado.
+dit_volume = {nom}, volumen al {n} por ciento.
+en_ligne_aide = Micrófono abierto. Di: {nom}, la veta / estado de la energía / qué está bloqueado / cuánto carbón / para
+hors_ligne = {nom}, fuera de línea. Micrófono cerrado.
+hors_ligne_aide = Micrófono cerrado. {nom} ya no te escucha.
+micro_coupe = Micrófono cerrado.
+micro_coupe_aide = Micrófono cerrado. {nom} ya no te escucha.
+micro_ouvert = Micrófono abierto.
+micro_ouvert_aide = Micrófono abierto. {nom} te escucha.
+pas_de_reponse = No consigo contactar con el juego.
+sans_micro = {nom} no puede escuchar: no se encontró ningún micrófono ni reconocimiento de voz.
+deja = {nom} ya está en marcha. Clic derecho en su icono junto al reloj, y luego «Configurar {nom} (nombre, micrófono)».
+menu_pause = Pausa (micrófono cerrado)
+menu_reglage = Configurar {nom} (nombre, micrófono)...
+menu_annonces = Leer los avisos del juego
+menu_manuel = Manual de comandos
+menu_manuel_auto = Abrir el manual en cada inicio
+menu_quitter = Salir
+manuel_titre = Los comandos de {nom}
+manuel_aide = Di «{nom}» y luego la frase. En verde: un ejemplo. Haz clic en una frase para ver las otras formas de decirla.
+manuel_chercher = Buscar un comando
+manuel_deplier = Desplegar todo
+manuel_replier = Plegar todo
+manuel_petit = Texto más pequeño
+manuel_grand = Texto más grande
+manuel_langue = Idioma
+manuel_autres = Otros comandos
+
+# Avisos del juego. {lieu} = planeta o estrella, {nom} = mineral. Después de |: frase sin lugar. Borrar una línea = no leerla.
+annonce_9 = Atención. Ataque terrestre de la Niebla Oscura en {lieu}. | Atención. Ataque terrestre de la Niebla Oscura.
+annonce_10 = Atención. Ataque espacial de la Niebla Oscura en {lieu}. | Atención. Ataque espacial de la Niebla Oscura.
+annonce_11 = Una estación repetidora de la Niebla Oscura llega a {lieu}. | Llega una estación repetidora de la Niebla Oscura.
+annonce_12 = Atención. El escudo planetario de {lieu} ha caído. | Atención. Ha caído un escudo planetario.
+annonce_13 = Una semilla de la Niebla Oscura se acerca a {lieu}. | Una semilla de la Niebla Oscura está en camino.
+annonce_17 = Un edificio ha sido destruido en {lieu}. | Un edificio ha sido destruido.
+annonce_18 = Una base de la Niebla Oscura ha sido destruida.
+annonce_19 = Núcleo de la colmena destruido.
+annonce_20 = Veta agotada en {lieu}. {nom}. | Veta agotada. {nom}.
+annonce_21 = Pozo de petróleo agotado en {lieu}. | Pozo de petróleo agotado.
+annonce_minerai = mineral
+
+# Copiloto de vuelo. Varias variantes posibles, separadas por ;; (elegida al azar).
+# {lieu}, {temps}, {arrets} y {recharge} los rellena Jarvis.
+annonce_110 = Curvatura activada. {lieu} en {temps}. ;; Entrando en curvatura. Rumbo a {lieu}, estimado {temps}. ;; Curvatura hacia {lieu}. Tiempo estimado: {temps}.
+annonce_111 = Curvatura activada hacia {lieu}. Tiempo de vuelo {temps}. Paradas previstas: {arrets}. Recarga: {recharge} en total. ;; Rumbo a {lieu}, tiempo de vuelo {temps}. No hay energía para hacerlo de una vez. Paradas: {arrets}, con {recharge} de recarga.
+annonce_112 = Curvatura activada. Ningún destino por delante. ;; Curvatura activada, sin destino.
+annonce_113 = Llegando a {lieu}. Salida inminente.
+annonce_114 = Energía agotada. Vamos a salir de la curvatura.
+annonce_115 = Sistema {lieu}. | Espacio profundo.
+annonce_116 = Parada para recargar. {recharge} antes de salir hacia {lieu}. ;; Fuera de la curvatura. Necesitamos {recharge} de recarga para seguir hacia {lieu}.
+annonce_117 = Energía suficiente. Podemos salir hacia {lieu}. ;; Recarga completa. Listos para la curvatura.
+annonce_118 = Curvatura activada, pero no hay energía suficiente para {lieu}, y nada recarga el mecha. Añade combustible.
+annonce_122 = Cuidado, {lieu} está en nuestra ruta. Cambia de rumbo. ;; Peligro en nuestro camino: {lieu}. Rodéalo.
+annonce_123 = Peligro, {lieu}. ¡Sal de ahí! ;; ¡{lieu}, gira!
+annonce_124 = Fuera.
+# Salto corto dentro de un sistema
+annonce_125 = Llegada, {temps}.
+annonce_120 = Frena. ;; Llegamos. Frena.
+annonce_121 = {lieu} en {temps}.
+annonce_130 = El reactor del mecha está vacío. Acuérdate de echar combustible. ;; No queda combustible en el mecha. Hay que repostar. ;; Reactor seco. Añade combustible.
+annonce_131 = Combustible del mecha casi agotado. Acuérdate de repostar. ;; Reserva de combustible baja. Quedan {temps} a plena potencia.
+# Oleadas de la Niebla Oscura que llegan del espacio
+annonce_140 = Flota enemiga en camino hacia {lieu}. Naves: {vaisseaux}. Llegada en {temps}. ;; Atención. Una oleada enemiga se lanza sobre {lieu}. Naves: {vaisseaux}. Contacto en {temps}.
+annonce_141 = Flota enemiga llegando en {temps}. ;; Contacto en {temps}. ;; La flota enemiga estará en {lieu} en {temps}.
+annonce_142 = La flota enemiga está en {lieu}. ;; Contacto. Están en {lieu}.
+annonce_143 = La oleada enemiga nunca llegó a {lieu}. Buen trabajo. ;; Amenaza detenida antes de llegar a {lieu}.
+annonce_144 = El ataque contra {lieu} ha terminado.
+annonce_150 = Batalla terminada. Informe. {nom}. ;; Fin de la batalla. {nom}.
+annonce_151 = Demasiado lejos. Acércate, jefe.
+annonce_152 = Energía baja. Detengo el ataque.
+annonce_153 = No quedan objetivos.
+annonce_154 = {vaisseaux} naves perdidas.
+annonce_155 = {nom}
+annonce_156 = {nom}. ¿Qué atacamos?
+annonce_157 = Flota a bordo.
+annonce_158 = Flota a bordo. ¡Salta!
+annonce_159 = ¿Qué atacamos?
+# Semillas de la Niebla Oscura: solo lo que tus investigaciones te dejan ver
+annonce_160 = Una semilla sale hacia {lieu}. Llegada en {temps}.
+annonce_161 = Semilla a tiro. ¡Fuego!
+annonce_162 = Nos hemos pasado. Da la vuelta.
+annonce_163 = Semilla destruida. ;; Destruida. ;; Una menos.
+annonce_171 = Se nos escapa. Acelera.
+annonce_174 = Centra la semilla.
+annonce_173 = {temps}. Corta con el pitido largo.
+annonce_172 = Próxima semilla {nom}
+annonce_164 = Una semilla se ha asentado en {lieu}. Colmena joven.
+# Planetas y sistemas limpios
+annonce_165 = No quedan repetidoras en {lieu}, pero quedan {nombre} bases terrestres.
+annonce_166 = {lieu} está limpio.
+annonce_167 = No queda nada en los planetas. Estamos matando de hambre a {lieu}.
+annonce_168 = Sistema {lieu} completamente limpio.
+annonce_175 = {lieu}: quedan {nombre} por destruir. ¿Pongo el rumbo?
+annonce_176 = Seguimos aquí: quedan {nombre} por destruir.
+annonce_177 = Próximo objetivo: {lieu}, nivel {nombre}. ¿Pongo el rumbo?
+# Explotar el planeta: cuando los drones lo han construido todo
+annonce_178 = La producción está en marcha.
+annonce_179 = La producción está en marcha. {nombre} sin energía: {lieu}.
+# Balizas holográficas: en el planeta correcto, y luego delante de la baliza (con tu comentario)
+annonce_169 = Baliza {nom}.
+annonce_170 = Baliza {nom}. Ya estamos.
+annonce_180 = Estación {nom}.
+annonce_181 = Estación {nom}. Ya estamos.
+annonce_182 = {lieu} está pavimentado: {nombre} cimientos.
+annonce_183 = Pavimentado detenido: {lieu}. {nombre} cimientos colocados.
+annonce_184 = Estación de {lieu} a medias de {objet}. Faltan {temps}.
+annonce_185 = Estación de {lieu} llena de {objet}.
+annonce_186 = Estación de {lieu} a medias de {objet}.
+annonce_187 = Mensaje cósmico detectado: {lieu}, a {distance}.
+annonce_188 = Mensaje cósmico encontrado: {lieu}. Acércate e interactúa.
+duree_s = segundos
+duree_min = minutos
+duree_h = horas
+# Vuelo y peligro: estos cortan un aviso menos importante.
+annonces_urgentes = 113; 114; 119; 120; 123; 158; 161; 162; 171; 174
+# En plena batalla, estos esperan al final (20 = veta agotada, 21 = pozo de petróleo agotado)
+annonces_secondaires = 20; 21
+annonces_gardees = Durante la batalla:
+annonces_autres = Y {n} avisos más.
+
+# Ventana de configuración
+reg_nom = Nombre
+reg_voix = Voz
+reg_radio = Efecto de radio
+reg_ecouter = Escuchar
+reg_intro = Vamos a conocernos
+reg_explique = Aparecerán frases, una tras otra. Espera el pitido y lee la frase en voz alta. Automático: se suceden solas. Si no, haz clic en Siguiente a tu ritmo. No se graba ningún sonido.
+reg_niveau = nivel de tu micrófono
+reg_demarrer = Empezar
+reg_suivant = Siguiente
+reg_auto_oui = Automático: SÍ
+reg_auto_non = Automático: NO
+reg_pause = Pausa
+reg_reprendre = Continuar
+reg_en_pause = En pausa. Tómate tu tiempo.
+reg_prepare = Lee la frase mentalmente...
+reg_clique = Cuando estés listo, haz clic en Siguiente.
+reg_parle = HABLA AHORA
+reg_compris = ¡Entendido!
+reg_refaire = No entendido, lo volveremos a intentar al final.
+reg_termine = Terminado.
+reg_sur = de
+reg_parfait = ¡Perfecto, se ha entendido todo!
+reg_rates = Haz clic en Reintentar para repetir solo las frases falladas.
+reg_recommencer = Reintentar
+reg_jouer = Listo, a jugar
+reg_fermer = Puedes cerrar esta ventana y jugar.
+acc_configurer = Configurar {nom}
+reg_phrases = appel: ; filon: la veta; energie: estado de la energía; goulots: qué está bloqueado; menace: la amenaza; recherche: la investigación; sphere: la esfera; objet: cuánto carbón; objet: existencias de procesador; stop: para
+
+# Comandos seguidos del nombre de un objeto
+commandes_objets = objet; ou_produire; ou_trouver; ressource
+# Apodos de objetos: «lo que dices|nombre en el juego». Añade los tuyos.
+surnoms_objets = gota amarilla|Ácido Sulfúrico; gotas amarillas|Ácido Sulfúrico; gota azul|Agua; motor verde|Turbina Electromagnética; motores verdes|Turbina Electromagnética
+
+# Pruebas automáticas
+test_objet = carbón
+test_lieu = Tierra
+test_objets = Lingote de Hierro; Acero; Carbón; Titanio; Procesador; Mineral de Hierro; Mineral de Cobre; Silicio; Piedra; Petróleo Crudo; Petróleo Refinado; Hidrógeno; Imán; Bobina Magnética; Lingote de Cobre; Lingote de Titanio; Motor; Motor Eléctrico; Engranaje; Cristal; Prisma; Ácido Sulfúrico; Grafeno; Nanotubo de Carbono; Agua; Plástico; Cristal de Titanio; Cristal Orgánico; Materia Extraña; Turbina Electromagnética; Aleación de Titanio; Contenedor de Partículas; Propulsor Reforzado; Acumulador; Combinador de Fotones; Chip Cuántico; Cristal Titanizado; Lente Gravitacional; Unidad Combustible; Filtro Plano
+# Comandos seguidos del nombre de una baliza holográfica (nombres leídos de la partida, además de estos)
+commandes_balises = cap_balise; ou_balise; cap_balise_nom; ou_balise_nom
+noms_cap_balise = la más cercana|proche
+noms_ou_balise = la más cercana|proche
+noms_cap_balise_nom = la baliza más cercana|proche
+noms_ou_balise_nom = la baliza más cercana|proche
+# Nombres aceptados después de algunos comandos: «lo que dices|valor»; 1-60 = todos los números del 1 al 60.
+noms_cap_menace = la más grave|pire; la más urgente|pire; 1-60
+noms_flotte_attaque_ruche = alfa|alpha; beta; gamma; delta; épsilon|epsilon; dseta|zeta; eta; theta; iota; kappa; lambda
+noms_flotte_noyau_ruche = alfa|alpha; beta; gamma; delta; épsilon|epsilon; dseta|zeta; eta; theta; iota; kappa; lambda
+noms_flotte_scan_ruche = alfa|alpha; beta; gamma; delta; épsilon|epsilon; dseta|zeta; eta; theta; iota; kappa; lambda
+noms_flotte_unite = A; B; C; D; E; F; G; H
+# Cómo se pronuncian las 26 letras, de la A a la Z (para estrellas como NTR)
+lettres_dites = a; be; ce; de; e; efe; ge; hache; i; jota; ka; ele; eme; ene; o; pe; cu; erre; ese; te; u; uve; uve doble; equis; i griega; zeta
+noms_cap_ruche = la más cercana|proche; alfa|alpha; beta; gamma; delta; épsilon|epsilon; dseta|zeta; eta; theta; iota; kappa; lambda
+# 24 = tecla de curvatura, 8 = saltar, 9 = despegar, 92 = combate, 44 = mapa (números: comando /touches). Los demás nombres vienen del juego.
+noms_touche = la curvatura|24; entrar en curvatura|24; el modo curvatura|24; saltar|8; despegar|9; acelerar en el espacio|22; el modo combate|92; entrar en modo combate|92; el mapa de la galaxia|44; el mapa|44; las estadísticas|38; la esfera de Dyson|46; los planos|87
+
+test_lieux = NTR J2159-14; NTR J2159-14 II; Dyson 1; Tierra; Venus; Marte; Mercurio; Sirio; Sirio II; Sirio III; Sirio IV; Alfa Centauri; Alfa Centauri I; Vega; Vega II; Altair; Altair III; Betelgeuse; Kappa Virginis; Kappa Virginis II; Gamma Draconis IV
+test_leurres = Tenemos que cancelar la cita; Vamos a atacar la comida; Pon la lavadora; De qué color es esa llave; La flota está en el garaje; Nos vamos de vacaciones al mar; Pon la mesa por favor; Voy a buscar hierro; Vienes a cenar esta noche; Espera que miro la producción; Hoy hace frío; Llego en cinco minutos; Nos falta hierro en este planeta; Mira esa veta de allí; Voy a construir otra fábrica
+
+# clave = ruta | número de líneas leídas | frases separadas por ;
+[commandes]
+filon = /filon?max=1 | 1 | la veta; esta veta; cuánto durará esta veta; cuándo se agotará esta veta
+goulots = /goulots?max=3 | 3 | los cuellos de botella; qué está bloqueado; cuáles son los problemas; qué va mal
+energie = /energie | 1 | estado de la energía; la red eléctrica; cómo va la energía
+menace = /menace | 3 | la amenaza; la niebla oscura; nos están atacando
+recherche = /recherche | 2 | la investigación; cómo va la investigación
+minerais = /minerais?max=2 | 2 | los minerales; qué veta se agotará primero
+sphere = /sphere | 3 | la esfera; estado de la esfera
+evolution = /evolution?max=1 | 6 | qué ha cambiado; lee el registro
+evolution_menace = /evolution?quoi=menace | 3 | cómo evoluciona la amenaza; evolución de la amenaza
+evolution_energie = /evolution?quoi=energie | 3 | cómo evoluciona la energía; evolución de la energía
+objet = /objet?nom= | 2 | cuánto; cuántos; cuántas; producción de; existencias de
+ou_produire = /ou?produit= | 1 | dónde produzco; dónde fabrico; dónde se produce; dónde se producen; dónde se fabrica; dónde se fabrican
+ou_trouver = /ou?trouve= | 1 | dónde encuentro; dónde hay; qué estación tiene; en qué estación hay
+ressource = /ressource?nom= | 1 | busca un planeta con; encuentra un planeta con; qué planeta tiene
+prevu = /prevu | 3 | lo previsto y lo real; produzco suficiente
+oui = /oui | 1 | sí; sí adelante; sí por favor
+non = /non | 1 | no; no gracias; no déjalo
+mes_planetes = /mesplanetes | 1 | mis planetas; cuáles son mis planetas; lista de mis planetas
+ou_base = /mesplanetes?base=1 | 1 | dónde está mi base principal; dónde está la base principal
+cap_base = /itineraire?base=1 | 1 | ruta a la base principal; rumbo a la base principal; vuelta a la base principal
+graines = /graines | 1 | informe de semillas; hay semillas a la vista
+cap_graine = /graines?cap=1 | 1 | rumbo a la semilla; rumbo a una semilla; ruta a la semilla; ruta a una semilla
+itineraire = /itineraire?vers= | 1 | ruta a; ruta hacia; ruta al planeta; rumbo a; pon rumbo a
+mes_balises = /balises | 1 | mis balizas; cuáles son mis balizas; lista de mis balizas
+cap_balise = /itineraire?balise= | 1 | ruta a la baliza; rumbo a la baliza
+ou_balise = /balises?ou= | 1 | dónde está la baliza
+# Sin la palabra baliza: ruta a munición
+cap_balise_nom = /itineraire?balise= | 1 | ruta a; rumbo a; pon rumbo a
+ou_balise_nom = /balises?ou= | 1 | dónde está; dónde están
+balise_visee = /balises?ou=visee | 1 | dónde está mi baliza
+annule_itineraire = /itineraire?annule=1 | 1 | cancela la ruta; borra la ruta
+annuler = /annuler | 1 | cancela; cancela eso; deshaz la última orden
+cap_menace = /itineraire?menace= | 1 | rumbo a la amenaza número; ruta a la amenaza número; rumbo a amenaza; ruta a amenaza
+cap_pire = /itineraire?menace=pire | 1 | rumbo a la amenaza; ruta a la amenaza
+defense = /defense | 1 | defensa del planeta; defensa de la base; estado de la defensa; cómo van las defensas
+cap_ruche = /itineraire?ruche= | 1 | rumbo a la colmena; ruta a la colmena
+cap_dernier = /itineraire?dernier=1 | 1 | vuelta al último planeta; rumbo al último planeta; ruta al último planeta; vuelta al planeta anterior; rumbo al planeta anterior
+cap_devant = /itineraire?devant=1 | 1 | ruta todo recto; rumbo todo recto
+touche = /touche?id= | 1 | cuál es la tecla para; qué tecla sirve para; recuérdame la tecla para
+combat = /combat?ordre=mode | 1 | modo combate; panel de ataque; entra en modo combate
+combat_fin = /combat?ordre=quitter | 1 | fin del combate; sal del modo combate
+flotte = /combat?ordre=lancer | 1 | lanza la flota; despliega la flota; despliega las naves; envía la flota
+flotte_toutes = /combat?ordre=lancer&unites=toutes | 1 | lanza todas las flotas; lanza toda la flota; lanza todas las unidades; despliega todas las naves
+flotte_deux = /combat?ordre=lancer&unites=deux | 1 | lanza las dos flotas; despliega las dos flotas
+flotte_spatiale = /combat?ordre=lancer&unites=spatiale | 1 | lanza la flota espacial; despliega la flota espacial
+flotte_attaque_ruche = /combat?ordre=attaquer&ruche= | 1 | ataca la colmena; ataca a la colmena; destruye la colmena
+flotte_noyau = /combat?ordre=attaquer&cible=noyau | 1 | ataca el núcleo; destruye el núcleo; revienta el núcleo; concentraos en el núcleo
+flotte_noyau_ruche = /combat?ordre=attaquer&cible=noyau&ruche= | 1 | ataca el núcleo de la colmena
+flotte_noyau_seul = /combat?ordre=attaquer&cible=noyau&lieu=espace | 1 | ataca el núcleo de la colmena; destruye el núcleo de la colmena
+flotte_usines = /combat?ordre=attaquer&cible=usines | 1 | ataca las fábricas; destruye las fábricas; revienta las fábricas
+flotte_tourelles = /combat?ordre=attaquer&cible=tourelles | 1 | ataca las torretas; destruye las torretas; revienta las torretas
+flotte_recepteurs = /combat?ordre=attaquer&cible=recepteurs | 1 | ataca los receptores; destruye los receptores; revienta los receptores; córtales la energía
+flotte_ponts = /combat?ordre=attaquer&cible=ponts | 1 | ataca los puentes; destruye los puentes; corta los puentes
+flotte_boucliers = /combat?ordre=attaquer&cible=boucliers | 1 | ataca los escudos; destruye los escudos
+flotte_ennemis = /combat?ordre=attaquer&cible=flotte | 1 | destruye la flota enemiga; ataca la flota enemiga; ataca la flota; ataca las naves; destruye la flota; ataca sus naves
+flotte_scan = /combat?ordre=scan | 1 | escanea la colmena; plan de batalla; plan de batalla de la colmena
+flotte_scan_ruche = /combat?ordre=scan&ruche= | 1 | escanea la colmena; plan de batalla para la colmena
+flotte_scan_sol = /combat?ordre=scan&lieu=sol | 1 | escanea las bases; escanea el planeta; plan de batalla de las bases
+flotte_reserves = /combat?ordre=reserves | 1 | reservas de la colmena; cuáles son las reservas de la colmena
+purge = /purge | 1 | purga el sistema; purga del sistema; limpia el sistema
+purge_ruche = /purge?depart=ruche | 1 | empieza por la colmena; purga empezando por la colmena
+purge_planetes = /purge?depart=planetes | 1 | empieza por los planetas; purga empezando por los planetas
+purge_fin = /purge?fin=1 | 1 | para la purga; termina la purga
+reboucher = /reboucher | 1 | rellena los agujeros; rellena los hoyos; tapa los agujeros
+exploiter = /exploiter?voix=1 | 1 | explota el planeta; explota este planeta; mina el planeta; mina este planeta
+exploiter_auto = /exploiter?voix=1&auto=1 | 1 | explotación automática; explota el planeta automáticamente; mina el planeta automáticamente
+ferme_eolienne = /exploiter?voix=1&eolien=1 | 1 | haz un parque eólico; parque eólico; construye un parque eólico
+ferme_solaire = /exploiter?voix=1&solaire=1 | 1 | haz un parque solar; parque solar; construye un parque solar
+betonner = /betonner | 1 | pavimenta el planeta; pavimenta todo el planeta; cimientos por todas partes
+betonner_fin = /betonner?fin=1 | 1 | deja de pavimentar; para el pavimentado
+chantier_valider = /exploiter?voix=1&valider=1 | 1 | aprueba la obra; construye la obra
+chantier_annuler = /exploiter?voix=1&annuler=1 | 1 | cancela la obra; quita la obra
+flotte_evasion = /combat?ordre=evasion | 1 | maniobra evasiva; inicia una maniobra evasiva
+flotte_bases = /combat?ordre=attaquer&cible=bases | 1 | ataca las bases; ataca la base; revienta las bases; destruye las bases
+flotte_relais = /combat?ordre=attaquer&cible=relais | 1 | ataca las repetidoras; ataca la repetidora; revienta las repetidoras; destruye las repetidoras
+flotte_graine = /combat?ordre=attaquer&cible=graine | 1 | ataca la semilla; ataca una semilla; destruye la semilla; revienta la semilla
+flotte_moitie = /combat?ordre=lancer&unites=moitie | 1 | lanza la mitad de las flotas; lanza la mitad de las unidades; despliega la mitad de las naves
+flotte_unite = /combat?ordre=lancer&unites= | 1 | lanza la unidad; despliega la unidad
+rapport = /combat?ordre=rapport | 1 | informe de combate; dame un informe de combate; informe de batalla
+flotte_pertes = /combat?ordre=pertes | 1 | informe de pérdidas; cuántas pérdidas
+flotte_etat = /combat?ordre=etat | 1 | estado de la flota; cómo está la flota
+flotte_attaque = /combat?ordre=attaquer | 1 | ataca la colmena; al ataque contra la colmena; revienta la colmena; destruye la colmena; envía la flota a la colmena; flota al ataque
+flotte_proche = /combat?ordre=attaquer&cible=proche | 1 | ataca; al ataque
+flotte_retour = /combat?ordre=rappeler | 1 | llama a la flota; haz volver las naves; flota conmigo
+flotte_rentre = /combat?ordre=rentrer | 1 | acopla la flota; flota a casa; acopla las naves; flota al hangar
+arrivee = /itineraire | 1 | cuándo llegamos; hora de llegada; cuánto falta para llegar
+stop = | 0 | para; silencio; cállate
+# Pausa de la voz: solo espera «Jarvis, despierta». Las alertas del juego se siguen leyendo.
+veille = | 0 | pausa; a dormir; en espera
+fin_veille = | 0 | despierta; continúa; vuelve a escuchar
+manuel = | 0 | abre el manual; abre el manual de comandos; muéstrame los comandos
+reglages = | 0 | ajustes; abre los ajustes; configurar la voz
+
+# Manual (página «11 Manuel.html», rehecha en cada inicio).
+# theme = bloque que se despliega; colonne = una columna de ese bloque; note = comentario; <comando> = explicación | ejemplo para los comandos que esperan un nombre.
+[manuel]
+theme = Hablar con Jarvis
+note = Botones por defecto: mantener el botón «atrás» del ratón = hablar sin decir {nom}; botón «adelante» = apagar y luego encender. Para cambiarlos en el juego: Ajustes, página de controles, al final del todo.
+note = Cuando está apagada, el botón «hablar» sigue funcionando: entonces solo escucha mientras lo pulsas.
+colonne = Pausa y reanudar
+veille = Ya no acepta órdenes. Las alertas del juego se siguen leyendo.
+fin_veille = Vuelve a escuchar.
+stop = Se calla al instante.
+colonne = Responder y corregir
+oui = Responde a su pregunta, sin volver a decir su nombre.
+non = Rechaza su propuesta.
+annuler = Deshace la última orden. Mientras lee una información, la hace callar.
+colonne = Ayuda
+manuel = Abre esta página.
+reglages = Abre el launcher: voces, idioma, tu IA, órdenes de combate.
+touche = Te recuerda una tecla del juego. | la curvatura
+
+theme = Vuelo y rutas
+note = Curvatura hacia una semilla: tres pitidos cortos y luego uno largo. Corta la curvatura con el pitido largo.
+colonne = Ir a algún sitio
+itineraire = Pone el marcador del juego en un planeta o una estrella. Tú pilotas. | Dyson 1
+cap_devant = Apunta a lo que está justo delante.
+cap_dernier = Rumbo al último planeta donde aterrizaste; si sigues en él, al anterior.
+cap_base = Rumbo a tu planeta principal.
+colonne = Durante el vuelo
+arrivee = Tiempo de vuelo restante.
+annule_itineraire = Quita el marcador.
+colonne = Apuntar al enemigo
+cap_menace = Rumbo a una base terrestre, por su número. | 8
+cap_pire = Rumbo a la base o colmena más amenazante.
+cap_ruche = Rumbo a una colmena, por su letra. | alfa
+cap_graine = Rumbo a la semilla detectada.
+
+theme = Combate
+colonne = Antes de la batalla
+menace = Las colmenas y bases más amenazantes.
+evolution_menace = Si la amenaza sube o baja.
+graines = Semillas de la Niebla Oscura en camino.
+flotte_scan = Cuenta lo que hay en la colmena de este sistema y luego pregunta qué atacar.
+flotte_scan_ruche = Lo mismo para una colmena concreta. | alfa
+flotte_scan_sol = Cuenta lo que sigue en pie en las bases del planeta.
+flotte_reserves = Materia y energía de la colmena.
+defense = Torretas, munición, escudo y bases del planeta donde estás.
+combat = Entra en modo combate.
+combat_fin = Sale del modo combate.
+colonne = Durante: la flota
+flotte =
+flotte_toutes = Lanza todas las unidades.
+flotte_moitie = Lanza la mitad de las unidades.
+flotte_deux = Lanza la flota terrestre y la flota espacial.
+flotte_spatiale = Lanza solo la flota espacial.
+flotte_unite = Lanza una sola unidad, por su letra. | B
+flotte_retour = La flota vuelve cerca de ti.
+flotte_rentre = La flota vuelve a bordo.
+flotte_evasion = Llama a la flota, la acopla y apunta al último planeta donde aterrizaste. Te avisa cuando todo está a bordo.
+flotte_etat = Cómo está la flota.
+colonne = Durante: los objetivos
+flotte_attaque = La de este sistema.
+flotte_proche = La semilla seguida si está a tiro; si no, la colmena.
+flotte_attaque_ruche = Una colmena concreta. | alfa
+flotte_noyau =
+flotte_noyau_ruche = De una colmena concreta. | alfa
+flotte_noyau_seul = Incluso desde tierra.
+flotte_usines = Las que construyen las naves.
+flotte_tourelles =
+flotte_recepteurs = Alimentan la colmena.
+flotte_ponts = Unen las partes de la colmena.
+flotte_boucliers = Los de las bases terrestres.
+flotte_ennemis =
+flotte_bases = Las que están en tierra.
+flotte_relais = Las que están sobre el planeta.
+flotte_graine = Cuando está a menos de 2 unidades astronómicas.
+colonne = Después de la batalla
+rapport = Lo destruido y lo que queda.
+flotte_pertes = Las naves que has perdido.
+purge = Limpia todo el sistema: dice por dónde empezar (primero una colmena joven, o el planeta donde estás), pone el rumbo con un «sí» y luego propone el siguiente objetivo.
+purge_ruche = Purga, empezando por la colmena.
+purge_planetes = Purga, empezando por los planetas.
+purge_fin = Deja de proponer objetivos.
+reboucher = Rellena de golpe los agujeros de las bases arrasadas en el planeta donde estás, tras un «sí». Cuesta cimientos y tierra de tu inventario.
+
+theme = Fábrica y planetas
+colonne = Producción
+goulots = Lo que más frena tu fábrica.
+prevu = Compara la producción prevista y la real.
+objet = Existencias y producción de un objeto. | lingote de hierro
+ou_produire = Planetas donde fabricas un objeto. | grafeno
+ou_trouver = Estación más cercana que lo tiene. | grafeno
+colonne = Energía e investigación
+energie = Estado de la red eléctrica.
+evolution_energie = Si la energía mejora o no.
+recherche = Investigación en curso.
+sphere = Estado de tu esfera de Dyson.
+evolution = Lo que ha cambiado en las últimas horas.
+colonne = Planetas y vetas
+mes_planetes = Lista de tus planetas.
+ou_base = Dónde está tu base principal.
+ressource = Busca un planeta con un mineral o un gas. | titanio
+filon = Tiempo restante de la veta más cercana a ti.
+minerais = Las vetas que se agotarán primero.
+exploiter = Explota el planeta donde estás, en fantasmas: geotermia, cimientos para subir las vetas enterradas (1.er «sí»), máquinas de minería avanzadas, estaciones, energía. 2.º «sí»: los drones construyen; «no»: se quita todo.
+exploiter_auto = Explota el planeta sin preguntas, como si dijeras «sí» dos veces: cimientos, fantasmas, y los drones construyen enseguida.
+ferme_eolienne = Como «explota el planeta», pero los intercambiadores cargan acumuladores vacíos, y turbinas eólicas cubren el resto del planeta, lo más juntas posible. Para un planeta con mucho viento.
+ferme_solaire = Como «explota el planeta», pero los intercambiadores cargan acumuladores vacíos, y paneles solares cubren el resto del planeta, con una torre Tesla por minero. Para un planeta muy soleado.
+betonner = Cimientos en todo el planeta donde estás, con el color y el motivo elegidos en la herramienta de cimientos del mecha. Los cimientos de otro color se repintan gratis. Dice el coste y espera un «sí». Cimientos tomados del mecha. Si no hay suficientes, hace lo que puede: vuelve a lanzarlo más tarde y sigue donde se quedó.
+betonner_fin = Detiene el pavimentado en curso.
+chantier_valider = Envía los drones a la obra en espera, tras los 40 s del «sí».
+chantier_annuler = Quita los fantasmas de la obra en espera y libera los drones.
+colonne = Balizas
+mes_balises = Lista de tus balizas holográficas.
+cap_balise = Rumbo a una baliza, por su nombre. | A
+cap_balise_nom = Lo mismo, sin decir baliza. | munición
+ou_balise = Dirección y distancia de una baliza. | A
+ou_balise_nom = Lo mismo, sin decir baliza. | munición
+balise_visee = Dónde está la baliza que sigues.
+
+# patrón (expresión regular) => sustitución; _ = espacio
+[lecture]
+([\p{L}\d]) VIII\b => $1_ocho
+([\p{L}\d]) VII\b => $1_siete
+([\p{L}\d]) VI\b => $1_seis
+([\p{L}\d]) IV\b => $1_cuatro
+([\p{L}\d]) V\b => $1_cinco
+([\p{L}\d]) III\b => $1_tres
+([\p{L}\d]) II\b => $1_dos
+([\p{L}\d]) I\b => $1_uno
+(?i)\besc\b => Escape
+(?i)\bctrl\b => Control
+(\w) \+ (\w) => $1_más_$2
+(\d)k\b => $1_mil
+(\d)M\b => $1_millones
+(\d)G\b => $1_mil_millones
+>100 h => más_de_cien_horas
+(\d) h\b => $1_horas
+(\d) min\b => $1_minutos
+/min\b => _por_minuto
+\bréf\b => referencia
+\s*MW\b => _megavatios
+\s*GW\b => _gigavatios
+\s*TW\b => _teravatios
+\s*kW\b => _kilovatios
+(\d) m\b => $1_metros
+\s+/\s+ => _de_
+(\d)/(\d) => $1_de_$2
+\s*->\s*(\d) => _a_$1
+\s*->\s* => ,_
+[«»()] => ,_

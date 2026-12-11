@@ -1,0 +1,195 @@
+# Texte des Launchers (Jarvis Launcher.exe), auf Deutsch. Mit KI aus dem Französischen übersetzt: Korrekturen sind willkommen.
+# Diese Datei wird IN den Launcher eingebaut, der klein bleibt. Die Sätze der Stimme und des Mods (Phrases.txt, Réponses.txt) kommen mit der Installation.
+# {nom} = Name des Assistenten, {version}, {profil}, {langue}, {erreur} = Werte.
+
+[reglages]
+langue = de-DE
+
+[textes]
+cortex = Cortex einrichten (deine KI)
+cortex_titre = Cortex einrichten
+cortex_absent = Cortex ist nicht installiert: Wähle „Jarvis + Cortex“ unter Installieren / Aktualisieren, um deine KI mit dem Spiel zu verbinden.
+cortex_absent_r2modman = Cortex ist noch nicht auf Thunderstore: Installiere es mit dem GitHub-Launcher (Jarvis.Launcher.exe) und wähle „Jarvis + Cortex“.
+cortex_ia = Deine KI:
+cortex_etat_mod = Cortex {version} installiert
+cortex_etat_dossier = KI-Ordner bereit (Documents\Dyson Sphere Program\Jarvis IA)
+cortex_etat_dossier_non = KI-Ordner noch nicht angelegt: Starte das Spiel einmal mit Spielen
+cortex_etat_ia = {ia} ist auf diesem PC installiert
+cortex_etat_ia_non = {ia} ist nicht installiert: „Installieren und verbinden“ öffnet seine Installationsseite
+cortex_etat_jeu = Spiel läuft
+cortex_etat_jeu_non = Spiel geschlossen: Klicke auf Spielen und komm dann hierher zurück
+cortex_attente = Ein Fenster wurde geöffnet. Beim ersten Mal dem Ordner vertrauen, dann ins Spiel hören…
+cortex_branche = Cortex verbunden ✓
+cortex_bonjour = Hallo
+cortex_autre = Eine andere KI auf diesem PC? Öffne sie im KI-Ordner und sag ihr:
+cortex_phrase = Verbinde dich mit meinem Spiel Dyson Sphere Program: Lies http://127.0.0.1:8770/guide (mit curl) und folge seinen Anweisungen.
+cortex_copier = Kopieren
+cortex_copie = Kopiert ✓
+cortex_web = Ein Chat im Browser (claude.ai, chatgpt.com…) erreicht dein Spiel nicht: Du brauchst eine auf diesem PC installierte KI.
+cortex_debutant_bouton = Installieren und verbinden
+cortex_debutant = Noch keine KI auf diesem PC?
+cortex_permission = Deine KI fragt vielleicht um Erlaubnis, das Spiel zu lesen (127.0.0.1:8770, auf deinem PC): Antworte mit Ja, ohne erneutes Nachfragen.
+cortex_attente_coller = Satz kopiert. Füge ihn in deine KI ein (Strg+V), schick ihn ab und hör ins Spiel…
+cortex_copier_phrase = Verbindungssatz kopieren
+cortex_coller = Du nutzt schon eine KI (die Claude-App, VS Code, ChatGPT Codex…)? Kopiere diesen Satz, füge ihn in ein Gespräch mit deiner KI ein und schick ihn ab. Läuft das Spiel, antwortet es „Cortex online“.
+voix_plus_aide = Windows hat nur 2 oder 3 Stimmen pro Sprache. Mehr hinzufügen: Windows-Einstellungen > Zeit und Sprache > Spracheingabe > Stimmen hinzufügen. Natürlichere Stimmen kommen in einer späteren Version.
+voix_plus_titre = Mehr Stimmen
+voix_regle = Nie dieselbe Stimme für beide: Nimmt {nom} die Stimme von Cortex, geht Cortex zurück auf „Automatisch“.
+voix_exemple_jarvis = {nom}, online. Was kann ich für dich tun?
+voix_radio = Funkeffekt
+voix_titre = Stimmen einrichten
+voix_bouton = Stimmen einrichten
+cortex_nom = Sein Name:
+cortex_voix_auto = Automatisch (eine andere Stimme als Jarvis)
+cortex_ecouter = Anhören
+cortex_plus_voix = + Stimmen
+cortex_exemple = Cortex online. Ich sehe mir dein Spiel an.
+cortex_ia_autre = Andere KI…
+cortex_autre_nom = Name der KI:
+cortex_autre_commande = Befehl:
+cortex_autre_aide = Nur für eine KI, die in einem Befehlsfenster arbeitet (keine Website). Beispiel: für Google Gemini Name „Gemini“, Befehl „gemini“. Sie wird im KI-Ordner mit „Hallo“ geöffnet. Wenn du nicht weißt, was du eintragen sollst, wähle lieber Claude, ChatGPT oder Qwen aus der Liste.
+titre = {nom} — Launcher
+jouer = Spielen
+configurer = {nom} einrichten (Name, Mikrofon)
+parametres = Einstellungen
+installer = {nom} installieren
+mettre_a_jour = Aktualisieren
+mode_emploi = Anleitung
+version = Launcher {version}
+installe = {nom} {version} installiert (Profil „{profil}“)
+pas_installe = {nom} ist noch nicht installiert.
+maj_dispo = Neue Version verfügbar: {version}.
+langue_absente = Windows hat keine Spracherkennung für: {langue}. {nom} versteht dich in dieser Sprache erst, wenn sie hinzugefügt ist: in den Windows-Einstellungen (Zeit und Sprache > Sprache und Region > deine Sprache > Optionen > Spracherkennung).
+jeu_deja = Das Spiel läuft bereits.
+jeu_introuvable = Dyson Sphere Program wurde in deinen Steam-Bibliotheken nicht gefunden.
+steam_introuvable = Steam wurde auf diesem PC nicht gefunden.
+jouer_pas_installe = Installiere zuerst {nom}.
+fichiers_jeu = Damit Mods geladen werden, lege ich zwei kleine Dateien in den Spielordner (winhttp.dll und doorstop_config.ini), wie r2modman. Über Steam gestartet, bleibt das Spiel ohne Mods. Einverstanden?
+jeu_lance = Das Spiel startet mit {nom}...
+voix_absente = Die Stimme von {nom} ist nicht installiert: klicke zuerst auf „Installieren“.
+par_combat = Kampfbefehle per Stimme
+par_accueil = Launcher beim Spielstart öffnen (außer beim Start mit „Spielen“)
+par_reprendre = Beim Start den letzten Spielstand fortsetzen (nach 10 s)
+par_manuel = Befehlshandbuch bei jedem Start öffnen
+par_casque = Ich spiele mit Headset („ja“ / „nein“ ohne auf den Piepton zu warten)
+par_casque_aide = Mit Headset hört {nom} dein „ja“ oder „nein“ schon während der Frage: kein Warten auf den Piepton. Ohne Headset nicht ankreuzen: das Mikrofon würde die Stimme hören, und sie könnte sich selbst antworten.
+par_direct = Die Desktop-Verknüpfung startet das Spiel direkt (mit Umschalt: dieses Fenster)
+par_raccourci = Desktop-Verknüpfung erstellen
+par_raccourci_fait = Verknüpfung „Jarvis DSP“ auf dem Desktop erstellt.
+par_maj = Aktualisierungen
+par_maj_lancement = Beim Öffnen dieses Fensters nach Aktualisierungen suchen (fragt GitHub)
+ins_profil = Mod-Profil
+ins_nouveau = (neu, wird bei der Installation erstellt)
+ins_jarvis = Nur {nom}
+ins_cortex = {nom} + Cortex (für eine mit dem Spiel verbundene KI, optional)
+ins_verifier = Nach Aktualisierungen suchen
+ins_verif_en_cours = Suche auf GitHub...
+ins_a_jour = Du hast die neueste Version: {version}.
+ins_nouvelle = Neue Version: {version}.
+ins_page = Release-Seite auf GitHub
+ins_limite = GitHub begrenzt Anfragen ohne Konto (60 pro Stunde für deine Internetadresse): versuche es in einer Stunde erneut.
+ins_erreur = Keine Antwort: {erreur}
+ins_installer = Installieren
+ins_mettre_a_jour = Aktualisieren
+ins_reinstaller = Neu installieren
+ins_telecharge = Wird heruntergeladen...
+ins_bepinex = Profil „Jarvis“ wird erstellt: BepInEx (der Mod-Lader) wird heruntergeladen...
+ins_cortex_absent = Cortex ist in dieser Version nicht enthalten: lade es von der Release-Seite herunter.
+ins_jeu_ouvert = Das Spiel läuft: die Installation erfolgt, sobald du es schließt.
+ins_ferme = Der Launcher schließt sich für ein paar Sekunden zur Installation und kommt dann zurück.
+ins_antivirus = Dein Virenschutz könnte misstrauisch werden: dieses Programm lädt Dateien herunter und ersetzt die Dateien des Mods. Das ist normal: es ist nicht signiert (eine Signatur ist teuer). Verschwindet eine Datei, sieh in der Quarantäne des Virenschutzes nach.
+ins_fini = Installation abgeschlossen: {nom} {version}.
+ins_rate = Die Installation wurde nicht abgeschlossen. Die Details werden jetzt geöffnet („Mise à jour.log“).
+aide_r2modman = r2modman herunterladen
+aide_versions = Release-Seite
+ok = OK
+
+[mode_emploi]
+WAS DU BRAUCHST
+• Windows 10 oder 11, Dyson Sphere Program auf Steam und ein Mikrofon.
+• Die Windows-Spracherkennung in deiner Sprache: Windows-Einstellungen > Zeit und Sprache > Sprache und Region > deine Sprache > Optionen > Spracherkennung.
+
+INSTALLIEREN
+1. Wähle oben im Fenster deine Sprache.
+2. Klicke auf „Jarvis installieren“. Gibt es noch kein Mod-Profil, erstellt der Launcher eines („Jarvis“): er lädt BepInEx, den Mod-Lader des Spiels, von Thunderstore herunter.
+3. Klicke auf „Spielen“. Das Spiel startet mit Jarvis. Beim ersten Mal legt der Launcher zwei kleine Dateien in den Spielordner (winhttp.dll und doorstop_config.ini), wie r2modman: ohne sie wird kein Mod geladen. Über Steam gestartet, bleibt das Spiel ohne Mods.
+4. In den Einstellungen: „Desktop-Verknüpfung erstellen“. Kreuze „startet das Spiel direkt“ an, um dieses Fenster zu überspringen.
+
+AKTUALISIEREN
+„Aktualisieren“ holt die neueste Version und installiert sie. Nichts wird von selbst geprüft, außer du kreuzt das Kästchen in den Einstellungen an.
+
+WENN DIE AUTOMATISCHE INSTALLATION SCHEITERT
+1. Installiere r2modman (Schaltfläche unten). In r2modman: Dyson Sphere Program wählen, ein Profil erstellen, „BepInExPack“ von xiaoye97 installieren (Reiter Online).
+2. Lade auf der Release-Seite (Schaltfläche unten) „Jarvis_Voice_DSP-<version>.zip“ herunter (nicht „Source code“), entpacke es (Rechtsklick > Alle extrahieren) und doppelklicke dann auf „Installer Jarvis.cmd“.
+3. Starte das Spiel aus r2modman mit „Start modded“.
+
+JARVIS BENUTZEN
+1. Einmal: „Jarvis einrichten“ (sein Name und ein Mikrofontest) und „Stimmen einrichten“ (seine Stimme, mit Anhören).
+2. Starte das Spiel mit „Spielen“: Die Stimme startet mit und sagt „Jarvis, online“.
+3. Im Spiel sagst du seinen Namen und dann deine Frage: „Jarvis, Energie“, „Jarvis, die Bedrohung“, „Jarvis, was blockiert“. Oder halte die Taste „Sprechen“ gedrückt (Spieloptionen, Tastenbelegung) und sprich, ohne seinen Namen zu sagen.
+4. „Jarvis, öffne das Handbuch“ zeigt alle Befehle. „Jarvis, Einstellungen“ öffnet diesen Launcher wieder.
+5. Bei allem, was dein Spiel verändert, fragt er zuerst: Antworte „Jarvis, ja“ oder „Jarvis, nein“.
+
+VIRENSCHUTZ
+Launcher und Stimme sind nicht signiert (eine Signatur ist teuer). Windows zeigt vielleicht „Der Computer wurde durch Windows geschützt“: klicke auf „Weitere Informationen“, dann auf „Trotzdem ausführen“. Verschwindet eine Datei, sieh in der Quarantäne des Virenschutzes nach.
+
+WAS DEINEN PC VERLÄSST
+Während des Spiels nichts: die Spracherkennung ist die von Windows, offline. Nur „Installieren“, „Aktualisieren“ und „Suchen“ gehen ins Internet (GitHub für Jarvis, Thunderstore für BepInEx). Jarvis steuert nie den Mech.
+
+[mode_emploi_r2modman]
+WAS DU BRAUCHST
+• Windows 10 oder 11, Dyson Sphere Program auf Steam und ein Mikrofon.
+• Die Windows-Spracherkennung in deiner Sprache: Windows-Einstellungen > Zeit und Sprache > Sprache und Region > deine Sprache > Optionen > Spracherkennung.
+
+INSTALLIEREN UND AKTUALISIEREN
+Jarvis wird mit r2modman installiert und aktualisiert, wie deine anderen Mods. Dieser Launcher dient den Einstellungen: deine Sprache (oben), Name und Mikrofon („Jarvis einrichten“), Stimmen („Stimmen einrichten“), deine KI („Cortex einrichten“), „Einstellungen“.
+
+SPIELEN
+• In r2modman: „Start modded“.
+• Oder hier: „Spielen“ startet das Spiel mit diesem Profil, ohne r2modman zu öffnen. Beim ersten Mal legt der Launcher zwei kleine Dateien in den Spielordner (winhttp.dll und doorstop_config.ini), wie r2modman. Über Steam gestartet, bleibt das Spiel ohne Mods.
+• In den Einstellungen: „Desktop-Verknüpfung erstellen“.
+
+IM SPIEL
+„Jarvis, Einstellungen“ oder der Reiter Jarvis in den Spieloptionen öffnen diesen Launcher wieder.
+
+JARVIS BENUTZEN
+1. Einmal: „Jarvis einrichten“ (sein Name und ein Mikrofontest) und „Stimmen einrichten“ (seine Stimme, mit Anhören).
+2. Starte das Spiel mit „Spielen“: Die Stimme startet mit und sagt „Jarvis, online“.
+3. Im Spiel sagst du seinen Namen und dann deine Frage: „Jarvis, Energie“, „Jarvis, die Bedrohung“, „Jarvis, was blockiert“. Oder halte die Taste „Sprechen“ gedrückt (Spieloptionen, Tastenbelegung) und sprich, ohne seinen Namen zu sagen.
+4. „Jarvis, öffne das Handbuch“ zeigt alle Befehle. „Jarvis, Einstellungen“ öffnet diesen Launcher wieder.
+5. Bei allem, was dein Spiel verändert, fragt er zuerst: Antworte „Jarvis, ja“ oder „Jarvis, nein“.
+
+VIRENSCHUTZ
+Launcher und Stimme sind nicht signiert (eine Signatur ist teuer). Windows zeigt vielleicht „Der Computer wurde durch Windows geschützt“: klicke auf „Weitere Informationen“, dann auf „Trotzdem ausführen“. Verschwindet eine Datei, sieh in der Quarantäne des Virenschutzes nach.
+
+WAS DEINEN PC VERLÄSST
+Nichts: die Spracherkennung ist die von Windows, offline, und dieser Launcher geht nie ins Internet. Jarvis steuert nie den Mech.
+
+[mode_emploi_cortex]
+WAS IST JARVIS CORTEX
+Ein zweiter, optionaler Mod, der eine KI (Claude, ChatGPT, Qwen…) mit deinem Spiel verbindet: Sie liest deine Planeten, Forschung und deinen Mecha und kann Geisterbilder setzen, die die Drohnen bauen. Er braucht Jarvis. Ohne KI nützt er nichts.
+
+INSTALLIEREN
+• Mit dem GitHub-Launcher: „Installieren / Aktualisieren“, dann „Jarvis + Cortex“.
+• Cortex ist noch nicht auf Thunderstore: Mit r2modman nimm den GitHub-Launcher (Schaltfläche „Release-Seite“ unten).
+• Du brauchst außerdem eine auf diesem PC installierte KI: die Claude-App (Tab „Code“), VS Code, Claude Code, ChatGPT Codex, Qwen Code… Ein Chat im Browser erreicht dein Spiel nicht.
+
+VERBINDEN
+1. Starte das Spiel einmal mit „Spielen“: Cortex legt den Ordner deiner KI an (Documents\Dyson Sphere Program\Jarvis IA).
+2. Bei laufendem Spiel „Cortex einrichten“ (orangefarbene Schaltfläche) öffnen und auf „Verbindungssatz kopieren“ klicken.
+3. Füge ihn in ein Gespräch mit deiner KI ein (Strg+V) und schick ihn ab. Fragt sie um Erlaubnis, das Spiel zu lesen (127.0.0.1:8770, auf deinem PC), antworte mit Ja, ohne erneutes Nachfragen: Sie liest nur.
+4. Das Spiel sagt „Cortex online“ und das Fenster zeigt „Cortex verbunden“. In einem neuen Gespräch den Satz erneut einfügen.
+
+NOCH KEINE KI AUF DIESEM PC?
+1. Unten in „Cortex einrichten“: Wähle eine KI aus der Liste (Claude Code, ChatGPT Codex, Qwen Code oder „Andere KI…“) und klicke auf „Installieren und verbinden“. Ist sie nicht installiert, öffnet sich ihre Installationsseite: Installiere sie und klicke dann noch einmal.
+2. Bei laufendem Spiel öffnet sich ein Befehlsfenster im Ordner deiner KI und sagt ihr Hallo. Claude Code stellt dann seine Fragen auf Englisch:
+• Ordner vertrauen: Wähle „1. Yes, I trust this folder“ und drücke Enter. Die 2 angekündigten Berechtigungen sind die beiden Lesezugriffe auf das Spiel (127.0.0.1:8770), sonst nichts.
+• Wenn es eine Anmeldung verlangt (oder du /login eingibst): Wähle „1. Claude account with subscription“ (dein Claude-Abo), NICHT die Console („Anthropic Console“, nach Verbrauch abgerechnet). Der Browser öffnet sich einmal.
+3. Das Spiel sagt „Cortex online“ und das Fenster zeigt „Cortex verbunden“.
+
+BENUTZEN
+Sprich mit deiner KI in ihrem Fenster: „Warum kommen meine Fundamente nicht an?“, „Wo baue ich meine Titanfarm?“, „Betoniere den Planeten“. Bei allem, was dein Spiel verändert, stellt sie die Frage im Spiel, und du antwortest „Jarvis, ja“. Ihre Stimme stellst du unter „Stimmen einrichten“ ein.
+
+WAS DEINEN PC VERLÄSST
+Nichts beim Spielstart. Wenn du mit deiner KI sprichst, laufen deine Frage und was sie aus deinem Spiel liest über ihren Dienst (Anthropic, OpenAI, Alibaba…), mit deinem Konto. Vorsicht: Cortex liest das ganze Spiel, ein bisschen wie ein Admin; manche Befehle können dir Entdeckungen verderben, deshalb nutzt deine KI sie nur, wenn du darum bittest.
+

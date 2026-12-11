@@ -138,7 +138,7 @@ fr: Cap sur {0}
 
 # ---- 01d Ordres.cs
 fr: Rien à annuler
-fr: Les ordres de combat sont désactivés (fenêtre de réglage de la voix)
+fr: Les ordres de combat sont désactivés (launcher, Paramètres)
 fr: Le mécha est détruit
 fr: Impossible en distorsion
 fr: Ferme d'abord la fenêtre ouverte
@@ -404,11 +404,16 @@ fr: Quand ce minerai n'est plus exploité sur la planète
 fr: Ordres de combat à la voix
 fr: Reprendre la dernière partie au lancement
 fr: Je joue avec un casque
+fr: Quand Jarvis est à l'arrêt :
+fr: – se taire (plus aucune annonce)
+fr: – écouter la touche « parler »
 fr: Réglages de la voix (nom, voix, langue, micro)
 fr: Ouvrir
 fr: Changer ces touches
 fr: Changer
 fr: Le jeu lit aussi ses annonces (Son > Volume de diffusion système) : mets-le à 0 pour ne pas les entendre deux fois.
+fr: Jarvis à l'arrêt
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). La case suivante : à l'arrêt, maintenir la touche « parler » le fait quand même écouter, sans dire son nom.
 fr: Casque
 fr: Avec un casque, Jarvis entend ton « oui » ou ton « non » pendant qu'il pose sa question : plus besoin d'attendre le bip. Sans casque, ne coche pas : le micro l'entendrait parler, il pourrait se répondre à lui-même et tourner en boucle.
 fr: Annonces dites. Clic : les couper.
@@ -436,6 +441,8 @@ fr: {0} stations
 fr: {0} échangeurs d'énergie
 fr: {0} pompes à eau
 fr: {0} centrales géothermiques
+fr: {0} panneaux solaires
+fr: {0} éoliennes
 fr: Je lance les drones ?
 fr: Mise en production.
 fr: Plus rien n'attend.
@@ -445,17 +452,88 @@ fr: D'accord, j'ai tout retiré.
 fr: Aucun bétonnage en cours.
 fr: Bétonnage arrêté.
 fr: Le bétonnage est déjà en cours.
+fr: Rien à bétonner sur {0} : il ne reste que l'eau que je garde près de tes {1} pompes à eau.
 fr: {0} est déjà entièrement bétonnée.
 fr: {0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge.
 fr: {0} : {1} cases à bétonner et {2} à repeindre, toute la planète de la même couleur.
 fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations (stations, coffres de la planète et mécha) et {3} de sable.
 fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le mécha et {3} de sable.
 fr: Je m'arrêterai quand il n'y en aura plus.
-fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton la comble, sauf l'eau près de tes {1} pompes à eau, que je garde.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler.
 fr: Je bétonne ?
+fr: {0} est bétonnée à {1} %.
+fr: Zone de production en jaune, le reste en rouge.
+fr: Tes fondations (stations, coffres de la planète et mécha) suffisent pour tout finir.
+fr: Avec tes fondations (stations, coffres de la planète et mécha), je peux faire environ {0} % de ce qu'il reste.
+fr: Ça prendra environ {0} % de ton sable.
+fr: Il te manque du sable : tu en as environ {0} % de ce qu'il faut.
+fr: Je repeins aussi les fondations d'une autre couleur (gratuit).
+fr: Je garde un lac autour de tes {0} pompes à eau.
+fr: Aucune pompe à eau : je comble toute l'eau.
+fr: (Détail : {0} cases à poser, {1} à repeindre, {2} fondations disponibles.)
 fr: Tu as quitté la planète. Rien n'est bétonné.
 fr: Bétonnage lancé. Je te préviens quand c'est fini.
 fr: {0} fondations posées, {1} cases repeintes, {2} de sable.
+fr: Mesure : {0} cases couvertes ({1} de plus qu'au départ), {2} fondations parties de ton stock.
 fr: tu as quitté la planète
 fr: il manque du sable
 fr: il manque des fondations
+
+# ---- 01w Raser.cs
+fr: Rien à démonter sur {0}.
+fr: Tes stations temporaires sont encore pleines à {0} % : attends que les vaisseaux les vident avant de relancer.
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations, entrepôts et réservoirs non vides gardés.
+fr: Puis j'évacue : les ressources rangées sur la planète partent dans des stations temporaires, les demandées d'abord. J'évacue ?
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas va dans des entrepôts à côté de toi. Je rase ?
+fr: Tu as quitté la planète. Rien n'est démonté.
+fr: Sûr ? Tout sera démonté sur {0}, sauf les stations logistiques et le pod de départ. Pas de retour en arrière. Je rase vraiment ?
+fr: Pas encore de démontage depuis le lancement du jeu.
+fr: Au sol sur {0} : {1} objets, {2} sortes.
+fr: Entrepôts sur {0} : {1}, {2} cases libres sur {3}.
+fr: {0} bâtiments démontés sur {1}.
+fr: Je m'arrête : plus de place dans ton inventaire ni dans tes entrepôts. {0} bâtiments restent.
+fr: {0} n'ont pas pu l'être.
+fr: Ce qui ne rentrait pas dans ton inventaire est dans {0} entrepôts à côté de toi.
+fr: Les fluides sont dans {0} réservoirs.
+fr: {0} objets ajoutés aux stations de la planète qui en avaient déjà.
+fr: Il manque des entrepôts : {0} objets restent au sol.
+fr: Rien à évacuer : plus de ressources rangées sur la planète.
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes, dont {3} demandées ailleurs ; {4} entrepôts et réservoirs vidés démontés.
+fr: Il manque des stations interstellaires dans ton inventaire pour tout évacuer.
+fr: Temporaire
+
+# ---- 01z Blocs.cs
+fr: Les blocs sont déjà peints.
+fr: Tu as quitté la planète. Rien n'est peint.
+fr: Blocs peints : la production en rouge, les fondations en jaune.
+fr: {0} blocs de production, dont {1} pour les fondations. Je les peins en rouge, les fondations en jaune ?
+
+# ---- 01zf Espace.cs
+fr: Message n° {0}
+
+# ---- 21 Jarvis Cortex.cs
+fr: Cortex en ligne.
+
+# ---- 21c IA.cs
+fr: Journal de BepInEx introuvable : {0}
+fr: {0} erreurs depuis le lancement du jeu, dont {1} qui citent Jarvis.
+fr: Les {0} plus récentes (la dernière en haut) :
+fr: Pas encore d'historique de la voix ({0}).
+fr: Par jour : phrases comprises, score moyen, sous le seuil.
+fr: seuil {0}
+fr: Commandes les moins bien comprises (score moyen, nombre) :
+fr: Phrases sous le seuil (les 30 dernières) :
+
+# ---- 21d Espace.cs
+fr: dans le vide, à {0} de {1}
+fr: donne {0}, délai {1}
+fr: Le repère est désactivé dans les réglages.
+fr: Rien à lire pour l'instant.
+fr: Ce message n'est pas encore détecté.
+fr: Communicateur de la Nuée des ombres
+fr: Repère posé sur {0} : {1}, à {2}. C'est toi qui voles.
+fr: Par sorte d'objet : récoltés, en attente du délai, rien à prendre.
+fr: Messages cosmiques : {0} dans la galaxie, {1} détectés, {2} trouvés.
+fr: Communicateur de la Nuée des ombres : près de {0}, à {1}.
+fr: Autres objets de l'espace (doodads) : {0}.

@@ -99,8 +99,8 @@ class Phrases
 // ---------- Choix personnels ----------
 static class Reglages
 {
-    public static string Nom = "Jarvis", Prononce = "Jarvissse", Voix = "Julie", Langue = "fr";
-    public static bool Radio = true, Annonces = true, Reponses = true, Manuel = true, Accueil = true, Combat = true, Reprendre = false, Casque = false, MajLancement = false, LancerDirect = false;
+    public static string Nom = "Jarvis", Prononce = "Jarvissse", Voix = "Julie", Langue = "fr", VoixCortex = "", NomCortex = "Cortex";
+    public static bool Radio = true, Annonces = true, Reponses = true, Manuel = true, Accueil = true, Combat = true, Reprendre = false, Casque = false, ArretMuet = false, ParlerArret = true, MajLancement = false, LancerDirect = false;
     public static float Seuil = 0.6f;
     static string Fichier { get { return Path.Combine(JarvisVoix.Donnees, "08 Réglages.txt"); } }
 
@@ -117,6 +117,8 @@ static class Reglages
             else if (k == "prononce" && v != "") Prononce = v;
             else if (k == "langue" && v != "") Langue = v;
             else if (k == "voix") Voix = v;
+            else if (k == "voix_cortex") VoixCortex = v;
+            else if (k == "nom_cortex") NomCortex = v != "" ? v : "Cortex";
             else if (k == "effet") Radio = v == "radio";
             else if (k == "annonces") Annonces = v == "oui";
             else if (k == "noter_reponses") Reponses = v == "oui";
@@ -125,15 +127,18 @@ static class Reglages
             else if (k == "ordres_combat") Combat = v == "oui";
             else if (k == "reprendre_partie") Reprendre = v == "oui";
             else if (k == "casque") Casque = v == "oui";
+            else if (k == "arret_muet") ArretMuet = v == "oui";
+            else if (k == "parler_arret") ParlerArret = v == "oui";
             else if (k == "maj_lancement") MajLancement = v == "oui";
             else if (k == "launcher_direct") LancerDirect = v == "oui";
             else if (k == "seuil" && float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out f)) Seuil = f;
         }
     }
 
+    // Les clés que la voix ne connaît pas (celles de Cortex écrites par le launcher : ia_cortex, nom_cortex, voix_cortex...) sont gardées.
     public static void Sauver()
     {
-        File.WriteAllLines(Fichier, new string[] {
+        List<string> l = new List<string> {
             "# Réglages personnels (modifiables dans la fenêtre « Jarvis — Réglages »)",
             "# Langue utilisée : dossier « Langues/<langue> »",
             "langue = " + Langue,
@@ -157,12 +162,26 @@ static class Reglages
             "reprendre_partie = " + (Reprendre ? "oui" : "non"),
             "# Avec un casque, Jarvis entend ta réponse (oui ou non) pendant qu'il pose sa question, sans attendre le bip : oui ou non",
             "casque = " + (Casque ? "oui" : "non"),
+            "# À l'arrêt (touche ou « mets-toi en pause »), Jarvis se tait aussi : plus aucune annonce ni bip (la touche « parler » marche toujours) : oui ou non",
+            "arret_muet = " + (ArretMuet ? "oui" : "non"),
+            "# À l'arrêt, la touche « parler » (maintenir) le fait quand même écouter, sans dire son nom : oui ou non",
+            "parler_arret = " + (ParlerArret ? "oui" : "non"),
             "# Launcher : demander à GitHub s'il y a une nouvelle version à son ouverture : oui ou non",
             "maj_lancement = " + (MajLancement ? "oui" : "non"),
             "# Launcher : le raccourci du bureau lance directement le jeu (touche Maj : ouvre le launcher) : oui ou non",
             "launcher_direct = " + (LancerDirect ? "oui" : "non"),
             "# Plus haut = moins de faux déclenchements",
-            "seuil = " + Seuil.ToString("0.00", CultureInfo.InvariantCulture) }, Encoding.UTF8);
+            "seuil = " + Seuil.ToString("0.00", CultureInfo.InvariantCulture),
+            "voix_cortex = " + VoixCortex,
+            "nom_cortex = " + NomCortex };
+        HashSet<string> connues = new HashSet<string>(l.Where(x => !x.StartsWith("#") && x.Contains("=")).Select(x => x.Substring(0, x.IndexOf('=')).Trim()));
+        if (File.Exists(Fichier))
+            foreach (string x in File.ReadAllLines(Fichier, Encoding.UTF8))
+            {
+                int i = x.IndexOf('=');
+                if (i > 0 && !x.StartsWith("#") && !connues.Contains(x.Substring(0, i).Trim())) l.Add(x);
+            }
+        File.WriteAllLines(Fichier, l, Encoding.UTF8);
     }
 }
 
@@ -256,12 +275,25 @@ static class Parleur
     public static void Dire(string texte) { ThreadPool.QueueUserWorkItem(delegate { DireEtAttendre(texte); }); }
 
     // Vrai si la phrase est allée au bout, sans être coupée.
-    public static bool DireEtAttendre(string texte)
+    public static bool DireEtAttendre(string texte) { return DireEtAttendre(texte, false); }
+
+    // Voix de Cortex (Zikfreed, 11/12) : une AUTRE voix que celle de Jarvis, parmi celles de la langue (« voix_cortex » du 08 si
+    // elle est choisie ; Hortense jamais, jugée horrible le 2/12), sans l'effet radio pour bien les distinguer.
+    public static string VoixCortex()
+    {
+        // Jamais la voix de Jarvis s'il y en a une autre : si Jarvis prend celle de Cortex, Cortex en prend une autre tout seul.
+        // Une seule voix dans la langue : la même, mais sans la radio de Jarvis (Zikfreed, 11/12 : Jarvis robotique, Cortex naturel).
+        List<string> l = Voix(JarvisVoix.Langue);
+        if (Reglages.VoixCortex != "" && Reglages.VoixCortex != Reglages.Voix && l.Contains(Reglages.VoixCortex)) return Reglages.VoixCortex;
+        return l.FirstOrDefault(v => v != Reglages.Voix && !v.StartsWith("Hortense")) ?? l.FirstOrDefault(v => v != Reglages.Voix) ?? Reglages.Voix;
+    }
+
+    public static bool DireEtAttendre(string texte, bool cortex)
     {
         int n = Interlocked.Increment(ref numero);
         try
         {
-            byte[] b = Synthese(texte, Reglages.Voix, Reglages.Radio);
+            byte[] b = cortex ? Synthese(texte, VoixCortex(), false) : Synthese(texte, Reglages.Voix, Reglages.Radio);
             if (n != numero) return false;
             if (Volume < 100) Baisser(b, Volume / 100.0);
             string f = Path.Combine(Path.GetTempPath(), "jarvis-voix" + n % 4 + ".wav");
@@ -364,6 +396,19 @@ static class JarvisVoix
         if (mode == "--test") return Test();
         if (mode == "--manuel") { Manuel.Ecrire(); return 0; }
         if (mode == "--rejouer") return Rejouer();
+        // --ecouter <voix> <texte> [radio] : le bouton « Écouter » du launcher (voix de Cortex), puis on quitte.
+        if (mode == "--ecouter" && args.Length >= 3)
+        {
+            try
+            {
+                byte[] b = Parleur.Synthese(args[2], args[1], args.Length > 3 && args[3] == "radio");
+                string f = Path.Combine(Path.GetTempPath(), "jarvis-ecouter.wav");
+                File.WriteAllBytes(f, b);
+                using (SoundPlayer s = new SoundPlayer(f)) s.PlaySync();
+            }
+            catch (Exception) { }
+            return 0;
+        }
         if (mode == "--image") // --image fichier.png : la fenêtre « Configurer » (essai du micro). Les autres sont dans le launcher.
         {
             using (FenetreReglage f = new FenetreReglage()) f.Photo(args[1]);
@@ -482,7 +527,7 @@ static class JarvisVoix
                 // Au branchement : la langue seulement, et le jeu dit où en sont les cases. Après la fenêtre : tout.
                 if (!combatEnvoye)
                 {
-                    string r = Demander("/reglage?langue=" + Reglages.Langue + (reglageChange ? "&combat=" + (Reglages.Combat ? "1" : "0") + "&reprendre=" + (Reglages.Reprendre ? "1" : "0") + "&casque=" + (Reglages.Casque ? "1" : "0") : ""), 1500);
+                    string r = Demander("/reglage?langue=" + Reglages.Langue + (reglageChange ? "&combat=" + (Reglages.Combat ? "1" : "0") + "&reprendre=" + (Reglages.Reprendre ? "1" : "0") + "&casque=" + (Reglages.Casque ? "1" : "0") + "&muet=" + (Reglages.ArretMuet ? "1" : "0") + "&parlerarret=" + (Reglages.ParlerArret ? "1" : "0") : ""), 1500);
                     if (r != null) { combatEnvoye = true; reglageChange = false; GarderReglage(r); }
                 }
                 if (!objetsCharges) ChargerObjets();
@@ -496,7 +541,7 @@ static class JarvisVoix
         touches.IsBackground = true;
         touches.Start(mPause);
         if (Reglages.Manuel) Manuel.Ouvrir();
-        Journal("Démarré, seuil " + Reglages.Seuil);
+        Journal("Démarré, seuil " + Reglages.Seuil.ToString("0.00", CultureInfo.InvariantCulture) + ", langue " + Langue);
         Annoncer("en_ligne");
         Thread a = new Thread(LireAnnonces);
         a.IsBackground = true;
@@ -522,6 +567,8 @@ static class JarvisVoix
             if (x == "combat=1" || x == "combat=0") { bool v = x.EndsWith("1"); change |= v != Reglages.Combat; Reglages.Combat = v; }
             if (x == "reprendre=1" || x == "reprendre=0") { bool v = x.EndsWith("1"); change |= v != Reglages.Reprendre; Reglages.Reprendre = v; }
             if (x == "casque=1" || x == "casque=0") { bool v = x.EndsWith("1"); change |= v != Reglages.Casque; Reglages.Casque = v; }
+            if (x == "muet=1" || x == "muet=0") { bool v = x.EndsWith("1"); change |= v != Reglages.ArretMuet; Reglages.ArretMuet = v; }
+            if (x == "parlerarret=1" || x == "parlerarret=0") { bool v = x.EndsWith("1"); change |= v != Reglages.ParlerArret; Reglages.ParlerArret = v; }
         }
         if (change) Reglages.Sauver();
     }
@@ -547,11 +594,14 @@ static class JarvisVoix
                     try { ordre = Encoding.ASCII.GetString(u.Receive(ref de)); }
                     catch (SocketException) { continue; }
                     // Compte à rebours du copilote : tout de suite, sans passer par la fenêtre.
+                    if ((ordre == "bip" || ordre == "coupe") && enVeille && Reglages.ArretMuet) continue; // à l'arrêt et muet : pas de bip non plus
                     if (ordre == "bip") { Bip(900, 80, 1); continue; }
                     if (ordre == "coupe") { Journal("Bip long : couper"); Bip(1500, 400, 1); continue; }
                     if (ordre.StartsWith("volume ")) { EssaiVolume(ordre.Substring(7)); continue; }
                     // Case « casque » de Options > Jarvis : prise tout de suite, gardée dans 08.
                     if (ordre == "casque 1" || ordre == "casque 0") { Reglages.Casque = ordre.EndsWith("1"); Reglages.Sauver(); continue; }
+                    if (ordre == "muet 1" || ordre == "muet 0") { Reglages.ArretMuet = ordre.EndsWith("1"); Reglages.Sauver(); continue; }
+                    if (ordre == "parlerarret 1" || ordre == "parlerarret 0") { Reglages.ParlerArret = ordre.EndsWith("1"); Reglages.Sauver(); continue; }
                     principal.Post(delegate { Touche(ordre, (ToolStripMenuItem)menuPause); }, null);
                 }
         }
@@ -616,7 +666,8 @@ static class JarvisVoix
             Journal(enVeille ? "À l'arrêt" : "En marche");
             return;
         }
-        // « Parler » marche aussi à l'arrêt, et le laisse à l'arrêt ensuite.
+        // « Parler » marche aussi à l'arrêt (sauf case « parler à l'arrêt » décochée), et le laisse à l'arrêt ensuite.
+        if (enVeille && !Reglages.ParlerArret) { Journal("Touche : parler (ignorée à l'arrêt)"); return; }
         Journal("Touche : parler");
         question = false; // le bouton « parler » rouvre toutes les commandes
         tenu = true;
@@ -639,10 +690,14 @@ static class JarvisVoix
 
     static DateTime sourd; // sans casque, le micro entend « Jarvis on » : ce n'est pas le joueur qui appelle
 
+    static string FichierArret() { return Path.Combine(Donnees, "Jarvis a l'arret.txt"); }
+
     static void Veille(bool oui)
     {
         Parleur.Taire();
         enVeille = oui;
+        // Gardé d'un lancement à l'autre (Zikfreed, 10/12 : à chaque relance du jeu, Jarvis repartait en marche et écoutait nos conversations).
+        try { if (oui) File.WriteAllText(FichierArret(), DateTime.Now.ToString("s")); else if (File.Exists(FichierArret())) File.Delete(FichierArret()); } catch (Exception) { }
         attentif = DateTime.MinValue;
         Suites(false);
         sourd = DateTime.Now.AddSeconds(2.5);
@@ -657,6 +712,8 @@ static class JarvisVoix
 
     // Annonces du jeu : une phrase « annonce_<code> » par type dans le fichier de langue ; supprimer la ligne = ne pas la lire.
     class AnnonceDite { public string Texte; public int Code; public DateTime Quand; }
+    // Annonces qui suivent une demande du joueur : dites même en muet (190 voix de Cortex, 182 et 183 bétonnage fini ou arrêté).
+    static readonly HashSet<string> Declenchees = new HashSet<string> { "190", "182", "183" };
     static volatile bool annonceParle, annonceUrgente; // une annonce est en train d'être dite ; elle est urgente
 
     static void LireAnnonces()
@@ -686,10 +743,13 @@ static class JarvisVoix
                 if (entete[2] == "1") FinCombat = DateTime.Now.AddSeconds(15);
             }
             bool combat = DateTime.Now < FinCombat;
-            if (!Reglages.Annonces) continue;
+            // « À l'arrêt : muet » (Options > Jarvis, Zikfreed 9/12). Règle du 11/12 : ce que le joueur a déclenché lui répond
+            // toujours (voix de Cortex, fin ou arrêt du bétonnage) ; ce que le jeu dit de lui-même suit le muet.
+            bool muet = !Reglages.Annonces || enVeille && Reglages.ArretMuet;
             int vol = 0;
             foreach (string x in l.Skip(1).Where(x => x != ""))
             {
+                if (muet && !Declenchees.Contains(x.Split('|')[1])) continue;
                 string p = PhraseAnnonce(x);
                 DateTime quand;
                 // La même annonce n'est pas répétée avant deux minutes (bâtiments détruits en série...).
@@ -721,6 +781,15 @@ static class JarvisVoix
             // Vol : trop vieille, elle serait fausse ; et une nouvelle remplace la précédente.
             aDire.RemoveAll(x => DeVol(x) && (DateTime.Now - x.Quand > TimeSpan.FromSeconds(3) || aDire.Any(y => DeVol(y) && y.Quand > x.Quand)));
             if (aDire.Count == 0) continue;
+            // Voix de Cortex : dite seule, avec sa propre voix, quand personne ne parle.
+            AnnonceDite cx = aDire.FirstOrDefault(x => x.Code == 190);
+            if (cx != null)
+            {
+                if (Parleur.Parle || annonceParle || DateTime.Now < attentif) continue;
+                aDire.Remove(cx);
+                DireAnnonce(cx.Texte, false, true);
+                continue;
+            }
             AnnonceDite u = aDire.FirstOrDefault(x => urgentes.Contains(x.Code.ToString()));
             if (u != null && (!annonceParle || !annonceUrgente))
             {
@@ -746,7 +815,9 @@ static class JarvisVoix
 
     static int numeroAnnonce;
 
-    static void DireAnnonce(string texte, bool urgente)
+    static void DireAnnonce(string texte, bool urgente) { DireAnnonce(texte, urgente, false); }
+
+    static void DireAnnonce(string texte, bool urgente, bool cortex)
     {
         int n = ++numeroAnnonce; // toujours appelé par le fil des annonces
         annonceParle = true;
@@ -754,7 +825,7 @@ static class JarvisVoix
         ThreadPool.QueueUserWorkItem(delegate
         {
             OuvrirQuestion(texte);
-            bool finie = Parleur.DireEtAttendre(texte);
+            bool finie = Parleur.DireEtAttendre(texte, cortex);
             if (n == numeroAnnonce) annonceParle = false;
             if (finie && !enVeille) Question(texte);
         });
@@ -798,6 +869,7 @@ static class JarvisVoix
     {
         string[] c = ligne.Split('|');
         string p;
+        if (c.Length >= 4 && c[1] == "190") return c[3] == "" ? null : Regex.Replace(c[3], @"\bCortex\b", Reglages.NomCortex); // voix de Cortex : texte déjà traduit par le mod
         if (c.Length < 4 || !Textes.TryGetValue("annonce_" + c[1], out p)) return null;
         // « variante ;; variante », tirée au hasard, puis « phrase avec lieu | phrase sans lieu »
         string[] variantes = p.Split(new string[] { ";;" }, StringSplitOptions.RemoveEmptyEntries);
@@ -807,7 +879,7 @@ static class JarvisVoix
         foreach (string d in c[3].Split(','))
         {
             int i = d.IndexOf('=');
-            if (i > 0) p = p.Replace("{" + d.Substring(0, i) + "}", d.StartsWith("arrets") || d.StartsWith("vaisseaux") || d.StartsWith("nombre") ? d.Substring(i + 1) : DureeDite(double.Parse(d.Substring(i + 1), CultureInfo.InvariantCulture)));
+            if (i > 0) p = p.Replace("{" + d.Substring(0, i) + "}", d.StartsWith("arrets") || d.StartsWith("distance") || d.StartsWith("vaisseaux") || d.StartsWith("nombre") || d.StartsWith("objet") ? d.Substring(i + 1) : DureeDite(double.Parse(d.Substring(i + 1), CultureInfo.InvariantCulture)));
         }
         return p;
     }
@@ -856,7 +928,8 @@ static class JarvisVoix
             // Bouton « parler » : rien de compris = bip grave, pour ne pas attendre une réponse qui ne viendra pas.
             oreille.SpeechRecognitionRejected += delegate { if (parTouche && DateTime.Now <= attentif && !Parleur.Parle) Bip(330, 110, 2); };
             relance = false;
-            enVeille = false;
+            enVeille = File.Exists(FichierArret()); // à l'arrêt la dernière fois : reste à l'arrêt
+            if (enVeille) Journal("À l'arrêt (comme au dernier lancement)");
             oreille.RecognizeCompleted += delegate(object s, RecognizeCompletedEventArgs a)
             {
                 if (!relance || fermeture || s != (object)oreille) return;
@@ -1098,13 +1171,16 @@ static class JarvisVoix
         string cle = e.Result.Grammar.Name;
         if (!Interpelle(e.Result.Text) && DateTime.Now > attentif) { Suites(false); return; }
         // On ne note que les phrases adressées à Jarvis, jamais le reste de la conversation.
-        Journal(e.Result.Confidence.ToString("0.00", CultureInfo.InvariantCulture) + " " + e.Result.Text + Duree(e.Result));
+        // « 0.45 [cle] texte (durée) » : la clé de la commande comprise, pour que Cortex voie quelles commandes se confondent.
+        Journal(e.Result.Confidence.ToString("0.00", CultureInfo.InvariantCulture) + " [" + cle + "] " + e.Result.Text + Duree(e.Result));
         // À l'arrêt : seulement « réveille-toi », la touche « parler », ou la réponse à une question qu'elle a provoquée.
         if (enVeille && cle != "fin_veille" && DateTime.Now > attentif) return;
         bool ordreTouche = parTouche && DateTime.Now <= attentif;
         if (!ordreTouche && DateTime.Now < sourd && (cle == "appel" || e.Result.Confidence < Reglages.Seuil)) return;
         // La tolérance du combat ne vaut que si l'ordre commence par son nom.
-        if (e.Result.Confidence < (ordreTouche ? Reglages.Seuil - 0.2f : cle.StartsWith("flotte") && !Interpelle(e.Result.Text) ? Reglages.Seuil : SeuilPour(cle)))
+        // Avec la touche, on est plus tolérant, SAUF pour les ordres à la flotte (11/12 : « cap vers la dernière planète »,
+        // phrase inconnue, pris pour « lance la flotte » à 0,56 et la flotte est sortie).
+        if (e.Result.Confidence < (ordreTouche ? (cle.StartsWith("flotte") ? SeuilPour(cle) : Reglages.Seuil - 0.2f) : cle.StartsWith("flotte") && !Interpelle(e.Result.Text) ? Reglages.Seuil : SeuilPour(cle)))
         {
             // Presque compris : double bip grave. Plus bas, c'est sans doute une conversation : silence.
             if ((ordreTouche || e.Result.Confidence >= Reglages.Seuil - 0.2f) && !Parleur.Parle) Bip(330, 110, 2);
@@ -1202,8 +1278,13 @@ static class JarvisVoix
             string f = Path.Combine(Donnees, "JarvisVoix.log");
             if (File.Exists(f) && new FileInfo(f).Length > 200000) File.Delete(f);
             File.AppendAllText(f, DateTime.Now.ToString("HH:mm:ss ") + s + "\r\n", Encoding.UTF8);
+            // Historique jour par jour (Zikfreed, 10/12) : gardé, pour suivre la reconnaissance dans le temps (/voix de Cortex).
+            string h = Path.Combine(Path.Combine(Donnees, "Historique"), "Voix");
+            Directory.CreateDirectory(h);
+            File.AppendAllText(Path.Combine(h, DateTime.Now.ToString("yyyy-MM-dd") + ".txt"), DateTime.Now.ToString("HH:mm:ss ") + s + "\r\n", Encoding.UTF8);
         }
         catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
     }
 
     // ---------- Tests sans micro ----------

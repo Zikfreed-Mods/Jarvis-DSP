@@ -29,11 +29,13 @@ namespace JarvisDSP
             public HashSet<int> Zone;
             public List<Vector3> Points;
             public List<Vector3> Trous;
+            public List<Vector3> Pompes; // pompes à eau : leur eau est gardée (piscine de Zikfreed, 10/12 ; déconseillé, pas interdit)
             public int Suivant, Repeint;
             public long Fondations, Sable;
             public int Dalles, Repeintes;
             public bool Fini, Repeindre, Avance;
             public int Passe;
+            public long CouvertesAvant, FondationsAvant; // mesure du bilan (bug du 9/12 : « 49,2k posées » pour 61,9k cases couvertes)
         }
         static EtatBeton beton;
 
@@ -68,17 +70,27 @@ namespace JarvisDSP
             bool repeint = !avance || ArgB(a, "repeindre") != "0";
             EtatBeton e = Preparer(p, fond, motif, avecZone, repeint, avance);
             int max = Math.Min(plat.maxReformCount, plat.reformData.Length);
-            long poser = 0, repeindre = 0;
+            long poser = 0, repeindre = 0, couvertes = 0;
             for (int i = 0; i < max; i++)
             {
                 if (plat.IsReformBanned(i)) continue;
                 if (plat.GetReformType(i) <= 0) poser++;
-                else if (repeint && plat.GetReformColor(i) != (e.Zone.Contains(i) ? e.Jaune : e.Rouge)) repeindre++;
+                else
+                {
+                    couvertes++;
+                    if (repeint && plat.GetReformColor(i) != (e.Zone.Contains(i) ? e.Jaune : e.Rouge)) repeindre++;
+                }
             }
-            if (poser == 0 && repeindre == 0) return T("{0} est déjà entièrement bétonnée.", p.displayName);
+            // L'eau gardée près des pompes ne compte pas (bug du 11/12 : « 2870 cases à bétonner », puis 0 posée).
+            long gardees = EauGardee(e, plat);
+            poser = Math.Max(0, poser - gardees);
+            if (poser == 0 && repeindre == 0)
+                return gardees > 0 ? T("Rien à bétonner sur {0} : il ne reste que l'eau que je garde près de tes {1} pompes à eau.", p.displayName, e.Pompes.Count)
+                                   : T("{0} est déjà entièrement bétonnée.", p.displayName);
             long sable = EstimerSable(f, p, plat, e);
             long stock = (avance ? FondationsEnStation(f) : 0) + moi.package.GetItemCount(Fondation);
             JarvisDSP.JarvisApi.Proposer(delegate { return LancerBeton(p, fond, motif, avecZone, repeint, avance); }, null);
+            if (avance) return QuestionCortex(p, e, avecZone, poser, repeindre, couvertes, gardees, sable, stock, moi.sandCount);
             string r = (avecZone
                         ? T("{0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge.", p.displayName, N(poser), N(repeindre))
                         : T("{0} : {1} cases à bétonner et {2} à repeindre, toute la planète de la même couleur.", p.displayName, N(poser), N(repeindre)))
@@ -86,15 +98,75 @@ namespace JarvisDSP
                         ? T("Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations (stations, coffres de la planète et mécha) et {3} de sable.", N(poser), N(sable), N(stock), N(moi.sandCount))
                         : T("Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le mécha et {3} de sable.", N(poser), N(sable), N(stock), N(moi.sandCount)));
             if (stock < poser || moi.sandCount < sable) r += " " + T("Je m'arrêterai quand il n'y en aura plus.");
-            // Le béton comble l'eau : les pompes à eau posées dessus n'auront plus rien à pomper.
+            // Le béton comble l'eau, sauf près des pompes à eau (gardée : PresDeLEau).
             if (p.waterItemId > 0)
             {
                 int sousLEau = 0, vus = 0;
                 for (int i = 0; i < e.Points.Count; i += 20, vus++) if (p.data.QueryModifiedHeight(e.Points[i]) < Mer(p) - 0.1f) sousLEau++;
                 int pc = vus > 0 ? Mathf.RoundToInt(100f * sousLEau / vus) : 0;
-                if (pc > 0) r += " " + T("Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.", pc);
+                if (pc > 0) r += " " + (e.Pompes.Count > 0 ? T("Attention : {0} % de la planète est sous l'eau. Le béton la comble, sauf l'eau près de tes {1} pompes à eau, que je garde.", pc, e.Pompes.Count) : T("Attention : {0} % de la planète est sous l'eau. Le béton va la combler.", pc));
             }
             return r + " " + T("Je bétonne ?");
+        }
+
+        // Question de Cortex en pourcentages (Zikfreed, 11/12 : « quand les chiffres deviennent absurdes, dis juste un pourcentage »).
+        static string QuestionCortex(PlanetData p, EtatBeton e, bool avecZone, long poser, long repeindre, long couvertes, long gardees,
+                                     long sable, long stock, long monSable)
+        {
+            long total = couvertes + poser + gardees;
+            string r = T("{0} est bétonnée à {1} %.", p.displayName, Pourcent(couvertes, total, false));
+            if (avecZone) r += " " + T("Zone de production en jaune, le reste en rouge.");
+            if (poser > 0)
+                r += " " + (stock >= poser
+                    ? T("Tes fondations (stations, coffres de la planète et mécha) suffisent pour tout finir.")
+                    : T("Avec tes fondations (stations, coffres de la planète et mécha), je peux faire environ {0} % de ce qu'il reste.", Pourcent(stock, poser, true)));
+            if (sable > 0)
+                r += " " + (sable <= monSable
+                    ? T("Ça prendra environ {0} % de ton sable.", Pourcent(sable, monSable, true))
+                    : T("Il te manque du sable : tu en as environ {0} % de ce qu'il faut.", Pourcent(monSable, sable, true)));
+            if (repeindre > 0) r += " " + T("Je repeins aussi les fondations d'une autre couleur (gratuit).");
+            if (e.Pompes.Count > 0 && gardees > 0) r += " " + T("Je garde un lac autour de tes {0} pompes à eau.", e.Pompes.Count);
+            else if (p.waterItemId > 0 && e.Pompes.Count == 0) r += " " + T("Aucune pompe à eau : je comble toute l'eau.");
+            if (stock < poser || monSable < sable) r += " " + T("Je m'arrêterai quand il n'y en aura plus.");
+            // Dit en jeu par la voix de Cortex, sans le détail chiffré (pour l'IA seulement).
+            Annonces.DireCortex(r + " " + T("Je bétonne ?"));
+            r += " " + T("(Détail : {0} cases à poser, {1} à repeindre, {2} fondations disponibles.)", N(poser), N(repeindre), N(stock));
+            return r + " " + T("Je bétonne ?");
+        }
+
+        // Arrondi grossier : le joueur ne chipote pas entre 30 et 40 %. Au-dessus de 10 : à la dizaine ; « cap » = jamais 0 ni plus de 100.
+        static string Pourcent(long a, long b, bool cap)
+        {
+            if (b <= 0) return "100";
+            double v = 100.0 * a / b;
+            if (cap && v > 100) v = 100;
+            long n = v >= 10 ? (long)Math.Round(v / 10) * 10 : (long)Math.Round(v);
+            if (cap && n == 0 && a > 0) n = 1;
+            return n.ToString();
+        }
+
+        // Cases nues que PresDeLEau refuse (à moins de 50 m d'une pompe à eau) : comptées sur une grille d'une case autour de chaque pompe.
+        static long EauGardee(EtatBeton e, PlatformSystem plat)
+        {
+            if (e.Pompes == null || e.Pompes.Count == 0) return 0;
+            float pas = Case(e.P);
+            int k = Mathf.CeilToInt(50f / pas);
+            HashSet<int> vus = new HashSet<int>();
+            long n = 0;
+            foreach (Vector3 pompe in e.Pompes)
+            {
+                Quaternion rot = Maths.SphericalRotation(pompe, 0);
+                for (int dx = -k; dx <= k; dx++)
+                    for (int dy = -k; dy <= k; dy++)
+                    {
+                        if ((dx * dx + dy * dy) * pas * pas > 2500f) continue;
+                        Vector3 q = (pompe + rot * new Vector3(dx * pas, 0, dy * pas)).normalized * e.P.realRadius;
+                        int idx = plat.GetReformIndexForPosition(q);
+                        if (idx < 0 || !vus.Add(idx) || plat.IsReformBanned(idx) || plat.GetReformType(idx) > 0) continue;
+                        if (PresDeLEau(e, q)) n++;
+                    }
+            }
+            return n;
         }
 
         static EtatBeton Preparer(PlanetData p, int fond, int motif, bool avecZone, bool repeint, bool avance)
@@ -105,13 +177,20 @@ namespace JarvisDSP
             e.Type = motif;
             e.Repeindre = repeint;
             e.Avance = avance;
+            e.Pompes = new List<Vector3>();
+            for (int i = 1; i < f.factorySystem.minerCursor; i++)
+                if (f.factorySystem.minerPool[i].id == i && f.factorySystem.minerPool[i].type == EMinerType.Water) e.Pompes.Add(f.entityPool[f.factorySystem.minerPool[i].entityId].pos);
+            e.CouvertesAvant = Couvertes(p.factory.platformSystem);
+            e.FondationsAvant = GameMain.mainPlayer.package.GetItemCount(Fondation) + (avance ? FondationsEnStation(f) : 0);
             e.Jaune = CouleurProche(1f / 6f);
             e.Rouge = fond;
             e.Zone = avecZone ? ZoneProduction(f, p) : new HashSet<int>();
             e.Trous = new List<Vector3>();
             for (int i = 1; i < f.ruinCursor; i++) if (f.ruinPool[i].id == i && f.ruinPool[i].modelIndex == TrouDeBase) e.Trous.Add(f.ruinPool[i].pos);
-            // 1re passe : points tous les 2 cases, du pôle sud au pôle nord ; une dalle de 10 × 10 là où la case n'est pas encore bétonnée.
-            e.Points = Quadrillage(p, 2f * Case(p));
+            // 1re passe, du pôle sud au pôle nord ; une dalle de 10 × 10 là où la case n'est pas encore bétonnée.
+            // Voix : points tous les 2 cases (les dalles se chevauchent beaucoup). Cortex : tous les 9 cases, une seule case de
+            // chevauchement, comme un joueur qui pose une bande puis la suivante (idée de Zikfreed, 11/12) ; la 2e passe bouche les trous.
+            e.Points = Quadrillage(p, (avance ? 9f : 2f) * Case(p));
             e.Passe = 1;
             return e;
         }
@@ -255,14 +334,15 @@ namespace JarvisDSP
             return zone;
         }
 
-        // Sable : mesuré sur une dalle sur 150 environ, ramené aux cases à bétonner.
+        // Sable : mesuré sur une dalle sur 150 points de la 1re passe (moins de points en pas de 9 : une sur 20), ramené aux cases à bétonner.
         static long EstimerSable(PlanetFactory f, PlanetData p, PlatformSystem plat, EtatBeton e)
         {
             Vector3[] points = new Vector3[TailleBeton * TailleBeton * 4];
             int[] cases = new int[TailleBeton * TailleBeton * 4];
             long sable = 0, mesurees = 0;
             float rayon = 0.990946f * TailleBeton;
-            for (int i = 0; i < e.Points.Count; i += 150)
+            int saut = e.Avance ? 20 : 150;
+            for (int i = 0; i < e.Points.Count; i += saut)
             {
                 int idx = plat.GetReformIndexForPosition(e.Points[i]);
                 if (idx < 0 || plat.GetReformType(idx) > 0 || plat.IsReformBanned(idx)) continue;
@@ -281,7 +361,9 @@ namespace JarvisDSP
             int max = Math.Min(plat.maxReformCount, plat.reformData.Length);
             long aPoser = 0;
             for (int i = 0; i < max; i++) if (!plat.IsReformBanned(i) && plat.GetReformType(i) <= 0) aPoser++;
-            return Math.Max(0, sable * aPoser / mesurees);
+            // Une dalle mesurée seule aplanit tout le cercle autour d'elle ; posées côte à côte, les dalles se partagent ce travail.
+            // Mesure du 11/12 (Eta Octantis II, 93 % d'eau) : annoncé 480 par fondation, réel 125 à 150 : on garde 30 %.
+            return Math.Max(0, sable * aPoser / mesurees * 3 / 10);
         }
 
         static string LancerBeton(PlanetData p, int fond, int motif, bool avecZone, bool repeint, bool avance)
@@ -291,9 +373,44 @@ namespace JarvisDSP
             return T("Bétonnage lancé. Je te préviens quand c'est fini.");
         }
 
+        // Eau à moins de 14 m d'un point (une dalle de 10 cases aplanit ~10 m autour : essai du 10/12, 8 m remblayait les bords
+        // de la piscine de Zikfreed), à moins de 50 m d'une pompe à eau : on n'y pose rien.
+        static bool PresDeLEau(EtatBeton e, Vector3 c)
+        {
+            if (e.Pompes == null || e.Pompes.Count == 0 || !e.Pompes.Any(x => (x - c).magnitude < 50f)) return false;
+            Vector3 n = c.normalized;
+            Vector3 t1 = Vector3.Cross(n, Mathf.Abs(n.y) > 0.9f ? Vector3.right : Vector3.up).normalized, t2 = Vector3.Cross(n, t1);
+            if (e.P.data.QueryModifiedHeight(c) < Mer(e.P) - 0.1f) return true;
+            foreach (float r in new[] { 5f, 10f, 14f })
+            for (int k = 0; k < 8; k++)
+            {
+                float a = k * Mathf.PI / 4f;
+                Vector3 q = (c + (t1 * Mathf.Cos(a) + t2 * Mathf.Sin(a)) * r).normalized * c.magnitude;
+                if (e.P.data.QueryModifiedHeight(q) < Mer(e.P) - 0.1f) return true;
+            }
+            return false;
+        }
+
+        // Cases couvertes de fondations sur la planète (hors cases interdites).
+        static long Couvertes(PlatformSystem plat)
+        {
+            int max = Math.Min(plat.maxReformCount, plat.reformData.Length);
+            long n = 0;
+            for (int i = 0; i < max; i++) if (!plat.IsReformBanned(i) && plat.GetReformType(i) > 0) n++;
+            return n;
+        }
+
         static string BilanBeton(EtatBeton e)
         {
-            return T("{0} fondations posées, {1} cases repeintes, {2} de sable.", N(e.Fondations), N(e.Repeintes), N(e.Sable));
+            string r = T("{0} fondations posées, {1} cases repeintes, {2} de sable.", N(e.Fondations), N(e.Repeintes), N(e.Sable));
+            // Mesure directe, pour vérifier le compte : cases couvertes avant / maintenant, fondations réellement parties.
+            if (e.P != null && e.P.factory != null && GameMain.localPlanet == e.P && GameMain.mainPlayer != null)
+            {
+                long maintenant = Couvertes(e.P.factory.platformSystem);
+                long stock = GameMain.mainPlayer.package.GetItemCount(Fondation) + (e.Avance ? FondationsEnStation(e.P.factory) : 0);
+                r += " " + T("Mesure : {0} cases couvertes ({1} de plus qu'au départ), {2} fondations parties de ton stock.", N(maintenant), N(maintenant - e.CouvertesAvant), N(e.FondationsAvant - stock));
+            }
+            return r;
         }
 
         // Appelé à chaque image par le mod (fil principal du jeu).
@@ -334,6 +451,7 @@ namespace JarvisDSP
                 Vector3 c = e.Points[e.Suivant];
                 int idx = plat.GetReformIndexForPosition(c);
                 if (idx < 0 || plat.GetReformType(idx) > 0 || plat.IsReformBanned(idx)) { e.Suivant++; continue; }
+                if (PresDeLEau(e, c)) { e.Suivant++; continue; }
                 // Là où le nombre de cases par rangée change (anneaux autour des pôles, vu par Zikfreed le 7/12), la dalle de 10 × 10
                 // se cale à côté et laisse la case vérifiée nue : on réessaie en 5, 3 puis 1 tant qu'elle ne l'est pas.
                 bool stop = false;

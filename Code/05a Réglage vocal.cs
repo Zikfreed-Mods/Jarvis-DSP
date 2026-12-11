@@ -1,4 +1,4 @@
-﻿// Fenêtre « Réglage de la voix » : nom, voix, effet, et essai des phrases au rythme de chacun.
+﻿// Fenêtre « Réglage de la voix » : nom et essai des phrases au rythme de chacun.
 // Aucun son n'est enregistré : on ne garde que les pourcentages de reconnaissance.
 using System;
 using System.Collections.Generic;
@@ -14,11 +14,10 @@ class FenetreReglage : Form
     class Essai { public string Cle, Phrase; public float Note; public bool Compris; }
 
     readonly TextBox nom = new TextBox();
-    readonly ComboBox voix = new ComboBox();
-    readonly CheckBox radio = new CheckBox(), auto = new CheckBox();
+    readonly CheckBox auto = new CheckBox();
     readonly Label etat = new Label(), phrase = new Label(), resultat = new Label(), legende = new Label();
     readonly ProgressBar niveau = new ProgressBar();
-    readonly Button ecouter = new Button(), demarrer = new Button(), suivant = new Button(), pause = new Button();
+    readonly Button demarrer = new Button(), suivant = new Button(), pause = new Button();
     readonly AutoResetEvent clicSuivant = new AutoResetEvent(false);
     volatile bool ferme, enPause, automatique = true, enCours, fini;
     List<Essai> essais = new List<Essai>();
@@ -45,17 +44,7 @@ class FenetreReglage : Form
         Etiquette(E("reg_nom"), 25, 24, 58);
         nom.SetBounds(85, 20, 120, 34);
         nom.Text = Reglages.Nom;
-        Etiquette(E("reg_voix"), 222, 24, 55);
-        voix.SetBounds(278, 20, 135, 34);
-        voix.DropDownStyle = ComboBoxStyle.DropDownList;
-        foreach (string v in Parleur.Voix(JarvisVoix.Langue)) voix.Items.Add(v);
-        voix.SelectedItem = Reglages.Voix;
-        if (voix.SelectedIndex < 0 && voix.Items.Count > 0) voix.SelectedIndex = 0;
-        radio.SetBounds(430, 20, 140, 34);
-        radio.Text = E("reg_radio");
-        radio.Checked = Reglages.Radio;
-        Bouton(ecouter, E("reg_ecouter"), 580, 14, 130, 44, Gris);
-        ecouter.Click += delegate { Appliquer(); Parleur.Dire(JarvisVoix.Oral("en_ligne")); };
+        // La voix et l'effet radio sont dans le launcher, « Configurer les voix » (Zikfreed, 11/12 : Jarvis et Cortex au même endroit).
 
         Zone(etat, 75, 55, 17, FontStyle.Regular);
         Zone(phrase, 135, 170, 17, FontStyle.Regular);
@@ -94,7 +83,7 @@ class FenetreReglage : Form
         };
         demarrer.Click += delegate { Lancer(); };
 
-        Controls.AddRange(new Control[] { nom, voix, radio, niveau, auto });
+        Controls.AddRange(new Control[] { nom, niveau, auto });
         FormClosing += delegate { ferme = true; Appliquer(); };
         Boutons();
         ActiveControl = demarrer;
@@ -128,7 +117,7 @@ class FenetreReglage : Form
 
     void Boutons()
     {
-        demarrer.Enabled = nom.Enabled = voix.Enabled = radio.Enabled = ecouter.Enabled = !enCours;
+        demarrer.Enabled = nom.Enabled = !enCours;
         demarrer.BackColor = enCours ? Gris : Bleu;
         suivant.Enabled = enCours ? !automatique && !enPause : fini;
         suivant.BackColor = !suivant.Enabled ? Gris : enCours ? Bleu : Vert;
@@ -141,8 +130,6 @@ class FenetreReglage : Form
     {
         string n = nom.Text.Trim();
         if (n != "" && n != Reglages.Nom) { Reglages.Nom = n; Reglages.Prononce = n == "Jarvis" ? JarvisVoix.T("prononce") : n; }
-        if (voix.SelectedItem != null) Reglages.Voix = (string)voix.SelectedItem;
-        Reglages.Radio = radio.Checked;
         Reglages.Sauver();
     }
 

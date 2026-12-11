@@ -1,0 +1,435 @@
+﻿# Jarvis の音声の文章（日本語）：テキスト、音声コマンド、マニュアル、読み上げ規則。フランス語から AI で翻訳しました：修正を歓迎します。ほかの言語を追加するには：フォルダー全体を言語コード（「pt」「it」など）でコピーし、Phrases.txt と Réponses.txt を翻訳してください。
+# 「=」の前の語と「/」で始まるパスはそのままにしてください。{nom} はアシスタントの名前に置き換えられます。
+
+[reglages]
+langue = ja-JP
+
+[textes]
+# アシスタントの名前が Jarvis のときに受け付ける呼び方と、音声での名前の読み方
+reveil = ジャーヴィス; ジャービス
+prononce = ジャービス
+en_ligne = {nom}、オンライン。
+dit_marche = {nom} {pause} オン。
+dit_arret = {nom} {pause} オフ。
+dit_volume = {nom}、音量 {n} パーセント。
+en_ligne_aide = マイク オン。話しかけてください：{nom}、鉱脈 / 電力状況 / 何が詰まっている / 在庫 石炭 / 停止
+hors_ligne = {nom}、オフライン。マイク オフ。
+hors_ligne_aide = マイク オフ。{nom} はもう聞いていません。
+micro_coupe = マイク オフ。
+micro_coupe_aide = マイク オフ。{nom} はもう聞いていません。
+micro_ouvert = マイク オン。
+micro_ouvert_aide = マイク オン。{nom} が聞いています。
+pas_de_reponse = ゲームに接続できません。
+sans_micro = {nom} は聞き取れません：マイクまたは音声認識が見つかりません。
+deja = {nom} はすでに起動しています。時計の近くのアイコンを右クリックし、「{nom} をセットアップ（名前、マイク）」を選んでください。
+menu_pause = 一時停止（マイク オフ）
+menu_reglage = {nom} をセットアップ（名前、マイク）...
+menu_annonces = ゲームのお知らせを読み上げる
+menu_manuel = コマンドマニュアル
+menu_manuel_auto = 起動のたびにマニュアルを開く
+menu_quitter = 終了
+manuel_titre = {nom} のコマンド
+manuel_aide = 「{nom}」と言ってから、フレーズを言います。緑色：例。フレーズをクリックすると、ほかの言い方が表示されます。
+manuel_chercher = コマンドを検索
+manuel_deplier = すべて展開
+manuel_replier = すべて折りたたむ
+manuel_petit = 文字を小さく
+manuel_grand = 文字を大きく
+manuel_langue = 言語
+manuel_autres = その他のコマンド
+
+# ゲームのお知らせ。{lieu} = 惑星または恒星、{nom} = 鉱石。| の後：場所なしの文。行を消す = 読み上げない。
+annonce_9 = 警告。{lieu} にダークフォグの地上攻撃。 | 警告。ダークフォグの地上攻撃。
+annonce_10 = 警告。{lieu} にダークフォグの宇宙攻撃。 | 警告。ダークフォグの宇宙攻撃。
+annonce_11 = ダークフォグの中継ステーションが {lieu} に向かっています。 | ダークフォグの中継ステーションが接近中。
+annonce_12 = 警告。{lieu} の惑星シールドが破られました。 | 警告。惑星シールドが破られました。
+annonce_13 = ダークフォグのファイアシードが {lieu} に接近中。 | ダークフォグのファイアシードが接近中。
+annonce_17 = {lieu} で建物が破壊されました。 | 建物が破壊されました。
+annonce_18 = ダークフォグの基地を破壊しました。
+annonce_19 = ハイブのコアを破壊しました。
+annonce_20 = {lieu} の鉱脈が枯渇しました。{nom}。 | 鉱脈が枯渇しました。{nom}。
+annonce_21 = {lieu} の原油湧出点が枯渇しました。 | 原油湧出点が枯渇しました。
+annonce_minerai = 鉱石
+
+# 飛行コパイロット。;; で区切って複数の言い方を書けます（ランダムに選択）。
+# {lieu}、{temps}、{arrets}、{recharge} は Jarvis が埋めます。
+annonce_110 = ワープ開始。{lieu} まで {temps}。 ;; ワープに入ります。目的地 {lieu}、予定 {temps}。 ;; {lieu} へワープ。予定時間：{temps}。
+annonce_111 = {lieu} へワープ開始。飛行時間 {temps}。停止予定：{arrets}。充電：合計 {recharge}。 ;; 目的地 {lieu}、飛行時間 {temps}。一度に行くにはエネルギーが足りません。停止：{arrets}、充電 {recharge}。
+annonce_112 = ワープ開始。前方に目的地なし。 ;; 目的地なしでワープ開始。
+annonce_113 = {lieu} に到着。まもなくワープを抜けます。
+annonce_114 = エネルギー切れ。まもなくワープを抜けます。
+annonce_115 = {lieu} 星系。 | 深宇宙。
+annonce_116 = 充電のため停止。{lieu} へ出発するまで {recharge}。 ;; ワープを抜けました。{lieu} へ進むには {recharge} の充電が必要です。
+annonce_117 = エネルギー十分。{lieu} へ出発できます。 ;; 充電完了。ワープ準備よし。
+annonce_118 = ワープ開始。しかし {lieu} までのエネルギーが足りず、メカを充電するものもありません。燃料を入れてください。
+annonce_122 = 注意、{lieu} が航路上にあります。進路を変えてください。 ;; 進路に危険：{lieu}。迂回してください。
+annonce_123 = 危険、{lieu}。離脱して！ ;; {lieu}、回避！
+annonce_124 = 抜けました。
+# 星系内の短い移動
+annonce_125 = 到着、{temps}。
+annonce_120 = 減速。 ;; 到着。減速。
+annonce_121 = {lieu} まで {temps}。
+annonce_130 = メカの反応炉が空です。燃料を入れてください。 ;; メカの燃料がなくなりました。補給の時間です。 ;; 反応炉が空。燃料を入れて。
+annonce_131 = メカの燃料がもうすぐなくなります。補給を忘れずに。 ;; 燃料残量わずか。全出力で残り {temps}。
+# 宇宙から来るダークフォグの攻撃部隊
+annonce_140 = 敵艦隊が {lieu} に向かっています。艦船：{vaisseaux}。到着まで {temps}。 ;; 警告。敵の攻撃部隊が {lieu} に突入中。艦船：{vaisseaux}。接触まで {temps}。
+annonce_141 = 敵艦隊、到着まで {temps}。 ;; 接触まで {temps}。 ;; 敵艦隊は {temps} 後に {lieu} に到達します。
+annonce_142 = 敵艦隊が {lieu} に到達。 ;; 接触。敵は {lieu} にいます。
+annonce_143 = 敵の攻撃部隊は {lieu} に到達しませんでした。よくやりました。 ;; {lieu} に届く前に脅威を阻止しました。
+annonce_144 = {lieu} への攻撃は終わりました。
+annonce_150 = 戦闘終了。報告。{nom}。 ;; 戦闘終了。{nom}。
+annonce_151 = 遠すぎます。もっと近づいてください、ボス。
+annonce_152 = エネルギー低下。攻撃を中止します。
+annonce_153 = 目標がもうありません。
+annonce_154 = 艦船 {vaisseaux} 隻を失いました。
+annonce_155 = {nom}
+annonce_156 = {nom}。何を攻撃しますか？
+annonce_157 = 艦隊収容完了。
+annonce_158 = 艦隊収容完了。ジャンプ！
+annonce_159 = 何を攻撃しますか？
+# ダークフォグのファイアシード：研究で見えるものだけ
+annonce_160 = ファイアシードが {lieu} に向けて出発。到着まで {temps}。
+annonce_161 = ファイアシード射程内。撃て！
+annonce_162 = 行き過ぎました。引き返してください。
+annonce_163 = ファイアシードを破壊。 ;; 破壊。 ;; あと一つ減りました。
+annonce_171 = 逃げられています。加速してください。
+annonce_174 = ファイアシードを中央に。
+annonce_173 = {temps}。長いビープ音でワープを切って。
+annonce_172 = 次のファイアシード {nom}
+annonce_164 = ファイアシードが {lieu} に定着しました。若いハイブです。
+# 掃討した惑星と星系
+annonce_165 = {lieu} の中継ステーションはもうありませんが、地上基地が {nombre} 残っています。
+annonce_166 = {lieu} は掃討完了。
+annonce_167 = 惑星にはもう何もありません。{lieu} を兵糧攻めにしています。
+annonce_168 = {lieu} 星系を完全に掃討しました。
+annonce_175 = {lieu}：あと {nombre} 破壊します。航路を設定しますか？
+annonce_176 = ここで続けます：あと {nombre} 破壊します。
+annonce_177 = 次の目標：{lieu}、レベル {nombre}。航路を設定しますか？
+# 惑星の開発：ドローンがすべて建設したとき
+annonce_178 = 生産が始まりました。
+annonce_179 = 生産が始まりました。電力なし {nombre}：{lieu}。
+# ホログラムビーコン：正しい惑星で、次にビーコンの前で（あなたのコメント付き）
+annonce_169 = ビーコン {nom}。
+annonce_170 = ビーコン {nom}。到着しました。
+annonce_180 = ステーション {nom}。
+annonce_181 = ステーション {nom}。到着しました。
+annonce_182 = {lieu} の舗装完了：ベース {nombre} 個。
+annonce_183 = 舗装を停止：{lieu}。ベース {nombre} 個を設置。
+annonce_184 = {lieu} のステーション、{objet} が半分。あと {temps}。
+annonce_185 = {lieu} のステーション、{objet} が満杯。
+annonce_186 = {lieu} のステーション、{objet} が半分。
+annonce_187 = 宇宙メッセージを探知：{lieu}、距離 {distance}。
+annonce_188 = 宇宙メッセージを発見：{lieu}。近づいて操作して。
+duree_s = 秒
+duree_min = 分
+duree_h = 時間
+# 飛行と危険：これらは重要度の低いお知らせを中断します。
+annonces_urgentes = 113; 114; 119; 120; 123; 158; 161; 162; 171; 174
+# 戦闘中、これらは戦闘終了まで待ちます（20 = 鉱脈枯渇、21 = 原油湧出点枯渇）
+annonces_secondaires = 20; 21
+annonces_gardees = 戦闘中に：
+annonces_autres = ほかに {n} 件のお知らせがあります。
+
+# 設定ウィンドウ
+reg_nom = 名前
+reg_voix = 音声
+reg_radio = 無線エフェクト
+reg_ecouter = 試聴
+reg_intro = 自己紹介しましょう
+reg_explique = フレーズが一つずつ表示されます。ビープ音を待ってから、フレーズを声に出して読んでください。自動：次々に表示されます。自動でない場合は、自分のペースで「次へ」をクリックしてください。音声は録音されません。
+reg_niveau = マイクの音量
+reg_demarrer = 開始
+reg_suivant = 次へ
+reg_auto_oui = 自動：オン
+reg_auto_non = 自動：オフ
+reg_pause = 一時停止
+reg_reprendre = 再開
+reg_en_pause = 一時停止中。ゆっくりどうぞ。
+reg_prepare = 頭の中でフレーズを読んでください...
+reg_clique = 準備ができたら「次へ」をクリックしてください。
+reg_parle = 今話してください
+reg_compris = 聞き取れました！
+reg_refaire = 聞き取れませんでした。最後にもう一度やります。
+reg_termine = 完了。
+reg_sur = /
+reg_parfait = 完璧です。すべて聞き取れました！
+reg_rates = 「やり直す」をクリックすると、聞き取れなかったフレーズだけをやり直します。
+reg_recommencer = やり直す
+reg_jouer = 完了、プレイしよう
+reg_fermer = このウィンドウを閉じてプレイできます。
+acc_configurer = {nom} をセットアップ
+reg_phrases = appel: ; filon: 鉱脈; energie: 電力状況; goulots: 何が詰まっている; menace: 脅威; recherche: 研究状況; sphere: ダイソンスフィア; objet: 在庫 石炭; objet: 在庫 プロセッサー; stop: 停止
+
+# 後にアイテム名が続くコマンド
+commandes_objets = objet; ou_produire; ou_trouver; ressource
+# アイテムのあだ名：「あなたの言い方|ゲーム内の名前」。自由に追加してください。
+surnoms_objets = 黄色いしずく|硫酸; 青いしずく|水; 緑のモーター|電磁タービン
+
+# 自動テスト
+test_objet = 石炭
+test_lieu = 地球
+test_objets = 鉄インゴット; 鋼材; 石炭; チタン鉱石; プロセッサー; 鉄鉱石; 銅鉱石; シリコン鉱石; 石; 原油; 精製油; 水素; 磁石; コイル; 銅インゴット; チタンインゴット; エンジン; モーター; ギア; ガラス; プリズム; 硫酸; グラフェン; カーボンナノチューブ; 水; プラスチック; チタンクリスタル; 有機結晶; ストレンジ物質; 電磁タービン; チタン合金; 粒子コンテナ; 強化スラスター; 蓄電器; 光子結合器; 量子チップ; チタン化ガラス; 引力レンズ; 燃焼ユニット; プレーンフィルター
+# 後にホログラムビーコンの名前が続くコマンド（名前はセーブデータから読み込み、これらに追加）
+commandes_balises = cap_balise; ou_balise; cap_balise_nom; ou_balise_nom
+noms_cap_balise = 一番近い|proche
+noms_ou_balise = 一番近い|proche
+noms_cap_balise_nom = 一番近いビーコン|proche
+noms_ou_balise_nom = 一番近いビーコン|proche
+# 一部のコマンドの後に受け付ける名前：「あなたの言い方|値」；1-60 = 1 から 60 までのすべての数。
+noms_cap_menace = 一番深刻な|pire; 一番緊急の|pire; 1-60
+noms_flotte_attaque_ruche = アルファ|alpha; ベータ|beta; ガンマ|gamma; デルタ|delta; イプシロン|epsilon; ゼータ|zeta; イータ|eta; シータ|theta; イオタ|iota; カッパ|kappa; ラムダ|lambda
+noms_flotte_noyau_ruche = アルファ|alpha; ベータ|beta; ガンマ|gamma; デルタ|delta; イプシロン|epsilon; ゼータ|zeta; イータ|eta; シータ|theta; イオタ|iota; カッパ|kappa; ラムダ|lambda
+noms_flotte_scan_ruche = アルファ|alpha; ベータ|beta; ガンマ|gamma; デルタ|delta; イプシロン|epsilon; ゼータ|zeta; イータ|eta; シータ|theta; イオタ|iota; カッパ|kappa; ラムダ|lambda
+noms_flotte_unite = A; B; C; D; E; F; G; H
+# 26 文字の読み方、A から Z まで（NTR のような恒星用）
+lettres_dites = エー; ビー; シー; ディー; イー; エフ; ジー; エイチ; アイ; ジェー; ケー; エル; エム; エヌ; オー; ピー; キュー; アール; エス; ティー; ユー; ブイ; ダブリュー; エックス; ワイ; ゼット
+noms_cap_ruche = 一番近い|proche; アルファ|alpha; ベータ|beta; ガンマ|gamma; デルタ|delta; イプシロン|epsilon; ゼータ|zeta; イータ|eta; シータ|theta; イオタ|iota; カッパ|kappa; ラムダ|lambda
+# 24 = ワープキー、8 = ジャンプ、9 = 離陸、92 = 戦闘、44 = マップ（番号：/touches コマンド）。ほかの名前はゲームから取得。
+noms_touche = ワープ|24; ワープに入る|24; ワープモード|24; ジャンプ|8; 離陸|9; 宇宙で加速|22; 戦闘モード|92; 戦闘モードに入る|92; 銀河マップ|44; 星図|44; マップ|44; 統計|38; ダイソンスフィア|46; 設計図|87
+
+test_lieux = NTR J2159-14; NTR J2159-14 II; Dyson 1; 地球; 金星; 火星; 水星; シリウス; シリウス II; シリウス III; シリウス IV; アルファ・ケンタウリ; アルファ・ケンタウリ I; ベガ; ベガ II; アルタイル; アルタイル III; ベテルギウス
+test_leurres = 約束をキャンセルしないと; ご飯を食べ始めよう; 洗濯機を回して; その鍵は何色; 艦隊はガレージにいる; 海へ休暇に行こう; テーブルを準備して; 鉄を取りに行ってくる; 今夜ご飯を食べに来る; ちょっと待って生産を見ている; 今日は寒いね; 五分で着くよ; この惑星は鉄が足りない; あそこの鉱脈を見て; もう一つ工場を建てる
+
+# キー = パス | 読み上げる行数 | ; で区切ったフレーズ
+[commandes]
+filon = /filon?max=1 | 1 | 鉱脈; この鉱脈; この鉱脈はあとどれくらい; この鉱脈はいつ枯渇する
+goulots = /goulots?max=3 | 3 | ボトルネック; 何が詰まっている; 何が問題; 何がおかしい
+energie = /energie | 1 | 電力状況; 電力網; 電力はどう
+menace = /menace | 3 | 脅威; ダークフォグ; 攻撃されている
+recherche = /recherche | 2 | 研究状況; 研究はどう
+minerais = /minerais?max=2 | 2 | 鉱石; どの鉱脈が最初に枯渇する
+sphere = /sphere | 3 | ダイソンスフィア; スフィアの状況
+evolution = /evolution?max=1 | 6 | 何が変わった; ログを読んで
+evolution_menace = /evolution?quoi=menace | 3 | 脅威の変化; 脅威の推移
+evolution_energie = /evolution?quoi=energie | 3 | 電力の変化; 電力の推移
+objet = /objet?nom= | 2 | 在庫; 在庫確認; 生産量; 数量
+ou_produire = /ou?produit= | 1 | 生産場所; 製造場所; どこで作っている
+ou_trouver = /ou?trouve= | 1 | 保管場所; どこにある; どのステーションにある
+ressource = /ressource?nom= | 1 | 惑星を探して; 惑星検索; 資源のある惑星
+prevu = /prevu | 3 | 計画と実績; 生産は足りている
+oui = /oui | 1 | はい; はいお願い; うん
+non = /non | 1 | いいえ; いいえ結構; やめておく
+mes_planetes = /mesplanetes | 1 | 私の惑星; 惑星一覧; 惑星のリスト
+ou_base = /mesplanetes?base=1 | 1 | メインの基地はどこ; 本拠地はどこ
+cap_base = /itineraire?base=1 | 1 | メインの基地へ; 本拠地へ航路; 本拠地に戻る
+graines = /graines | 1 | ファイアシードの報告; ファイアシードは見える
+cap_graine = /graines?cap=1 | 1 | ファイアシードへ航路; ファイアシードへのルート
+itineraire = /itineraire?vers= | 1 | 航路設定; ルート; 目的地; 航路
+mes_balises = /balises | 1 | 私のビーコン; ビーコン一覧; ビーコンのリスト
+cap_balise = /itineraire?balise= | 1 | ビーコンへ航路; ビーコンへのルート
+ou_balise = /balises?ou= | 1 | ビーコンの位置; ビーコンはどこ
+# 「ビーコン」と言わない場合：航路設定 弾薬
+cap_balise_nom = /itineraire?balise= | 1 | 航路設定; ルート
+ou_balise_nom = /balises?ou= | 1 | 位置確認; 場所
+balise_visee = /balises?ou=visee | 1 | 私のビーコンはどこ
+annule_itineraire = /itineraire?annule=1 | 1 | 航路をキャンセル; 航路を消して
+annuler = /annuler | 1 | キャンセル; 取り消し; 最後の命令を取り消して
+cap_menace = /itineraire?menace= | 1 | 脅威へ航路; 脅威番号; 脅威へのルート
+cap_pire = /itineraire?menace=pire | 1 | 最大の脅威へ; 最大の脅威へのルート
+defense = /defense | 1 | 惑星の防衛; 基地の防衛; 防衛状況; 防衛はどう
+cap_ruche = /itineraire?ruche= | 1 | ハイブへ航路; ハイブへのルート
+cap_dernier = /itineraire?dernier=1 | 1 | 前の惑星に戻る; 前の惑星へ航路; 前の惑星へのルート
+cap_devant = /itineraire?devant=1 | 1 | 正面へ航路; 正面へのルート
+touche = /touche?id= | 1 | キー確認; 何のキー; キーを教えて
+combat = /combat?ordre=mode | 1 | 戦闘モード; 攻撃パネル; 戦闘モードに入る
+combat_fin = /combat?ordre=quitter | 1 | 戦闘終了; 戦闘モード解除
+flotte = /combat?ordre=lancer | 1 | 艦隊発進; 艦隊を出して; 艦船を出して; 艦隊を送って
+flotte_toutes = /combat?ordre=lancer&unites=toutes | 1 | 全艦隊発進; 艦隊全部出して; 全ユニット発進; 全艦船を出して
+flotte_deux = /combat?ordre=lancer&unites=deux | 1 | 両方の艦隊発進; 両方の艦隊を出して
+flotte_spatiale = /combat?ordre=lancer&unites=spatiale | 1 | 宇宙艦隊発進; 宇宙艦隊を出して
+flotte_attaque_ruche = /combat?ordre=attaquer&ruche= | 1 | ハイブを攻撃; ハイブ攻撃; ハイブを破壊
+flotte_noyau = /combat?ordre=attaquer&cible=noyau | 1 | コアを攻撃; コアを破壊; コアを吹き飛ばせ; コアに集中
+flotte_noyau_ruche = /combat?ordre=attaquer&cible=noyau&ruche= | 1 | ハイブのコアを攻撃
+flotte_noyau_seul = /combat?ordre=attaquer&cible=noyau&lieu=espace | 1 | ハイブのコアを攻撃; ハイブのコアを破壊
+flotte_usines = /combat?ordre=attaquer&cible=usines | 1 | 工場を攻撃; 工場を破壊; 工場を吹き飛ばせ
+flotte_tourelles = /combat?ordre=attaquer&cible=tourelles | 1 | タワーを攻撃; タワーを破壊; 砲台を攻撃
+flotte_recepteurs = /combat?ordre=attaquer&cible=recepteurs | 1 | 受信機を攻撃; 受信機を破壊; 受信機を吹き飛ばせ; 電力を断て
+flotte_ponts = /combat?ordre=attaquer&cible=ponts | 1 | ブリッジを攻撃; ブリッジを破壊; ブリッジを断て
+flotte_boucliers = /combat?ordre=attaquer&cible=boucliers | 1 | シールドを攻撃; シールドを破壊
+flotte_ennemis = /combat?ordre=attaquer&cible=flotte | 1 | 敵艦隊を破壊; 敵艦隊を攻撃; 艦隊を攻撃; 艦船を攻撃; 艦隊を破壊; 敵の艦船を攻撃
+flotte_scan = /combat?ordre=scan | 1 | ハイブをスキャン; 作戦計画; ハイブの作戦計画
+flotte_scan_ruche = /combat?ordre=scan&ruche= | 1 | ハイブをスキャン; 作戦計画
+flotte_scan_sol = /combat?ordre=scan&lieu=sol | 1 | 基地をスキャン; 惑星をスキャン; 基地の作戦計画
+flotte_reserves = /combat?ordre=reserves | 1 | ハイブの備蓄; ハイブの備蓄はどれくらい
+purge = /purge | 1 | 星系を掃討; 星系の掃討; 星系を一掃
+purge_ruche = /purge?depart=ruche | 1 | ハイブから始めて; ハイブから掃討
+purge_planetes = /purge?depart=planetes | 1 | 惑星から始めて; 惑星から掃討
+purge_fin = /purge?fin=1 | 1 | 掃討を止めて; 掃討終了
+reboucher = /reboucher | 1 | 穴を埋めて; くぼみを埋めて; 穴をふさいで
+exploiter = /exploiter?voix=1 | 1 | 惑星を開発; この惑星を開発; 惑星を採掘; この惑星を採掘
+exploiter_auto = /exploiter?voix=1&auto=1 | 1 | 自動開発; 惑星を自動で開発; 惑星を自動で採掘
+ferme_eolienne = /exploiter?voix=1&eolien=1 | 1 | 風力発電所を作って; 風力発電所; 風力ファームを作って
+ferme_solaire = /exploiter?voix=1&solaire=1 | 1 | 太陽光発電所を作って; 太陽光発電所; ソーラーファームを作って
+betonner = /betonner | 1 | 惑星を舗装; 惑星全体を舗装; 全部ベースで埋めて
+betonner_fin = /betonner?fin=1 | 1 | 舗装を止めて; 舗装終了
+chantier_valider = /exploiter?voix=1&valider=1 | 1 | 建設を承認; 建設して
+chantier_annuler = /exploiter?voix=1&annuler=1 | 1 | 建設をキャンセル; 建設を取り消して
+flotte_evasion = /combat?ordre=evasion | 1 | 回避行動; 回避行動を開始
+flotte_bases = /combat?ordre=attaquer&cible=bases | 1 | 基地を攻撃; 基地を吹き飛ばせ; 基地を破壊
+flotte_relais = /combat?ordre=attaquer&cible=relais | 1 | 中継ステーションを攻撃; 中継ステーションを吹き飛ばせ; 中継ステーションを破壊
+flotte_graine = /combat?ordre=attaquer&cible=graine | 1 | ファイアシードを攻撃; ファイアシードを破壊; ファイアシードを吹き飛ばせ
+flotte_moitie = /combat?ordre=lancer&unites=moitie | 1 | 艦隊の半分を発進; ユニットの半分を発進; 艦船の半分を出して
+flotte_unite = /combat?ordre=lancer&unites= | 1 | ユニット発進; ユニットを出して
+rapport = /combat?ordre=rapport | 1 | 戦闘報告; 戦闘報告をして; 戦況報告
+flotte_pertes = /combat?ordre=pertes | 1 | 損害報告; 損害はどれくらい
+flotte_etat = /combat?ordre=etat | 1 | 艦隊の状況; 艦隊はどう
+flotte_attaque = /combat?ordre=attaquer | 1 | ハイブを攻撃; ハイブ攻撃; ハイブを吹き飛ばせ; ハイブを破壊; 艦隊をハイブへ
+flotte_proche = /combat?ordre=attaquer&cible=proche | 1 | 攻撃; 撃て
+flotte_retour = /combat?ordre=rappeler | 1 | 艦隊を呼び戻して; 艦船を呼び戻して; 艦隊集合
+flotte_rentre = /combat?ordre=rentrer | 1 | 艦隊を収容; 艦隊帰還; 艦船を収容; 艦隊を格納庫へ
+arrivee = /itineraire | 1 | いつ着く; 到着時間; 到着まであとどれくらい
+stop = | 0 | 停止; 静かに; 黙って
+# 音声の一時停止：「ジャービス、起きて」だけを待ちます。ゲームの警告は引き続き読み上げます。
+veille = | 0 | 一時停止; 寝て; 待機
+fin_veille = | 0 | 起きて; 再開; また聞いて
+manuel = | 0 | マニュアルを開いて; コマンドマニュアルを開いて; コマンドを見せて
+reglages = | 0 | 設定; 設定を開いて; 音声の設定
+
+# マニュアル（「11 Manuel.html」ページ、起動のたびに作り直されます）。
+# theme = 展開するブロック；colonne = そのブロックの列；note = 注記；<コマンド> = 説明 | 名前が必要なコマンドの例。
+[manuel]
+theme = Jarvis と話す
+note = 標準のボタン：マウスの「戻る」を押したまま = {nom} と言わずに話す；マウスの「進む」= オフ、もう一度でオン。ゲーム内で変更するには：設定、操作設定のページの一番下。
+note = オフのときも「話す」ボタンは使えます：押している間だけ聞き取ります。
+colonne = 一時停止と再開
+veille = 命令を受け付けなくなります。ゲームの警告は引き続き読み上げます。
+fin_veille = また聞き取ります。
+stop = すぐに黙ります。
+colonne = 答える・訂正する
+oui = 名前を言わずに、質問に答えます。
+non = 提案を断ります。
+annuler = 最後の命令を取り消します。情報を読み上げ中なら、黙らせます。
+colonne = ヘルプ
+manuel = このページを開きます。
+reglages = ランチャーを開きます：声、言語、AI、戦闘命令。
+touche = ゲームのキーを教えます。 | ワープ
+
+theme = 飛行と航路
+note = ファイアシードへのワープ：短いビープ音が 3 回、続いて長いビープ音。長いビープ音でワープを切ってください。
+colonne = どこかへ行く
+itineraire = ゲームのマーカーを惑星や恒星に置きます。操縦はあなたです。 | Dyson 1
+cap_devant = 真正面にあるものを狙います。
+cap_dernier = 最後に着陸した惑星への航路。まだその惑星にいるなら、その前の惑星へ。
+cap_base = メインの惑星への航路。
+colonne = 飛行中
+arrivee = 残りの飛行時間。
+annule_itineraire = マーカーを消します。
+colonne = 敵を狙う
+cap_menace = 番号で地上基地への航路。 | 8
+cap_pire = 最も脅威の高い基地またはハイブへの航路。
+cap_ruche = 文字でハイブへの航路。 | アルファ
+cap_graine = 発見したファイアシードへの航路。
+
+theme = 戦闘
+colonne = 戦闘の前
+menace = 最も脅威の高いハイブと基地。
+evolution_menace = 脅威が上がっているか下がっているか。
+graines = 向かってくるダークフォグのファイアシード。
+flotte_scan = この星系のハイブにあるものを数え、何を攻撃するか尋ねます。
+flotte_scan_ruche = 指定したハイブについて同じことをします。 | アルファ
+flotte_scan_sol = 惑星の基地にまだ残っているものを数えます。
+flotte_reserves = ハイブの物質とエネルギー。
+defense = 今いる惑星のタワー、弾薬、シールド、基地。
+combat = 戦闘モードに入ります。
+combat_fin = 戦闘モードを抜けます。
+colonne = 戦闘中：艦隊
+flotte =
+flotte_toutes = すべてのユニットを出します。
+flotte_moitie = ユニットの半分を出します。
+flotte_deux = 地上艦隊と宇宙艦隊を出します。
+flotte_spatiale = 宇宙艦隊だけを出します。
+flotte_unite = 文字でユニットを一つだけ出します。 | B
+flotte_retour = 艦隊があなたの近くに戻ります。
+flotte_rentre = 艦隊がメカに戻ります。
+flotte_evasion = 艦隊を呼び戻して収容し、最後に着陸した惑星を狙います。全員戻ったら知らせます。
+flotte_etat = 艦隊の状況。
+colonne = 戦闘中：目標
+flotte_attaque = この星系のハイブ。
+flotte_proche = 追跡中のファイアシードが射程内ならそれを、そうでなければハイブを。
+flotte_attaque_ruche = 指定したハイブ。 | アルファ
+flotte_noyau =
+flotte_noyau_ruche = 指定したハイブのコア。 | アルファ
+flotte_noyau_seul = 地上からでも。
+flotte_usines = 艦船を作っているもの。
+flotte_tourelles =
+flotte_recepteurs = ハイブに電力を送っています。
+flotte_ponts = ハイブの各部をつないでいます。
+flotte_boucliers = 地上基地のもの。
+flotte_ennemis =
+flotte_bases = 地上にあるもの。
+flotte_relais = 惑星の上空にあるもの。
+flotte_graine = 2 天文単位以内にいるとき。
+colonne = 戦闘の後
+rapport = 破壊したものと残っているもの。
+flotte_pertes = 失った艦船。
+purge = 星系全体を掃討します：どこから始めるかを伝え（まず若いハイブ、または今いる惑星）、「はい」で航路を設定し、次の目標を提案します。
+purge_ruche = ハイブから始める掃討。
+purge_planetes = 惑星から始める掃討。
+purge_fin = 目標の提案をやめます。
+reboucher = 「はい」の後、今いる惑星で破壊した基地の穴を一度に埋めます。インベントリのベースと土砂を使います。
+
+theme = 工場と惑星
+colonne = 生産
+goulots = 工場を一番遅くしているもの。
+prevu = 計画と実際の生産を比べます。
+objet = アイテムの在庫と生産。 | 鉄インゴット
+ou_produire = アイテムを作っている惑星。 | グラフェン
+ou_trouver = それを持っている一番近いステーション。 | グラフェン
+colonne = 電力と研究
+energie = 電力網の状態。
+evolution_energie = 電力が良くなっているかどうか。
+recherche = 進行中の研究。
+sphere = ダイソンスフィアの状態。
+evolution = ここ数時間で変わったこと。
+colonne = 惑星と鉱脈
+mes_planetes = あなたの惑星の一覧。
+ou_base = メインの基地の場所。
+ressource = 鉱石やガスのある惑星を探します。 | チタン鉱石
+filon = 一番近い鉱脈の残り時間。
+minerais = 最初に枯渇する鉱脈。
+exploiter = 今いる惑星を設計図の形で開発します：地熱、埋まった鉱脈を上げるためのベース（1 回目の「はい」）、大型採鉱機、ステーション、電力。2 回目の「はい」：ドローンが建設；「いいえ」：すべて撤去。
+exploiter_auto = 質問なしで惑星を開発します。「はい」を 2 回言ったのと同じ：ベース、設計図、そしてすぐにドローンが建設。
+ferme_eolienne = 「惑星を開発」と同じですが、エネルギー交換器が空の蓄電器を充電し、惑星の残りを風力タービンでできるだけ密に覆います。風の強い惑星向け。
+ferme_solaire = 「惑星を開発」と同じですが、エネルギー交換器が空の蓄電器を充電し、惑星の残りをソーラーパネルで覆い、採掘機ごとにテスラタワーを1基置きます。日照の強い惑星向け。
+betonner = 今いる惑星全体を、メカのベースツールで選んだ色と模様のベースで覆います。ほかの色のベースは無料で塗り直します。費用を伝えてから「はい」を待ちます。ベースはメカから使います。足りなければできるところまで：後でもう一度実行すると、止まったところから続けます。
+betonner_fin = 進行中の舗装を止めます。
+chantier_valider = 「はい」の 40 秒後、待機中の建設にドローンを送ります。
+chantier_annuler = 待機中の建設の設計図を消し、ドローンを解放します。
+colonne = ビーコン
+mes_balises = ホログラムビーコンの一覧。
+cap_balise = 名前でビーコンへの航路。 | A
+cap_balise_nom = 同じく、「ビーコン」と言わずに。 | 弾薬
+ou_balise = ビーコンの方向と距離。 | A
+ou_balise_nom = 同じく、「ビーコン」と言わずに。 | 弾薬
+balise_visee = 追っているビーコンの場所。
+
+# パターン（正規表現）=> 置き換え；_ = スペース
+[lecture]
+([\p{L}\d]) VIII\b => $1_8
+([\p{L}\d]) VII\b => $1_7
+([\p{L}\d]) VI\b => $1_6
+([\p{L}\d]) IV\b => $1_4
+([\p{L}\d]) V\b => $1_5
+([\p{L}\d]) III\b => $1_3
+([\p{L}\d]) II\b => $1_2
+([\p{L}\d]) I\b => $1_1
+(\w) \+ (\w) => $1プラス$2
+(\d)k(?![A-Za-z]) => $1千
+(\d)M(?![A-Za-z]) => $1百万
+(\d)G(?![A-Za-z]) => $1十億
+>100 h => 100時間以上
+(\d) h(?![A-Za-z]) => $1時間
+(\d) min(?![A-Za-z]) => $1分
+(\d[\d.,]*)/min(?![A-Za-z]) => 毎分$1
+/min(?![A-Za-z]) => 毎分
+\bréf\b => 参照
+\s*MW(?![A-Za-z]) => メガワット
+\s*GW(?![A-Za-z]) => ギガワット
+\s*TW(?![A-Za-z]) => テラワット
+\s*kW(?![A-Za-z]) => キロワット
+(\d) m(?![A-Za-z]) => $1メートル
+\s+/\s+ => 、
+(\d+)/(\d+) => $2分の$1
+\s*->\s*(\d) => から$1
+\s*->\s* => 、
+[«»()「」（）] => 、

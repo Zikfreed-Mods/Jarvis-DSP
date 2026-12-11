@@ -80,9 +80,9 @@ Write-Host "Jarvis installé dans : $dest"
 try {
     Add-Type -AssemblyName System.Speech
     $langues = @([System.Speech.Recognition.SpeechRecognitionEngine]::InstalledRecognizers() | ForEach-Object { $_.Culture.Name })
-    if (-not ($langues | Where-Object { $_ -like 'fr*' -or $_ -like 'en*' -or $_ -like 'zh*' })) {
+    if (-not ($langues | Where-Object { $_.Split('-')[0] -in 'fr', 'en', 'zh', 'de', 'es', 'ja' })) {
         Write-Host ''
-        Write-Host 'ATTENTION : Windows n''a pas de reconnaissance vocale en français, anglais ou chinois.'
+        Write-Host 'ATTENTION : Windows n''a de reconnaissance vocale dans aucune langue de Jarvis (français, anglais, chinois, allemand, espagnol, japonais).'
         Write-Host 'Paramètres Windows > Heure et langue > Langue et région > ta langue > Options > Reconnaissance vocale.'
     } elseif (-not ($langues | Where-Object { $_ -like 'fr*' })) {
         Write-Host ''

@@ -23,9 +23,9 @@ micro_ouvert = Micro ouvert.
 micro_ouvert_aide = Micro ouvert. {nom} t'écoute.
 pas_de_reponse = Je n'arrive pas à joindre le jeu.
 sans_micro = {nom} ne peut pas écouter : micro ou reconnaissance vocale introuvable.
-deja = {nom} tourne déjà. Clic droit sur son icône près de l'horloge, puis « Réglage de la voix ».
+deja = {nom} tourne déjà. Clic droit sur son icône près de l'horloge, puis « Configurer {nom} (nom, micro) ».
 menu_pause = Pause (micro coupé)
-menu_reglage = Réglage de la voix...
+menu_reglage = Configurer {nom} (nom, micro)...
 menu_annonces = Lire les annonces du jeu
 menu_manuel = Manuel des commandes
 menu_manuel_auto = Ouvrir le manuel à chaque lancement
@@ -117,6 +117,11 @@ annonce_180 = Station {nom}.
 annonce_181 = Station {nom}. On y est.
 annonce_182 = {lieu} est bétonnée : {nombre} fondations.
 annonce_183 = Bétonnage arrêté : {lieu}. {nombre} fondations posées.
+annonce_184 = Tour de {lieu} à moitié pleine de {objet}. Encore {temps}.
+annonce_185 = Tour de {lieu} pleine de {objet}.
+annonce_186 = Tour de {lieu} à moitié pleine de {objet}.
+annonce_187 = Message cosmique détecté : {lieu}, à {distance}.
+annonce_188 = Message cosmique trouvé : {lieu}. Approche-toi et interagis.
 duree_s = secondes
 duree_min = minutes
 duree_h = heures
@@ -225,7 +230,7 @@ cap_menace = /itineraire?menace= | 1 | cap sur la menace; cap vers la menace; me
 cap_pire = /itineraire?menace=pire | 1 | cap sur la menace; mets le cap sur la menace; cap vers la menace
 defense = /defense | 1 | défense de la planète; défense de la base; état des défenses; comment va la défense
 cap_ruche = /itineraire?ruche= | 1 | cap sur la ruche; mets le cap sur la ruche; itinéraire vers la ruche
-cap_dernier = /itineraire?dernier=1 | 1 | retour à la dernière planète; cap sur la dernière planète; itinéraire vers la dernière planète
+cap_dernier = /itineraire?dernier=1 | 1 | retour à la dernière planète; cap sur la dernière planète; cap vers la dernière planète; mets le cap sur la dernière planète; itinéraire vers la dernière planète; retour à la planète précédente; cap sur la planète précédente
 cap_devant = /itineraire?devant=1 | 1 | itinéraire droit devant; mets-moi un itinéraire droit devant moi; cap droit devant
 touche = /touche?id= | 1 | quelle est la touche pour; quelle touche pour; c'est quoi la touche pour; rappelle-moi la touche pour
 combat = /combat?ordre=mode | 1 | mode combat; volet d'attaque; passe en mode combat
@@ -255,6 +260,8 @@ purge_fin = /purge?fin=1 | 1 | arrête la purge; fin de la purge
 reboucher = /reboucher | 1 | rebouche les trous; bouche les trous; remplis les trous
 exploiter = /exploiter?voix=1 | 1 | exploite la planète; exploite cette planète; mets la planète en exploitation
 exploiter_auto = /exploiter?voix=1&auto=1 | 1 | exploitation automatique; exploitation auto; exploite la planète auto; exploite la planète en automatique; exploite la planète en mode automatique; exploite cette planète en automatique
+ferme_eolienne = /exploiter?voix=1&eolien=1 | 1 | fais une ferme éolienne; ferme à éoliennes; fais une ferme à éoliennes
+ferme_solaire = /exploiter?voix=1&solaire=1 | 1 | fais une ferme solaire; ferme solaire; fais une ferme à panneaux solaires
 betonner = /betonner | 1 | bétonne la planète; bétonne toute la planète; mets des fondations partout
 betonner_fin = /betonner?fin=1 | 1 | arrête le bétonnage; stoppe le bétonnage
 chantier_valider = /exploiter?voix=1&valider=1 | 1 | valide le chantier; construis le chantier
@@ -296,7 +303,7 @@ non = Refuser sa proposition.
 annuler = Défait le dernier ordre. Pendant qu'il lit une information, le fait taire.
 colonne = Aide
 manuel = Ouvre cette page.
-reglages = Ouvre la fenêtre de réglage : voix, langue, ordres de combat.
+reglages = Ouvre le launcher : voix, langue, ton IA, ordres de combat.
 touche = Rappelle une touche du clavier. | la distorsion
 
 theme = Vol et itinéraires
@@ -304,7 +311,7 @@ note = Distorsion vers une graine : trois bips courts, puis un bip long. Coupe s
 colonne = Aller quelque part
 itineraire = Pose le repère du jeu sur une planète ou une étoile. C'est toi qui pilotes. | Dyson 1
 cap_devant = Vise ce qui est droit devant toi.
-cap_dernier = Cap sur la dernière planète où tu étais posé.
+cap_dernier = Cap sur la dernière planète où tu étais posé ; si tu y es encore, celle d'avant.
 cap_base = Cap sur ta planète principale.
 colonne = Pendant le vol
 arrivee = Temps de vol restant.
@@ -384,6 +391,8 @@ filon = Temps restant du filon le plus proche de toi.
 minerais = Filons qui seront vides en premier.
 exploiter = Exploite la planète où tu es, en fantômes : géothermie, fondations pour faire ressortir les filons enterrés (1er « oui »), grandes foreuses, stations, courant. 2e « oui » : les drones construisent ; « non » : tout est retiré.
 exploiter_auto = Exploite la planète sans questions, comme si tu disais deux fois « oui » : fondations, fantômes, puis les drones construisent tout de suite.
+ferme_eolienne = Comme « exploite la planète », mais les échangeurs chargent les accumulateurs vides, et des éoliennes couvrent tout le reste de la planète, au plus serré. Pour une planète venteuse.
+ferme_solaire = Comme « exploite la planète », mais les échangeurs chargent les accumulateurs vides, et des panneaux solaires couvrent tout le reste de la planète, avec une tour de Tesla par foreuse. Pour une planète très ensoleillée.
 betonner = Fondations sur toute la planète où tu es, de la couleur et du motif choisis dans l'outil de fondations du mécha. Les fondations d'une autre couleur sont repeintes, gratuitement. Dit le coût, puis attend « oui ». Fondations prises dans le mécha. S'il en manque, fait ce qu'il peut : relance plus tard, il reprend la suite.
 betonner_fin = Arrête le bétonnage en cours.
 chantier_valider = Lance les drones sur le chantier en attente, après les 40 s du « oui ».

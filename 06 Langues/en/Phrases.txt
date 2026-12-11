@@ -21,9 +21,9 @@ micro_ouvert = Microphone on.
 micro_ouvert_aide = Microphone on. {nom} is listening.
 pas_de_reponse = I can't reach the game.
 sans_micro = {nom} can't listen: no microphone or speech recognition found.
-deja = {nom} is already running. Right-click its icon near the clock, then "Voice setup".
+deja = {nom} is already running. Right-click its icon near the clock, then "Set up {nom} (name, microphone)".
 menu_pause = Pause (microphone off)
-menu_reglage = Voice setup...
+menu_reglage = Set up {nom} (name, microphone)...
 menu_annonces = Read the game's announcements
 menu_manuel = Command manual
 menu_manuel_auto = Open the manual at every launch
@@ -115,6 +115,11 @@ annonce_180 = Station {nom}.
 annonce_181 = Station {nom}. We are there.
 annonce_182 = {lieu} is paved: {nombre} foundations.
 annonce_183 = Paving stopped: {lieu}. {nombre} foundations laid.
+annonce_184 = {lieu} station half full of {objet}. {temps} to go.
+annonce_185 = {lieu} station full of {objet}.
+annonce_186 = {lieu} station half full of {objet}.
+annonce_187 = Cosmic message detected: {lieu}, {distance} away.
+annonce_188 = Cosmic message found: {lieu}. Get close and interact.
 duree_s = seconds
 duree_min = minutes
 duree_h = hours
@@ -223,7 +228,7 @@ cap_menace = /itineraire?menace= | 1 | set course for threat; set course for thr
 cap_pire = /itineraire?menace=pire | 1 | set course for the threat; route to the threat
 defense = /defense | 1 | planet defense; base defense; defense status; how are the defenses
 cap_ruche = /itineraire?ruche= | 1 | set course for hive; route to hive
-cap_dernier = /itineraire?dernier=1 | 1 | back to the last planet; set course for the last planet; route to the last planet
+cap_dernier = /itineraire?dernier=1 | 1 | back to the last planet; set course for the last planet; route to the last planet; back to the previous planet; set course for the previous planet
 cap_devant = /itineraire?devant=1 | 1 | route straight ahead; set course straight ahead
 touche = /touche?id= | 1 | what is the key for; which key is for; remind me of the key for
 combat = /combat?ordre=mode | 1 | combat mode; attack panel; enter combat mode
@@ -253,6 +258,8 @@ purge_fin = /purge?fin=1 | 1 | stop the purge; end the purge
 reboucher = /reboucher | 1 | fill the holes; fill the pits; plug the holes
 exploiter = /exploiter?voix=1 | 1 | exploit the planet; exploit this planet; mine the planet; mine this planet
 exploiter_auto = /exploiter?voix=1&auto=1 | 1 | automatic exploitation; auto exploitation; exploit the planet auto; exploit the planet automatically; mine the planet automatically
+ferme_eolienne = /exploiter?voix=1&eolien=1 | 1 | build a wind farm; wind farm; make a wind farm
+ferme_solaire = /exploiter?voix=1&solaire=1 | 1 | build a solar farm; solar farm; make a solar farm
 betonner = /betonner | 1 | pave the planet; pave the whole planet; foundations everywhere
 betonner_fin = /betonner?fin=1 | 1 | stop paving; stop the paving
 chantier_valider = /exploiter?voix=1&valider=1 | 1 | approve the construction; build the construction
@@ -294,7 +301,7 @@ non = Refuse its suggestion.
 annuler = Undoes the last order. While it is reading information, makes it go quiet.
 colonne = Help
 manuel = Opens this page.
-reglages = Opens the setup window: voice, language, combat orders.
+reglages = Opens the launcher: voices, language, your AI, combat orders.
 touche = Reminds you of a game key. | warp
 
 theme = Flight and routes
@@ -302,7 +309,7 @@ note = Warping to a seed: three short beeps, then a long one. Cut the warp on th
 colonne = Going somewhere
 itineraire = Puts the game's marker on a planet or a star. You do the flying. | Dyson 1
 cap_devant = Targets what is straight ahead.
-cap_dernier = Course to the last planet you landed on.
+cap_dernier = Course to the last planet you landed on; if you are still on it, the one before.
 cap_base = Course to your main planet.
 colonne = During the flight
 arrivee = Remaining flight time.
@@ -382,6 +389,8 @@ filon = Time left for the vein nearest to you.
 minerais = The veins that will be empty first.
 exploiter = Exploits the planet you are on, as ghosts: geothermal, foundations to bring buried veins back up (1st "yes"), advanced mining machines, stations, power. 2nd "yes": the drones build; "no": everything is removed.
 exploiter_auto = Exploits the planet without questions, as if you said "yes" twice: foundations, ghosts, then the drones build right away.
+ferme_eolienne = Like "exploit the planet", but the exchangers charge empty accumulators, and wind turbines cover the rest of the planet, as tightly as possible. For a windy planet.
+ferme_solaire = Like "exploit the planet", but the exchangers charge empty accumulators, and solar panels cover the rest of the planet, with one Tesla tower per miner. For a very sunny planet.
 betonner = Foundations over the whole planet you are on, in the color and pattern selected in the mecha's foundation tool. Foundations of another color are repainted, for free. Says the cost, then waits for "yes". Foundations taken from the mecha. If there are not enough, does what it can: run it again later and it picks up where it stopped.
 betonner_fin = Stops the paving in progress.
 chantier_valider = Sends the drones to the waiting construction, after the 40 s of the "yes".

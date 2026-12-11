@@ -15,7 +15,7 @@ Double-click it: the launcher installs everything else and starts the game with 
   The only exception, when you click it: the launcher goes online to install or update (GitHub, Thunderstore).
 - **It never flies the mecha.** It reads your game. It acts only on your order (set the destination marker, combat orders, fill the planet with foundations…), after your "yes".
 - **No cheating**: it only tells you what your research shows you. When something is hidden, it tells you which research is missing.
-- Languages: English, French, Chinese. Jarvis answers in the language chosen for its voice.
+- Languages: English, French, Chinese, German, Spanish, Japanese. Jarvis answers in the language chosen for its voice. German, Spanish and Japanese were translated with AI and not yet tried with a real voice: corrections welcome.
 
 Works with Dyson Sphere Program **0.10.35**, on Windows 10 or 11.
 
@@ -111,9 +111,9 @@ Open an *Issue* with:
 
 ## Add or fix a language
 
-Each language has its folder in [`06 Langues`](06%20Langues): `fr`, `en`, `zh`. Inside, three text files:
+Each language has its folder in [`06 Langues`](06%20Langues): `fr`, `en`, `zh`, `de`, `es`, `ja`. Inside, three text files:
 `Phrases.txt` (what the voice says and understands, the manual), `Réponses.txt` (the mod's answers: each French line `fr:` is followed by its translation)
-and `Launcher.txt` (the launcher). For a new language, copy the `fr` folder under the language code (`de`, `pt`…) and translate the files.
+and `Launcher.txt` (the launcher). For a new language, copy the `fr` folder under the language code (`pt`, `it`…) and translate the files.
 
 ## With an AI (optional)
 
@@ -121,8 +121,8 @@ While you play, the mod also answers in text on `http://127.0.0.1:8770/` (your P
 If you use [Claude Code](https://claude.com/claude-code) with your own account, it can read your game and help you:
 "look at my game, what should I improve?". Nothing is sent until you ask Claude.
 
-**Jarvis Cortex** (optional, work in progress) is a second mod for an AI connected to your game: blueprints, planet sheets, ghosts the drones build after your "yes".
-It needs Jarvis: choose "Jarvis + Cortex" in the launcher's **Update** window. Without an AI it does nothing.
+**Jarvis Cortex** (optional, work in progress) is a second mod for an AI connected to your game: it reads your planets, research and mecha, and places ghosts the drones build after your "yes".
+It needs Jarvis: choose "Jarvis + Cortex" in the launcher's **Update** window. Without an AI it does nothing. It can also read the mod's errors (`/erreurs`: no screenshot needed) and what the voice misunderstands, day by day (`/voix`). Cortex manual, in 8 languages: [`Cortex`](Cortex) folder (also in the package). It can also empty a planet to rebuild it (`/raser`, after your two "yes") and show the cosmic messages (`/espace`). Careful: Cortex reads the whole game, a bit like an admin; some commands can spoil your discoveries, so your AI only uses them if you ask. To connect it: with the game running, click **Set up Cortex** (orange button) in the launcher, then **Copy the connection prompt**, and paste it into the AI you already use. No AI on this PC yet? **Install and connect** opens one in the right folder with "Hello".
 
 <details>
 <summary>For an AI agent installing Jarvis for someone</summary>
@@ -133,7 +133,7 @@ It needs Jarvis: choose "Jarvis + Cortex" in the launcher's **Update** window. W
 3. Download the latest `Jarvis_Voice_DSP-<version>.zip` (`gh release download --repo Zikfreed-Mods/Jarvis-DSP --pattern "*.zip"`) and unzip it into an empty folder.
 4. Install: `powershell -NoProfile -ExecutionPolicy Bypass -File "Installer Jarvis.ps1" -Profil "<profile path>" -SansPause`.
 5. Speech recognition: `Add-Type -AssemblyName System.Speech; [System.Speech.Recognition.SpeechRecognitionEngine]::InstalledRecognizers() | % { $_.Culture.Name }`
-   must list `en-US`, `fr-FR` or `zh-CN`. Otherwise explain how to add it (Windows setting, see step 1 of the install).
+   must list `en-US`, `fr-FR`, `zh-CN`, `de-DE`, `es-ES` or `ja-JP`. Otherwise explain how to add it (Windows setting, see step 1 of the install).
 6. Once the game runs with the profile: `BepInEx\LogOutput.log` contains `Jarvis écoute sur http://127.0.0.1:8770/` and `curl -s http://127.0.0.1:8770/resume` answers.
 7. Never call `/combat`, `/oui`, `/graines?cap=1` or `/fantomes?valider=1` without an explicit order from the person: they act on their game.
    To follow the paving, use `/betonner?etat=1` (without `etat=1`, the command asks "Shall I pave?").

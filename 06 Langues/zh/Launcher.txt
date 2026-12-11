@@ -6,9 +6,51 @@
 langue = zh-CN
 
 [textes]
+cortex = 配置 Cortex（你的 AI）
+cortex_titre = 配置 Cortex
+cortex_absent = 未安装 Cortex：请在“安装 / 更新”中选择“Jarvis + Cortex”，把你的 AI 接入游戏。
+cortex_absent_r2modman = Cortex 尚未上架 Thunderstore：请用 GitHub 版启动器（Jarvis.Launcher.exe）安装，选择“Jarvis + Cortex”。
+cortex_ia = 你的 AI：
+cortex_etat_mod = 已安装 Cortex {version}
+cortex_etat_dossier = AI 文件夹已就绪（Documents\Dyson Sphere Program\Jarvis IA）
+cortex_etat_dossier_non = AI 文件夹尚未创建：先用“开始游戏”启动一次游戏
+cortex_etat_ia = 此电脑已安装 {ia}
+cortex_etat_ia_non = 未安装 {ia}：“安装并连接”会打开它的安装页面
+cortex_etat_jeu = 游戏正在运行
+cortex_etat_jeu_non = 游戏未运行：点击“开始游戏”，然后回到这里
+cortex_attente = 已打开一个窗口。第一次请同意信任该文件夹，然后留意游戏里的声音……
+cortex_branche = Cortex 已连接 ✓
+cortex_bonjour = 你好
+cortex_autre = 此电脑上装了别的 AI？在 AI 文件夹中打开它，并对它说：
+cortex_phrase = 接入我的 Dyson Sphere Program 游戏：（用 curl）读取 http://127.0.0.1:8770/guide，并照它说的做。
+cortex_copier = 复制
+cortex_copie = 已复制 ✓
+cortex_web = 浏览器里的聊天（claude.ai、chatgpt.com……）无法连接你的游戏：需要安装在此电脑上的 AI。
+cortex_debutant_bouton = 安装并连接
+cortex_debutant = 此电脑上还没有 AI？
+cortex_permission = 你的 AI 可能会请求读取游戏的权限（127.0.0.1:8770，在你的电脑上）：回答“是”，并且不再询问。
+cortex_attente_coller = 已复制这句话。把它粘贴到你的 AI 里（Ctrl+V），发送，然后留意游戏里的声音……
+cortex_copier_phrase = 复制接入语句
+cortex_coller = 已经在用 AI（Claude 应用、VS Code、ChatGPT Codex……）？复制这句话，粘贴到与 AI 的对话中并发送。游戏运行时，它会回答“Cortex 已上线”。
+voix_plus_aide = Windows 每种语言只有 2 到 3 个声音。要添加更多：Windows 设置 > 时间和语言 > 语音 > 添加语音。更自然的声音会在以后的版本中加入。
+voix_plus_titre = 更多声音
+voix_regle = 两者绝不用同一个声音：如果 {nom} 选了 Cortex 的声音，Cortex 会回到“自动”。
+voix_exemple_jarvis = {nom}，已上线。需要我做什么？
+voix_radio = 无线电效果
+voix_titre = 配置声音
+voix_bouton = 配置声音
+cortex_nom = 它的名字：
+cortex_voix_auto = 自动（与 Jarvis 不同的声音）
+cortex_ecouter = 试听
+cortex_plus_voix = + 声音
+cortex_exemple = Cortex 已上线。我正在查看你的游戏。
+cortex_ia_autre = 其他 AI……
+cortex_autre_nom = AI 名称：
+cortex_autre_commande = 命令：
+cortex_autre_aide = 仅适用于在命令窗口中工作的 AI（不是网站）。例如 Google Gemini：名称“Gemini”，命令“gemini”。它会在 AI 文件夹中打开并收到“你好”。如果不知道填什么，请在列表中选择 Claude、ChatGPT 或 Qwen。
 titre = {nom} — 启动器
 jouer = 开始游戏
-configurer = 设置 {nom}（语音、麦克风）
+configurer = 设置 {nom}（名字、麦克风）
 parametres = 选项
 installer = 安装 {nom}
 mettre_a_jour = 更新
@@ -81,8 +123,73 @@ ok = 确定
 2. 在版本页面（下方按钮）下载“Jarvis_Voice_DSP-<版本>.zip”（不是“Source code”），解压（右键 > 全部解压缩），然后双击“Installer Jarvis.cmd”。
 3. 在 r2modman 中用“Start modded”启动游戏。
 
+使用 JARVIS
+1. 只需一次：“设置 Jarvis”（名字和麦克风测试）以及“配置声音”（它的声音，可试听）。
+2. 用“开始游戏”启动游戏：语音会一起启动，并说“Jarvis，已上线”。
+3. 在游戏中先说它的名字再说请求：“Jarvis，电力”、“Jarvis，威胁”、“Jarvis，什么卡住了”。也可以按住“说话”键（游戏选项的按键页面），不用说名字直接说。
+4. “Jarvis，打开手册”会显示所有命令。“Jarvis，设置”会重新打开这个启动器。
+5. 凡是会改变你游戏的事，它都会先问：回答“Jarvis，是”或“Jarvis，不”。
+
 杀毒软件
 启动器和语音程序没有签名（签名很贵）。Windows 可能显示“Windows 已保护你的电脑”：点击“更多信息”，然后点击“仍要运行”。如果某个文件消失了，请查看杀毒软件的隔离区。
 
 哪些内容会离开你的电脑
 游戏时什么都不会：语音识别使用 Windows 自带的离线功能。只有“安装”、“更新”和“检查”会联网（Jarvis 用 GitHub，BepInEx 用 Thunderstore）。Jarvis 从不驾驶机甲。
+
+[mode_emploi_r2modman]
+需要什么
+• Windows 10 或 11、Steam 上的 Dyson Sphere Program，以及一个麦克风。
+• 你的语言的 Windows 语音识别：Windows 设置 > 时间和语言 > 语言和区域 > 你的语言 > 选项 > 语音识别。
+
+安装和更新
+Jarvis 和你的其他模组一样，通过 r2modman 安装和更新。本启动器用于设置：语言（窗口上方）、名字和麦克风（“设置 Jarvis”）、声音（“配置声音”）、你的 AI（“配置 Cortex”）以及“选项”。
+
+开始游戏
+• 在 r2modman 中：“Start modded”。
+• 或者在这里：“开始游戏”会用此配置文件启动游戏，无需打开 r2modman。第一次时，启动器会在游戏文件夹中放两个小文件（winhttp.dll 和 doorstop_config.ini），r2modman 也是这样做的。从 Steam 启动时，游戏仍然不带模组。
+• 在“选项”中：“在桌面创建快捷方式”。
+
+游戏中
+说“Jarvis，设置”或在游戏选项的 Jarvis 选项卡中可再次打开此启动器。
+
+使用 JARVIS
+1. 只需一次：“设置 Jarvis”（名字和麦克风测试）以及“配置声音”（它的声音，可试听）。
+2. 用“开始游戏”启动游戏：语音会一起启动，并说“Jarvis，已上线”。
+3. 在游戏中先说它的名字再说请求：“Jarvis，电力”、“Jarvis，威胁”、“Jarvis，什么卡住了”。也可以按住“说话”键（游戏选项的按键页面），不用说名字直接说。
+4. “Jarvis，打开手册”会显示所有命令。“Jarvis，设置”会重新打开这个启动器。
+5. 凡是会改变你游戏的事，它都会先问：回答“Jarvis，是”或“Jarvis，不”。
+
+杀毒软件
+启动器和语音程序没有签名（签名很贵）。Windows 可能显示“Windows 已保护你的电脑”：点击“更多信息”，然后点击“仍要运行”。如果某个文件消失了，请查看杀毒软件的隔离区。
+
+哪些内容会离开你的电脑
+什么都不会：语音识别使用 Windows 自带的离线功能，本启动器从不联网。Jarvis 从不驾驶机甲。
+
+[mode_emploi_cortex]
+JARVIS CORTEX 是什么
+一个可选的第二个模组，把 AI（Claude、ChatGPT、Qwen……）接入你的游戏：它读取你的行星、研究和机甲，并能放置让无人机建造的虚影。它需要 Jarvis。没有 AI 时它没有用处。
+
+安装
+• 用 GitHub 版启动器：“安装 / 更新”，然后选择“Jarvis + Cortex”。
+• Cortex 还没有上架 Thunderstore：使用 r2modman 的话，请下载 GitHub 版启动器（下方“版本页面”按钮）。
+• 你还需要在此电脑上安装一个 AI：Claude 应用（Code 标签页）、VS Code、Claude Code、ChatGPT Codex、Qwen Code……浏览器里的聊天无法连接你的游戏。
+
+连接
+1. 用“开始游戏”启动一次游戏：Cortex 会创建 AI 文件夹（Documents\Dyson Sphere Program\Jarvis IA）。
+2. 游戏运行时，打开“配置 Cortex”（橙色按钮），点击“复制接入语句”。
+3. 把它粘贴到与 AI 的对话中（Ctrl+V）并发送。如果 AI 请求读取游戏的权限（127.0.0.1:8770，在你的电脑上），回答“是”，并且不再询问：它只是读取。
+4. 游戏会说“Cortex 已上线”，窗口显示“Cortex 已连接”。开始新对话时，请重新粘贴这句话。
+
+此电脑上还没有 AI？
+1. 在“配置 Cortex”底部：从列表中选择一个 AI（Claude Code、ChatGPT Codex、Qwen Code 或“其他 AI……”），然后点击“安装并连接”。如果它还没安装，会打开它的安装页面：安装后再点一次。
+2. 游戏运行时，会在 AI 文件夹中打开一个命令窗口并向它问好。Claude Code 接着会用英文提问：
+• 信任文件夹：选择“1. Yes, I trust this folder”并按回车。它提到的 2 项权限就是读取游戏的两条命令（127.0.0.1:8770），没有别的。
+• 如果要求登录（或你输入 /login）：选择“1. Claude account with subscription”（你的 Claude 订阅），不要选 Console（“Anthropic Console”，按用量计费）。浏览器只会打开一次。
+3. 游戏会说“Cortex 已上线”，窗口显示“Cortex 已连接”。
+
+使用
+在 AI 的窗口里和它说话：“为什么我的地基没送到？”、“钛矿场建在哪里？”、“把行星铺满地基”。凡是会改变你游戏的事，它都会在游戏里提问，由你回答“Jarvis，是”。它的声音在“配置声音”里设置。
+
+哪些内容会离开你的电脑
+启动游戏时什么都不会发送。你和 AI 说话时，你的问题和它从游戏中读到的内容会经过它的服务（Anthropic、OpenAI、阿里巴巴……），使用你的账号。注意：Cortex 能读取整个游戏，有点像管理员；某些命令可能破坏你的探索乐趣，只有你要求时 AI 才会使用。
+

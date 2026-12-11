@@ -47,4 +47,7 @@ New-Item -ItemType Directory -Force $dest | Out-Null
 Copy-Item (Join-Path $source 'JarvisCortex.dll') $dest -Force
 Unblock-File (Join-Path $dest 'JarvisCortex.dll') -ErrorAction SilentlyContinue
 foreach ($f in @('manifest.json', 'icon.png', 'README.md')) { if (Test-Path (Join-Path $PSScriptRoot $f)) { Copy-Item (Join-Path $PSScriptRoot $f) $dest -Force } }
+# Le manuel de Cortex (une page par langue) : à côté de la dll, pour le joueur et pour son IA.
+$manuel = Join-Path $PSScriptRoot 'Manuel'
+if (Test-Path $manuel) { Copy-Item $manuel $dest -Recurse -Force }
 Fin "Jarvis Cortex installé dans : $dest`nLance le jeu depuis r2modman avec « Start modded »."

@@ -465,18 +465,25 @@ namespace JarvisDSP
         }
 
         // ---------- Dernière planète, retour de la flotte et évasion ----------
-        static int dernierePlanete;
+        static int dernierePlanete, planetePrecedente;
         static GameData dernierePour;
         static int evasion;          // 0 rien ; 1 la flotte revient vers le mécha ; 2 elle rentre, le joueur attend pour sauter ; 3 elle rentre, sans saut prévu
         static int evasionSecondes;
         static GameData evasionPour;
 
-        // Dernière planète où le joueur a posé le pied ; sinon la plus proche où il a une usine.
+        // Dernière planète où le joueur a posé le pied ; s'il est encore dessus, celle d'avant (Zikfreed, 9/12 :
+        // « retour vers la dernière planète » depuis une planète = celle d'avant). Sinon la plus proche où il a une usine.
         static int DernierePlanete()
         {
-            if (dernierePour == GameMain.data && dernierePlanete > 0) return dernierePlanete;
-            VectorLF3 pos = GameMain.mainPlayer.uPosition;
-            return Usines("").Where(f => f.entityCount > 0).OrderBy(f => (f.planet.uPosition - pos).magnitude).Select(f => f.planet.astroId).FirstOrDefault();
+            Player j = GameMain.mainPlayer;
+            int ici = !j.sailing && GameMain.localPlanet != null ? GameMain.localPlanet.astroId : 0;
+            if (dernierePour == GameMain.data)
+            {
+                if (dernierePlanete > 0 && dernierePlanete != ici) return dernierePlanete;
+                if (planetePrecedente > 0 && planetePrecedente != ici) return planetePrecedente;
+            }
+            VectorLF3 pos = j.uPosition;
+            return Usines("").Where(f => f.entityCount > 0 && f.planet.astroId != ici).OrderBy(f => (f.planet.uPosition - pos).magnitude).Select(f => f.planet.astroId).FirstOrDefault();
         }
 
         static int FlottesDehors(out double distance)
@@ -524,7 +531,11 @@ namespace JarvisDSP
         public static void SuivreRetour(Action<int, string, string> dire)
         {
             Player j = GameMain.mainPlayer;
-            if (!j.sailing && GameMain.localPlanet != null) { dernierePlanete = GameMain.localPlanet.astroId; dernierePour = GameMain.data; }
+            if (!j.sailing && GameMain.localPlanet != null && (dernierePour != GameMain.data || dernierePlanete != GameMain.localPlanet.astroId))
+            {
+                planetePrecedente = dernierePour == GameMain.data ? dernierePlanete : 0;
+                dernierePlanete = GameMain.localPlanet.astroId; dernierePour = GameMain.data;
+            }
             if (evasion == 0) return;
             if (evasionPour != GameMain.data || !j.isAlive || ++evasionSecondes > 120) { evasion = 0; return; }
             double d;

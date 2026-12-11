@@ -131,7 +131,7 @@ Retour au cap précédent, {0} ||| Back to the previous course, {0} ||| 回到�
 Aucun itinéraire en cours ||| No route in progress ||| 当前没有航线
 Cap sur {0} ||| Heading for {0} ||| 前往 {0}
 Rien à annuler ||| Nothing to undo ||| 没有可以撤销的
-Les ordres de combat sont désactivés (fenêtre de réglage de la voix) ||| Combat orders are turned off (voice settings window) ||| 战斗指令已关闭（语音设置窗口）
+Les ordres de combat sont désactivés (launcher, Paramètres) ||| Combat orders are turned off (launcher, Settings) ||| 战斗指令已关闭（启动器，选项）
 Le mécha est détruit ||| The mecha is destroyed ||| 机甲已被摧毁
 Impossible en distorsion ||| Not possible while warping ||| 曲速中无法执行
 Ferme d'abord la fenêtre ouverte ||| Close the open window first ||| 先关闭打开的窗口
@@ -443,3 +443,83 @@ Les drones sont lancés. ||| The drones are on their way. ||| 无人机已出发
 Voir ||| View ||| 查看
 Changer ces touches (Commandes clavier, tout en bas) ||| Change these keys (Keyboard controls, at the very bottom) ||| 更改这些按键（键盘设置，最下方）
 Seulement quand ce minerai n'est plus exploité sur la planète ||| Only when this ore is no longer mined on the planet ||| 仅当该矿物在本行星上不再被开采时
+Rien à démonter sur {0}. ||| Nothing to dismantle on {0}. ||| {0} 上没有可拆除的东西。
+{0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations gardées. ||| {0}: {1} buildings to dismantle, including {2} ghosts; {3} stations kept. ||| {0}：要拆除 {1} 座建筑，其中 {2} 个蓝图虚影；保留 {3} 座物流站。
+Tout va dans ton inventaire ; ce qui ne rentre pas est perdu. Je rase ? ||| Everything goes into your inventory; what doesn't fit is lost. Shall I clear it? ||| 所有东西都放进你的背包；放不下的会丢失。要清空吗？
+Tu as quitté la planète. Rien n'est démonté. ||| You left the planet. Nothing was dismantled. ||| 你已离开行星。什么都没有拆除。
+{0} bâtiments démontés sur {1}. ||| {0} buildings dismantled on {1}. ||| 已在 {1} 上拆除 {0} 座建筑。
+{0} n'ont pas pu l'être. ||| {0} could not be. ||| {0} 座无法拆除。
+Tout va dans ton inventaire ; ce qui ne rentre pas va dans des entrepôts à côté de toi. Je rase ? ||| Everything goes into your inventory; what doesn't fit goes into storage boxes next to you. Shall I clear it? ||| 所有东西都放进你的背包；放不下的放进你旁边的储物仓。要清空吗？
+Ce qui ne rentrait pas dans ton inventaire est dans {0} entrepôts à côté de toi. ||| What didn't fit in your inventory is in {0} storage boxes next to you. ||| 背包放不下的东西在你旁边的 {0} 个储物仓里。
+Il manque des entrepôts : {0} objets restent au sol. ||| Not enough storage boxes: {0} items stay on the ground. ||| 储物仓不够：{0} 个物品留在地上。
+{0} panneaux solaires ||| {0} solar panels ||| {0} 块太阳能板
+{0} éoliennes ||| {0} wind turbines ||| {0} 台风力涡轮机
+Les blocs sont déjà peints. ||| The blocks are already painted. ||| 这些区块已经涂好了。
+Tu as quitté la planète. Rien n'est peint. ||| You left the planet. Nothing was painted. ||| 你已离开这颗行星。没有涂色。
+Blocs peints : la production en rouge, les fondations en jaune. ||| Blocks painted: production in red, foundations in yellow. ||| 区块已涂色：生产区为红色，地基区为黄色。
+{0} blocs de production, dont {1} pour les fondations. Je les peins en rouge, les fondations en jaune ? ||| {0} production blocks, {1} of them for foundations. Shall I paint them red, and the foundations yellow? ||| {0} 个生产区块，其中 {1} 个生产地基。要把它们涂成红色，地基区涂成黄色吗？
+À l'arrêt, Jarvis se tait (plus aucune annonce) ||| When off, Jarvis stays silent (no announcements) ||| 暂停时 Jarvis 保持安静（不再播报）
+Muet à l'arrêt (la touche « parler » marche toujours) ||| Silent when off (the “talk” key still works) ||| 暂停时静音（“说话”键仍然有效）
+Muet à l'arrêt ||| Silent when off ||| 暂停时静音
+Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). Dans tous les cas, maintenir la touche « parler » le fait écouter tout de suite, sans dire son nom, même à l'arrêt. ||| Jarvis has two states: on, he listens when you say his name; off (“off” key or “pause”), he stops listening. Checked: when off, he also stays silent (no announcements or beeps). Either way, holding the “talk” key makes him listen right away, without saying his name, even when off. ||| Jarvis 有两种状态：开启时，说出他的名字他就会听；暂停时（“停止”键或“暂停”），他不再听。勾选后：暂停时他也保持安静（不再播报，也没有提示音）。无论哪种情况，按住“说话”键都能让他立刻听，无需说他的名字，即使在暂停时。
+Touche « parler » à l'arrêt ||| “Talk” key when off ||| 暂停时“说话”键有效
+Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). La case suivante : à l'arrêt, maintenir la touche « parler » le fait quand même écouter, sans dire son nom. ||| Jarvis has two states: on, he listens when you say his name; off (“off” key or “pause”), he stops listening. Checked: when off, he also stays silent (no announcements or beeps). Next box: when off, holding the “talk” key still makes him listen, without saying his name. ||| Jarvis 有两种状态：开启时，说出他的名字他就会听；暂停时（“停止”键或“暂停”），他不再听。勾选后：暂停时他也保持安静（不再播报，也没有提示音）。下一个选项：暂停时，按住“说话”键仍能让他听，无需说他的名字。
+Quand Jarvis est à l'arrêt : ||| When Jarvis is off: ||| Jarvis 暂停时：
+– se taire (plus aucune annonce) ||| – stay silent (no announcements) ||| – 保持安静（不再播报）
+– écouter la touche « parler » ||| – listen to the “talk” key ||| – 响应“说话”键
+Jarvis à l'arrêt ||| Jarvis off ||| Jarvis 暂停
+Sûr ? Tout sera démonté sur {0}, sauf les stations logistiques et le pod de départ. Pas de retour en arrière. Je rase vraiment ? ||| Sure? Everything on {0} will be dismantled, except the logistics stations and the starting pod. There is no undo. Shall I really raze it? ||| 确定吗？{0} 上的所有建筑都会被拆除，物流运输站和初始舱除外。无法撤销。真的要拆光吗？
+Journal de BepInEx introuvable : {0} ||| BepInEx log not found: {0} ||| 找不到 BepInEx 日志：{0}
+{0} erreurs depuis le lancement du jeu, dont {1} qui citent Jarvis. ||| {0} errors since the game started, {1} of them mention Jarvis. ||| 游戏启动以来有 {0} 个错误，其中 {1} 个提到 Jarvis。
+Les {0} plus récentes (la dernière en haut) : ||| The {0} most recent (latest at the top): ||| 最近的 {0} 个（最新的在最上面）：
+Pas encore d'historique de la voix ({0}). ||| No voice history yet ({0}). ||| 还没有语音记录（{0}）。
+Par jour : phrases comprises, score moyen, sous le seuil. ||| Per day: sentences understood, average score, below the threshold. ||| 每天：听懂的句子、平均分、低于阈值的数量。
+seuil {0} ||| threshold {0} ||| 阈值 {0}
+Commandes les moins bien comprises (score moyen, nombre) : ||| Least understood commands (average score, count): ||| 最难听懂的命令（平均分、次数）：
+Phrases sous le seuil (les 30 dernières) : ||| Sentences below the threshold (last 30): ||| 低于阈值的句子（最近 30 条）：
+Mesure : {0} cases couvertes ({1} de plus qu'au départ), {2} fondations parties de ton stock. ||| Measure: {0} cells covered ({1} more than at the start), {2} foundations taken from your stock. ||| 实测：{0} 格已覆盖（比开始时多 {1} 格），你的库存中用掉了 {2} 个地基。
+Rien à lire pour l'instant. ||| Nothing to read yet. ||| 暂时没有可读取的内容。
+Messages cosmiques : {0} dans la galaxie, {1} détectés, {2} trouvés. ||| Cosmic messages: {0} in the galaxy, {1} detected, {2} found. ||| 宇宙讯息：星系中共 {0} 个，已探测 {1} 个，已发现 {2} 个。
+Communicateur de la Nuée des ombres : près de {0}, à {1}. ||| Dark Fog communicator: near {0}, {1} away. ||| 黑雾通讯器：在 {0} 附近，距离 {1}。
+Autres objets de l'espace (doodads) : {0}. ||| Other space objects (doodads): {0}. ||| 其他太空物体（doodads）：{0}。
+Attention : {0} % de la planète est sous l'eau. Le béton la comble, sauf l'eau près de tes {1} pompes à eau, que je garde. ||| Careful: {0}% of the planet is under water. The concrete fills it, except the water near your {1} water pumps, which I keep. ||| 注意：行星有 {0}% 在水下。地基会填平它，但保留你 {1} 台抽水站附近的水。
+Attention : {0} % de la planète est sous l'eau. Le béton va la combler. ||| Careful: {0}% of the planet is under water. The concrete will fill it. ||| 注意：行星有 {0}% 在水下。地基会把它填平。
+dans le vide, à {0} de {1} ||| in empty space, {0} from {1} ||| 在虚空中，距 {1} {0}
+Message n° {0} ||| Message no. {0} ||| 第 {0} 号讯息
+Le repère est désactivé dans les réglages. ||| The marker is turned off in the settings. ||| 标记已在设置中关闭。
+Ce message n'est pas encore détecté. ||| This one is not detected yet. ||| 这个还没有被探测到。
+Communicateur de la Nuée des ombres ||| Dark Fog communicator ||| 黑雾通讯器
+Repère posé sur {0} : {1}, à {2}. C'est toi qui voles. ||| Marker set on {0}: {1}, {2} away. You fly. ||| 已在 {0} 上设置标记：{1}，距离 {2}。由你来飞。
+donne {0}, délai {1} ||| gives {0}, wait {1} ||| 给予 {0}，冷却 {1}
+Par sorte d'objet : récoltés, en attente du délai, rien à prendre. ||| Per kind of object: collected, waiting for the cooldown, nothing to take. ||| 按物体种类：已收集、冷却中、无可收集。
+{0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations et entrepôts non vides gardés. ||| {0}: {1} buildings to dismantle, {2} of them ghosts; {3} stations and non-empty storages kept. ||| {0}：要拆除 {1} 个建筑，其中 {2} 个虚影；保留 {3} 个物流站和非空仓库。
+Je m'arrête : plus de place dans ton inventaire ni dans tes entrepôts. {0} bâtiments restent. ||| I stop: no more room in your inventory or your storages. {0} buildings remain. ||| 我停下了：你的背包和仓库都没有空间了。还剩 {0} 个建筑。
+Pas encore de démontage depuis le lancement du jeu. ||| No dismantling since the game started. ||| 游戏启动以来还没有拆除过。
+Au sol sur {0} : {1} objets, {2} sortes. ||| On the ground on {0}: {1} items, {2} kinds. ||| {0} 地面上：{1} 个物品，{2} 种。
+Entrepôts sur {0} : {1}, {2} cases libres sur {3}. ||| Storages on {0}: {1}, {2} free slots out of {3}. ||| {0} 上的仓库：{1} 个，{3} 格中空 {2} 格。
+{0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations, entrepôts et réservoirs non vides gardés. ||| {0}: {1} buildings to dismantle, {2} of them ghosts; {3} stations, non-empty storages and tanks kept. ||| {0}：要拆除 {1} 个建筑，其中 {2} 个虚影；保留 {3} 个物流站、非空仓库和储液罐。
+Les fluides sont dans {0} réservoirs. ||| The fluids are in {0} tanks. ||| 流体在 {0} 个储液罐里。
+Puis j'évacue : ce qui est rangé autour de toi et demandé par une station va dans des stations temporaires. J'évacue ? ||| Then I evacuate: what is stored around you and demanded by a station goes into temporary stations. Shall I evacuate? ||| 然后撤离：你周围存放的、被物流站需求的物品，放进临时物流站。要撤离吗？
+Rien à évacuer : aucun objet rangé autour de toi n'est demandé par une station. ||| Nothing to evacuate: no item stored around you is demanded by a station. ||| 没有可撤离的：你周围存放的物品都没有物流站需求。
+Évacuation : {0} stations temporaires, {1} objets de {2} sortes demandés ailleurs ; {3} entrepôts et réservoirs vidés démontés. ||| Evacuation: {0} temporary stations, {1} items of {2} kinds demanded elsewhere; {3} emptied storages and tanks dismantled. ||| 撤离：{0} 个临时物流站，{2} 种共 {1} 个被其他地方需求的物品；拆除了 {3} 个清空的仓库和储液罐。
+Il manque des stations interstellaires dans ton inventaire pour tout évacuer. ||| You need more interstellar stations in your inventory to evacuate everything. ||| 你的背包里星际物流站不够，无法全部撤离。
+Temporaire ||| Temporary ||| 临时
+Puis j'évacue : ce qui est rangé sur la planète et demandé par une station va dans des stations temporaires. J'évacue ? ||| Then I evacuate: what is stored on the planet and demanded by a station goes into temporary stations. Shall I evacuate? ||| 然后撤离：星球上存放的、被物流站需求的物品，放进临时物流站。要撤离吗？
+{0} objets ajoutés aux stations de la planète qui en avaient déjà. ||| {0} items added to the planet stations that already held them. ||| {0} 个物品补进了星球上已有该物品的物流站。
+Rien à évacuer : aucun objet rangé sur la planète n'est demandé par une station. ||| Nothing to evacuate: no item stored on the planet is demanded by a station. ||| 没有可撤离的：星球上存放的物品都没有物流站需求。
+Tes stations temporaires sont encore pleines à {0} % : attends que les vaisseaux les vident avant de relancer. ||| Your temporary stations are still {0} % full: wait for the vessels to empty them before running it again. ||| 你的临时物流站还有 {0}% 满：等运输船清空后再重新执行。
+Puis j'évacue : les ressources rangées sur la planète partent dans des stations temporaires, les demandées d'abord. J'évacue ? ||| Then I evacuate: the resources stored on the planet go into temporary stations, demanded ones first. Shall I evacuate? ||| 然后撤离：星球上存放的资源放进临时物流站，有需求的优先。要撤离吗？
+Rien à évacuer : plus de ressources rangées sur la planète. ||| Nothing to evacuate: no more resources stored on the planet. ||| 没有可撤离的：星球上已没有存放的资源。
+Évacuation : {0} stations temporaires, {1} objets de {2} sortes, dont {3} demandées ailleurs ; {4} entrepôts et réservoirs vidés démontés. ||| Evacuation: {0} temporary stations, {1} items of {2} kinds, {3} of them demanded elsewhere; {4} emptied storages and tanks dismantled. ||| 撤离：{0} 个临时物流站，{2} 种共 {1} 个物品，其中 {3} 种其他地方有需求；拆除了 {4} 个清空的仓库和储液罐。
+Rien à bétonner sur {0} : il ne reste que l'eau que je garde près de tes {1} pompes à eau. ||| Nothing to pave on {0}: only the water I keep next to your {1} water pumps is left. ||| {0} 上没有需要铺设的了：只剩我在你的 {1} 个抽水站旁保留的水。
+{0} est bétonnée à {1} %. ||| {0} is {1} % paved. ||| {0} 已铺设 {1}%。
+Zone de production en jaune, le reste en rouge. ||| Production area in yellow, the rest in red. ||| 生产区为黄色，其余为红色。
+Tes fondations (stations, coffres de la planète et mécha) suffisent pour tout finir. ||| Your foundations (stations, planet chests and mecha) are enough to finish everything. ||| 你的地基（物流站、星球上的箱子和机甲）足够全部完成。
+Avec tes fondations (stations, coffres de la planète et mécha), je peux faire environ {0} % de ce qu'il reste. ||| With your foundations (stations, planet chests and mecha), I can do about {0} % of what is left. ||| 用你的地基（物流站、星球上的箱子和机甲），我能完成剩余部分的约 {0}%。
+Ça prendra environ {0} % de ton sable. ||| It will take about {0} % of your sand. ||| 这将用掉你约 {0}% 的沙土。
+Il te manque du sable : tu en as environ {0} % de ce qu'il faut. ||| You are short of sand: you have about {0} % of what is needed. ||| 你的沙土不够：只有所需的约 {0}%。
+Je repeins aussi les fondations d'une autre couleur (gratuit). ||| I also repaint the foundations of another colour (free). ||| 我也会重新涂色其他颜色的地基（免费）。
+Je garde un lac autour de tes {0} pompes à eau. ||| I keep a lake around your {0} water pumps. ||| 我会在你的 {0} 个抽水站周围保留一片湖。
+Aucune pompe à eau : je comble toute l'eau. ||| No water pump: I fill in all the water. ||| 没有抽水站：我会填满所有的水。
+(Détail : {0} cases à poser, {1} à repeindre, {2} fondations disponibles.) ||| (Detail: {0} cells to lay, {1} to repaint, {2} foundations available.) ||| （明细：{0} 格待铺设，{1} 格待重新涂色，可用地基 {2} 个。）
+Cortex en ligne. ||| Cortex online. ||| Cortex 已上线。

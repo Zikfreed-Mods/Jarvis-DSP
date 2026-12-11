@@ -47,9 +47,10 @@ namespace JarvisDSP
             b.itemRequired = 1; // les drones vont le chercher dans l'inventaire du mécha
             // PAS de b.ruinId : pour le jeu, c'est une ruine à EFFACER quand le fantôme est bâti ou retiré
             // (PlanetFactory.RemovePrebuildWithComponents) : le trou disparaissait sous la centrale (essai du 6/12).
-            if (ruine > 0 && it.prefabDesc.geothermal)
+            if (it.prefabDesc.geothermal)
             {
-                // Le jeu lit le trou dans parameters[0] d'un fantôme de centrale géothermique (sinon erreur rouge de UIRemoveBasePitButton).
+                // Le jeu lit le trou dans parameters[0] de TOUT fantôme de centrale géothermique, 0 = pas de trou
+                // (sinon erreur rouge de UIRemoveBasePitButton près d'un trou : Gamma Pegasi I, 9/12, centrales sur la lave).
                 b.InitParametersArray(1);
                 b.parameters[0] = ruine;
                 b.paramCount = 1;
@@ -644,6 +645,8 @@ namespace JarvisDSP
                 }
                 return "VALIDÉ : drones rendus, " + n + " fantôme(s) à construire.";
             }
+            // Outil de développement, TOLÉRÉ (Zikfreed, 9/12 : pas de verrou, « on ne le vend pas ») : le /guide de Cortex dit de ne pas le proposer.
+            if (Arg(a, "batir") == "1") return BatirTout();
             if (Arg(a, "annuler") == "1") return Annuler("ANNULÉ");
             if (Arg(a, "tous") == "1") return TousLesFantomes();
             PlanetFactory f = Usine();
@@ -653,6 +656,35 @@ namespace JarvisDSP
             foreach (Fantome x in fantomes)
                 b.Append("- ").Append(NomObjet(x.Objet)).Append(" n°").Append(x.Id).Append(" en ").Append(Position(x.Pos)).Append(Present(f, x) ? "" : " : plus là (construit ou retiré)").Append('\n');
             return b.Append("Le joueur dit « oui » : /fantomes?valider=1 ; « non » : /fantomes?annuler=1.").ToString();
+        }
+
+        // Construction « magique », OUTIL DE DÉVELOPPEMENT (Zikfreed, 9/12 : « on gagne du temps » pendant les essais) : tous les fantômes de la planète
+        // où l'on est (déjà validés, ceux du joueur aussi), payés avec l'inventaire du mécha ; ce qui manque reste aux drones.
+        static string BatirTout()
+        {
+            PlanetData p = GameMain.localPlanet;
+            PlanetFactory f = p == null ? null : p.factory;
+            if (f == null) return "Pas sur une planète.";
+            if (EnAttente()) return "Chantier en attente : d'abord /fantomes?valider=1.";
+            Player moi = GameMain.mainPlayer;
+            int faits = 0;
+            Dictionary<int, int> manque = new Dictionary<int, int>();
+            int fin = f.prebuildCursor;
+            for (int i = 1; i < fin; i++)
+            {
+                if (f.prebuildPool[i].id != i) continue;
+                int objet = f.prebuildPool[i].protoId;
+                if (f.prebuildPool[i].itemRequired > 0)
+                {
+                    int inc, pris = moi.package.TakeItem(objet, 1, out inc);
+                    if (pris < 1) { int m; manque.TryGetValue(objet, out m); manque[objet] = m + 1; continue; }
+                }
+                f.BuildFinally(moi, i, true, true);
+                faits++;
+            }
+            StringBuilder b = new StringBuilder("BÂTI TOUT DE SUITE sur " + p.displayName + " : " + faits + " bâtiment(s)");
+            if (manque.Count > 0) b.Append(" ; restent aux drones (objet manquant) : ").Append(string.Join(", ", manque.Select(k => k.Value + " " + NomObjet(k.Key)).ToArray()));
+            return b.Append('.').ToString();
         }
 
         // Tous les fantômes de la planète où l'on est (ceux du joueur aussi) : objet, place, angle, distances entre stations, tapis.
@@ -841,11 +873,31 @@ namespace JarvisDSP
             return b.Length > 0 ? b.ToString() : null;
         }
 
+        // Fantômes de centrales géothermiques posés sans parameters (avant le 9/12) : le jeu plante (UIRemoveBasePitButton).
+        // Réparés une fois par partie chargée : parameters[0] = 0 (pas de trou).
+        static void ReparerGeothermie()
+        {
+            foreach (PlanetFactory f in GameMain.data.factories)
+            {
+                if (f == null) continue;
+                for (int i = 1; i < f.prebuildCursor; i++)
+                {
+                    if (f.prebuildPool[i].id != i) continue;
+                    PrefabDesc d = PlanetFactory.PrefabDescByModelIndex[f.prebuildPool[i].modelIndex];
+                    if (d == null || !d.geothermal || (f.prebuildPool[i].parameters != null && f.prebuildPool[i].parameters.Length > 0)) continue;
+                    f.prebuildPool[i].InitParametersArray(1);
+                    f.prebuildPool[i].parameters[0] = 0;
+                    f.prebuildPool[i].paramCount = 1;
+                }
+            }
+        }
+
         internal static string Suivre()
         {
             if (!JarvisDSP.JarvisApi.EnPartie()) return null;
             if (ReferenceEquals(GameMain.data, partieVue)) { SuivreFin(); return ReglerStations(); }
             partieVue = GameMain.data;
+            ReparerGeothermie();
             enConstruction = new List<Fantome>();
             // Une autre partie était en attente dans ce même lancement : on la laisse dans le fichier (elle sera annulée à son chargement).
             mecha = -1;

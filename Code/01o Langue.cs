@@ -22,7 +22,15 @@ namespace JarvisDSP
             get
             {
                 if (langue != "") return langue;
-                try { return Localization.isZHCN ? "zh" : Localization.isFRFR ? "fr" : Localization.Loaded ? "en" : "fr"; }
+                try
+                {
+                    if (Localization.isZHCN) return "zh";
+                    if (Localization.isFRFR) return "fr";
+                    if (Localization.isDEDE) return "de";
+                    if (Localization.isESES) return "es";
+                    if (Localization.isJAJA) return "ja";
+                    return Localization.Loaded ? "en" : "fr";
+                }
                 catch { return "fr"; }
             }
         }
@@ -45,7 +53,7 @@ namespace JarvisDSP
             if (l == traductionsDe) return;
             traductionsDe = l;
             traductions = new Dictionary<string, string>();
-            try { affichage = l == "fr" ? CultureInfo.GetCultureInfo("fr-FR") : l == "zh" ? CultureInfo.GetCultureInfo("zh-CN") : CultureInfo.GetCultureInfo("en-US"); }
+            try { affichage = CultureInfo.GetCultureInfo(l == "fr" ? "fr-FR" : l == "zh" ? "zh-CN" : l == "de" ? "de-DE" : l == "es" ? "es-ES" : l == "ja" ? "ja-JP" : "en-US"); }
             catch { affichage = CultureInfo.InvariantCulture; }
             string f = Path.Combine(Path.Combine(DossierLangues(), l), "Réponses.txt");
             if (l == "fr" || !File.Exists(f)) return;
@@ -61,7 +69,7 @@ namespace JarvisDSP
             }
         }
 
-        // Culture des nombres : « 1,5 » en français, « 1.5 » en anglais et en chinois.
+        // Culture des nombres : « 1,5 » en français, allemand et espagnol, « 1.5 » en anglais, chinois et japonais.
         static CultureInfo Affichage { get { ChargerTraductions(); return affichage; } }
 
         // Les espaces au début et à la fin (« , à {0} ») restent ceux du code : le fichier ne garde que le milieu.

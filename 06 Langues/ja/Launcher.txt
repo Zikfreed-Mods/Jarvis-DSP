@@ -1,0 +1,195 @@
+# ランチャー（Jarvis Launcher.exe）の文章、日本語。フランス語から AI で翻訳しました：修正を歓迎します。
+# このファイルはランチャーの中に組み込まれます（ランチャーは小さいまま）。音声と MOD の文章（Phrases.txt、Réponses.txt）はインストール時に入ります。
+# {nom} = アシスタントの名前、{version}、{profil}、{langue}、{erreur} = 値。
+
+[reglages]
+langue = ja-JP
+
+[textes]
+cortex = Cortex の設定（あなたの AI）
+cortex_titre = Cortex の設定
+cortex_absent = Cortex がインストールされていません：「インストール / 更新」で「Jarvis + Cortex」を選ぶと、AI をゲームにつなげます。
+cortex_absent_r2modman = Cortex はまだ Thunderstore にありません：GitHub 版ランチャー（Jarvis.Launcher.exe）で「Jarvis + Cortex」を選んでインストールしてください。
+cortex_ia = あなたの AI：
+cortex_etat_mod = Cortex {version} インストール済み
+cortex_etat_dossier = AI フォルダーの準備完了（Documents\Dyson Sphere Program\Jarvis IA）
+cortex_etat_dossier_non = AI フォルダーがまだありません：「プレイ」で一度ゲームを起動してください
+cortex_etat_ia = {ia} はこの PC にインストールされています
+cortex_etat_ia_non = {ia} はインストールされていません：「インストールして接続」でインストールページが開きます
+cortex_etat_jeu = ゲーム起動中
+cortex_etat_jeu_non = ゲームが閉じています：「プレイ」を押してから、ここに戻ってください
+cortex_attente = ウィンドウが開きました。初回はフォルダーを信頼することに同意し、ゲームの音声を聞いてください…
+cortex_branche = Cortex 接続済み ✓
+cortex_bonjour = こんにちは
+cortex_autre = この PC に別の AI がありますか？ AI フォルダーで開いて、こう伝えてください：
+cortex_phrase = 私の Dyson Sphere Program のゲームに接続して：http://127.0.0.1:8770/guide を（curl で）読み、その指示に従ってください。
+cortex_copier = コピー
+cortex_copie = コピー済み ✓
+cortex_web = ブラウザーのチャット（claude.ai、chatgpt.com など）はゲームに届きません：この PC にインストールした AI が必要です。
+cortex_debutant_bouton = インストールして接続
+cortex_debutant = この PC にまだ AI がありませんか？
+cortex_permission = AI がゲームの読み取り（127.0.0.1:8770、あなたの PC 上）の許可を求めることがあります：「はい」と答え、今後は確認しないようにしてください。
+cortex_attente_coller = 文をコピーしました。AI に貼り付けて（Ctrl+V）送信し、ゲームの音声を聞いてください…
+cortex_copier_phrase = 接続用の文をコピー
+cortex_coller = すでに AI（Claude アプリ、VS Code、ChatGPT Codex など）を使っていますか？ この文をコピーし、AI との会話に貼り付けて送信してください。ゲームが起動していれば「Cortex オンライン」と応答します。
+voix_plus_aide = Windows には 1 つの言語に 2〜3 個の音声しかありません。追加するには：Windows の設定 > 時刻と言語 > 音声認識 > 音声の追加。より自然な音声は今後のバージョンで追加予定です。
+voix_plus_titre = 音声を増やす
+voix_regle = 2 つに同じ声は使いません：{nom} が Cortex の声を選ぶと、Cortex は「自動」に戻ります。
+voix_exemple_jarvis = {nom}、オンライン。何をしましょうか？
+voix_radio = 無線エフェクト
+voix_titre = 音声の設定
+voix_bouton = 音声の設定
+cortex_nom = 名前：
+cortex_voix_auto = 自動（Jarvis とは別の声）
+cortex_ecouter = 試聴
+cortex_plus_voix = + 音声
+cortex_exemple = Cortex オンライン。あなたのゲームを見ています。
+cortex_ia_autre = その他の AI…
+cortex_autre_nom = AI の名前：
+cortex_autre_commande = コマンド：
+cortex_autre_aide = コマンドウィンドウで動く AI 専用です（Web サイトは不可）。例：Google Gemini なら、名前「Gemini」、コマンド「gemini」。AI フォルダーで「こんにちは」とともに開かれます。何を入れればよいか分からない場合は、リストから Claude、ChatGPT、Qwen を選んでください。
+titre = {nom} — ランチャー
+jouer = プレイ
+configurer = {nom} をセットアップ（名前、マイク）
+parametres = 設定
+installer = {nom} をインストール
+mettre_a_jour = 更新
+mode_emploi = 使い方
+version = ランチャー {version}
+installe = {nom} {version} インストール済み（プロファイル「{profil}」）
+pas_installe = {nom} はまだインストールされていません。
+maj_dispo = 新しいバージョンがあります：{version}。
+langue_absente = Windows に {langue} の音声認識がありません。追加するまで {nom} はこの言語であなたの声を聞き取れません。Windows の設定（時刻と言語 > 言語と地域 > あなたの言語 > 言語のオプション > 音声認識）で追加してください。
+jeu_deja = ゲームはすでに起動しています。
+jeu_introuvable = Steam ライブラリに Dyson Sphere Program が見つかりません。
+steam_introuvable = この PC に Steam が見つかりません。
+jouer_pas_installe = まず {nom} をインストールしてください。
+fichiers_jeu = MOD を読み込むため、r2modman と同じように、ゲームのフォルダーに小さなファイルを 2 つ置きます（winhttp.dll と doorstop_config.ini）。Steam から起動した場合、ゲームは MOD なしのままです。よろしいですか？
+jeu_lance = {nom} 付きでゲームを起動しています...
+voix_absente = {nom} の音声がインストールされていません。まず「インストール」をクリックしてください。
+par_combat = 音声による戦闘命令
+par_accueil = ゲーム起動時にランチャーを開く（「プレイ」で起動した場合を除く）
+par_reprendre = 起動時に前回のゲームを再開する（10 秒後）
+par_manuel = 起動のたびにコマンドマニュアルを開く
+par_casque = ヘッドセットでプレイする（ビープ音を待たずに「はい」/「いいえ」）
+par_casque_aide = ヘッドセットなら、{nom} は質問している間にあなたの「はい」や「いいえ」を聞き取れます：ビープ音を待つ必要はありません。ヘッドセットがない場合はチェックしないでください：マイクが {nom} の声を拾い、自分自身に答えてしまうことがあります。
+par_direct = デスクトップのショートカットでゲームを直接起動（Shift：このウィンドウを開く）
+par_raccourci = デスクトップにショートカットを作成
+par_raccourci_fait = デスクトップに「Jarvis DSP」のショートカットを作成しました。
+par_maj = 更新
+par_maj_lancement = このウィンドウを開くときに更新を確認する（GitHub に問い合わせ）
+ins_profil = MOD プロファイル
+ins_nouveau = （新規、インストール時に作成）
+ins_jarvis = {nom} のみ
+ins_cortex = {nom} + Cortex（ゲームにつなぐ AI 用、任意）
+ins_verifier = 更新を確認
+ins_verif_en_cours = GitHub を確認中...
+ins_a_jour = 最新バージョンです：{version}。
+ins_nouvelle = 新しいバージョン：{version}。
+ins_page = GitHub のリリースページ
+ins_limite = GitHub はアカウントなしの問い合わせを制限しています（インターネットアドレスごとに 1 時間 60 回）：1 時間後にもう一度お試しください。
+ins_erreur = 応答なし：{erreur}
+ins_installer = インストール
+ins_mettre_a_jour = 更新
+ins_reinstaller = 再インストール
+ins_telecharge = ダウンロード中...
+ins_bepinex = プロファイル「Jarvis」を作成中：BepInEx（MOD ローダー）をダウンロードしています...
+ins_cortex_absent = このバージョンに Cortex は含まれていません：リリースページからダウンロードしてください。
+ins_jeu_ouvert = ゲームが起動中です：ゲームを閉じたときにインストールします。
+ins_ferme = インストールのためランチャーは数秒間閉じ、その後また開きます。
+ins_antivirus = ウイルス対策ソフトが警戒するかもしれません：このプログラムはファイルをダウンロードし、MOD のファイルを置き換えます。署名がないため（署名は高価です）、これは正常です。ファイルが消えた場合は、ウイルス対策ソフトの検疫を確認してください。
+ins_fini = インストール完了：{nom} {version}。
+ins_rate = インストールが完了しませんでした。詳細を開きます（「Mise à jour.log」）。
+aide_r2modman = r2modman をダウンロード
+aide_versions = リリースページ
+ok = OK
+
+[mode_emploi]
+必要なもの
+• Windows 10 または 11、Steam 版 Dyson Sphere Program、マイク。
+• あなたの言語の Windows 音声認識：Windows の設定 > 時刻と言語 > 言語と地域 > あなたの言語 > 言語のオプション > 音声認識。
+
+インストール
+1. ウィンドウ上部で言語を選びます。
+2. 「Jarvis をインストール」をクリックします。MOD プロファイルがまだない場合、ランチャーが作成します（「Jarvis」）：ゲームの MOD ローダーである BepInEx を Thunderstore からダウンロードします。
+3. 「プレイ」をクリックします。Jarvis 付きでゲームが起動します。初回は、r2modman と同じように、ランチャーがゲームのフォルダーに小さなファイルを 2 つ置きます（winhttp.dll と doorstop_config.ini）：これがないと MOD は読み込まれません。Steam から起動した場合、ゲームは MOD なしのままです。
+4. 設定で「デスクトップにショートカットを作成」。「ゲームを直接起動する」にチェックすると、このウィンドウを飛ばせます。
+
+更新
+「更新」は最新バージョンを取得してインストールします。設定でチェックを入れない限り、自動では何も確認しません。
+
+自動インストールがうまくいかない場合
+1. r2modman をインストールします（下のボタン）。r2modman で Dyson Sphere Program を選び、プロファイルを作成し、xiaoye97 の「BepInExPack」をインストールします（Online タブ）。
+2. リリースページ（下のボタン）で「Jarvis_Voice_DSP-<バージョン>.zip」をダウンロードし（「Source code」ではありません）、展開して（右クリック > すべて展開）、「Installer Jarvis.cmd」をダブルクリックします。
+3. r2modman の「Start modded」でゲームを起動します。
+
+JARVIS を使う
+1. 最初に一度：「Jarvis をセットアップ」（名前とマイクのテスト）と「音声の設定」（声、試聴つき）。
+2. 「プレイ」でゲームを起動：音声も一緒に起動し、「Jarvis、オンライン」と言います。
+3. ゲーム中は名前のあとに用件を言います：「Jarvis、電力」「Jarvis、脅威」「Jarvis、何が詰まってる」。または「話す」キー（ゲームのオプション、キー設定ページ）を押したまま、名前を言わずに話します。
+4. 「Jarvis、マニュアルを開いて」で全コマンドを表示。「Jarvis、設定」でこのランチャーをまた開きます。
+5. ゲームを変えることはすべて先に確認します：「Jarvis、はい」か「Jarvis、いいえ」と答えます。
+
+ウイルス対策
+ランチャーと音声には署名がありません（署名は高価です）。Windows に「Windows によって PC が保護されました」と表示されることがあります：「詳細情報」をクリックし、「実行」をクリックしてください。ファイルが消えた場合は、ウイルス対策ソフトの検疫を確認してください。
+
+PC の外に出るもの
+プレイ中は何もありません：音声認識は Windows のもので、オフラインです。インターネットにつながるのは「インストール」「更新」「確認」だけです（Jarvis は GitHub、BepInEx は Thunderstore）。Jarvis がメカを操縦することはありません。
+
+[mode_emploi_r2modman]
+必要なもの
+• Windows 10 または 11、Steam 版 Dyson Sphere Program、マイク。
+• あなたの言語の Windows 音声認識：Windows の設定 > 時刻と言語 > 言語と地域 > あなたの言語 > 言語のオプション > 音声認識。
+
+インストールと更新
+Jarvis はほかの MOD と同じく r2modman でインストール・更新します。このランチャーは設定用です：言語（上部）、名前とマイク（「Jarvis をセットアップ」）、声（「音声の設定」）、AI（「Cortex の設定」）、「設定」。
+
+プレイ
+• r2modman で「Start modded」。
+• またはここで：「プレイ」で r2modman を開かずにこのプロファイルでゲームを起動します。初回は、r2modman と同じように、ランチャーがゲームのフォルダーに小さなファイルを 2 つ置きます（winhttp.dll と doorstop_config.ini）。Steam から起動した場合、ゲームは MOD なしのままです。
+• 設定で「デスクトップにショートカットを作成」。
+
+ゲーム中
+「ジャーヴィス、設定」またはゲームのオプションの Jarvis タブで、このランチャーをもう一度開けます。
+
+JARVIS を使う
+1. 最初に一度：「Jarvis をセットアップ」（名前とマイクのテスト）と「音声の設定」（声、試聴つき）。
+2. 「プレイ」でゲームを起動：音声も一緒に起動し、「Jarvis、オンライン」と言います。
+3. ゲーム中は名前のあとに用件を言います：「Jarvis、電力」「Jarvis、脅威」「Jarvis、何が詰まってる」。または「話す」キー（ゲームのオプション、キー設定ページ）を押したまま、名前を言わずに話します。
+4. 「Jarvis、マニュアルを開いて」で全コマンドを表示。「Jarvis、設定」でこのランチャーをまた開きます。
+5. ゲームを変えることはすべて先に確認します：「Jarvis、はい」か「Jarvis、いいえ」と答えます。
+
+ウイルス対策
+ランチャーと音声には署名がありません（署名は高価です）。Windows に「Windows によって PC が保護されました」と表示されることがあります：「詳細情報」をクリックし、「実行」をクリックしてください。ファイルが消えた場合は、ウイルス対策ソフトの検疫を確認してください。
+
+PC の外に出るもの
+何もありません：音声認識は Windows のもので、オフラインです。このランチャーはインターネットにつながりません。Jarvis がメカを操縦することはありません。
+
+[mode_emploi_cortex]
+JARVIS CORTEX とは
+AI（Claude、ChatGPT、Qwen など）をゲームにつなぐ、任意の 2 つ目の MOD です。惑星、研究、メカを読み取り、ドローンが建てるゴーストを置くこともできます。Jarvis が必要です。AI がなければ何もしません。
+
+インストール
+• GitHub 版ランチャーで：「インストール / 更新」、そして「Jarvis + Cortex」。
+• Cortex はまだ Thunderstore にありません：r2modman を使う場合は、GitHub 版ランチャーを入手してください（下の「リリースページ」ボタン）。
+• この PC にインストールした AI も必要です：Claude アプリ（Code タブ）、VS Code、Claude Code、ChatGPT Codex、Qwen Code など。ブラウザーのチャットはゲームに届きません。
+
+接続
+1. 「プレイ」で一度ゲームを起動：Cortex が AI のフォルダー（Documents\Dyson Sphere Program\Jarvis IA）を作ります。
+2. ゲーム起動中に「Cortex の設定」（オレンジのボタン）を開き、「接続用の文をコピー」をクリック。
+3. AI との会話に貼り付けて（Ctrl+V）送信します。ゲームの読み取り（127.0.0.1:8770、あなたの PC 上）の許可を求められたら、「はい」と答え、今後は確認しないようにしてください：読み取るだけです。
+4. ゲームが「Cortex オンライン」と言い、ウィンドウに「Cortex 接続済み」と表示されます。新しい会話では、もう一度文を貼り付けてください。
+
+この PC にまだ AI がありませんか？
+1. 「Cortex の設定」の下で：リストから AI（Claude Code、ChatGPT Codex、Qwen Code、または「その他の AI…」）を選び、「インストールして接続」をクリック。インストールされていなければインストールページが開きます：インストールしてから、もう一度クリックしてください。
+2. ゲーム起動中なら、AI のフォルダーでコマンドウィンドウが開き、AI にあいさつします。続いて Claude Code が英語で質問します：
+• フォルダーの信頼：「1. Yes, I trust this folder」を選んで Enter。表示される 2 つの許可は、ゲームを読む 2 つのコマンド（127.0.0.1:8770）だけです。
+• ログインを求められたら（または /login と入力したら）：「1. Claude account with subscription」（Claude のサブスクリプション）を選び、Console（「Anthropic Console」、従量課金）は選ばないでください。ブラウザーが一度開きます。
+3. ゲームが「Cortex オンライン」と言い、ウィンドウに「Cortex 接続済み」と表示されます。
+
+使う
+AI のウィンドウで話しかけます：「なぜ基礎が届かないの？」「チタン農場はどこに建てる？」「惑星を基礎で覆って」。ゲームを変えることは、ゲーム内で質問が出て、あなたが「Jarvis、はい」と答えます。声は「音声の設定」で選べます。
+
+PC の外に出るもの
+ゲーム起動時には何も送られません。AI に話しかけると、質問と AI がゲームから読んだ内容が、あなたのアカウントで AI のサービス（Anthropic、OpenAI、Alibaba など）を通ります。注意：Cortex は管理者のようにゲーム全体を読みます。発見の楽しみを損なうコマンドもあるので、AI はあなたが頼んだときだけ使います。
+

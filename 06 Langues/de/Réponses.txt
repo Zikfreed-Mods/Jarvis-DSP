@@ -1,0 +1,1065 @@
+﻿# Antworten des Mods auf Deutsch. Mit KI aus dem Französischen übersetzt: Korrekturen sind willkommen (GitHub issues). Ein Eintrag: „fr:“ der Satz im Code, dann „de:“ seine Übersetzung. {0}, {1}... = Werte; \n = Zeilenumbruch. Leere Zeile = Französisch.
+
+# ---- 01 JarvisDSP.cs
+fr: Le jeu ne répond pas (chargement en cours, ou fenêtre en arrière-plan figée).
+de: Das Spiel antwortet nicht (Laden läuft, oder Fenster im Hintergrund eingefroren).
+fr: Aucune partie en cours (menu principal ou chargement).
+de: Kein laufendes Spiel (Hauptmenü oder Laden).
+fr: (sur {0})
+de: (auf {0})
+fr: (disponible sur {0}, attendu sur {1})
+de: (verfügbar auf {0}, benötigt auf {1})
+fr: produit hors machines classiques (collecteur, fractionneur, récepteur...)
+de: außerhalb normaler Maschinen hergestellt (Kollektor, Fraktionator, Empfänger...)
+fr: aucun producteur ici, stock {0} : voir le transport
+de: hier kein Hersteller, Bestand {0}: Transport prüfen
+fr: AUCUNE production
+de: KEINE Produktion
+fr: producteurs SANS COURANT ({0}/{1})
+de: Hersteller OHNE STROM ({0}/{1})
+fr: en amont, manque de {0} ({1}/{2} producteurs à l'arrêt)
+de: vorgelagert fehlt {0} ({1}/{2} Hersteller stehen still)
+fr: produit mais pas acheminé ({0}/{1} producteurs pleins) : transport
+de: produziert, aber nicht abtransportiert ({0}/{1} Hersteller voll): Transport
+fr: capacité insuffisante : {0}/min possible pour {1}/min demandés
+de: Kapazität reicht nicht: {0}/min möglich für {1}/min benötigt
+fr: capacité suffisante, répartition ou transport à vérifier ({0}/{1} en marche)
+de: Kapazität reicht, Verteilung oder Transport prüfen ({0}/{1} laufen)
+fr: aucun
+de: keiner
+fr: . Bloque aussi :
+de: . Blockiert auch:
+fr: (+{0} autres)
+de: (+{0} weitere)
+fr: Préciser ?nom=
+de: ?nom= angeben
+fr: Objet introuvable : {0}
+de: Gegenstand nicht gefunden: {0}
+fr: Plusieurs objets : {0}
+de: Mehrere Gegenstände: {0}
+fr: {0} : ni produit ni consommé pour l'instant.
+de: {0}: derzeit weder produziert noch verbraucht.
+fr: Total : {0}
+de: Gesamt: {0}
+fr: Attendu par {0} machines. Cause : {1}
+de: Von {0} Maschinen benötigt. Ursache: {1}
+fr: prod {0}/min (réf {1}), conso {2}/min (réf {3}), stock {4}
+de: Prod. {0}/min (Ref. {1}), Verbrauch {2}/min (Ref. {3}), Bestand {4}
+fr: , producteurs {0}/{1} en marche
+de: , Hersteller {0}/{1} laufen
+fr: , {0} en manque
+de: , {0} im Mangel
+fr: , {0} pleins
+de: , {0} voll
+fr: , {0} sans courant
+de: , {0} ohne Strom
+fr: , {0} réseaux sur {1}
+de: , {0} Netze von {1}
+fr: , {0} réseau sur {1}
+de: , {0} Netz von {1}
+fr: , à {0}
+de: , bei {0}
+fr: , satisfaction {0}
+de: , Versorgung {0}
+fr: , {0} réseau(x) en déficit
+de: , {0} Netz(e) im Defizit
+fr: , {0} générateur(s) sans combustible
+de: , {0} Generator(en) ohne Brennstoff
+fr: , accumulé {0}J
+de: , gespeichert {0}J
+fr: ({0} sans combustible)
+de: ({0} ohne Brennstoff)
+fr: {0} planète(s) sans souci
+de: {0} Planet(en) ohne Probleme
+fr: Assez de courant partout
+de: Überall genug Strom
+fr: Manque de courant : {0}
+de: Strommangel: {0}
+fr: . Et {0} autres planètes
+de: . Und {0} weitere Planeten
+fr: . Générateurs sans combustible : {0}
+de: . Generatoren ohne Brennstoff: {0}
+fr: et {0} autres
+de: und {0} weitere
+fr: Stations : {0} ; batterie <10% : {1} ; interstellaires sans vaisseau : {2} ; avec vaisseaux mais sans propulseur de distorsion : {3} ; sans drone : {4}
+de: Stationen: {0}; Batterie <10%: {1}; interstellar ohne Frachtschiff: {2}; mit Frachtschiffen, aber ohne Raum-Warper: {3}; ohne Drohne: {4}
+fr: mode pacifique
+de: friedlicher Modus
+fr: ennemi passif
+de: passiver Feind
+fr: trêve : encore {0}
+de: Waffenruhe: noch {0}
+fr: Ruche {0} ({1}) : niveau {2}, menace {3}, vagues {4}, unités {5}
+de: Hive {0} ({1}): Stufe {2}, Bedrohung {3}, Wellen {4}, Einheiten {5}
+fr: , ATTAQUE EN COURS
+de: , ANGRIFF LÄUFT
+fr: Base au sol numéro {0} sur {1} : rasée, trou ouvert
+de: Bodenbasis Nummer {0} auf {1}: zerstört, Loch offen
+fr: Base au sol numéro {0} sur {1} : niveau {2}, menace {3}, vagues {4}, unités {5}
+de: Bodenbasis Nummer {0} auf {1}: Stufe {2}, Bedrohung {3}, Wellen {4}, Einheiten {5}
+fr: Défense {0} : {1} tourelles, {2} sans munitions
+de: Verteidigung {0}: {1} Geschütze, {2} ohne Munition
+fr: {0} ruche(s)/base(s) proches sous 50% de menace
+de: {0} Hive(s)/Basis(en) in der Nähe unter 50% Bedrohung
+fr: {0} ruche(s) sans menace dans d'autres systèmes
+de: {0} Hive(s) ohne Bedrohung in anderen Systemen
+fr: AUCUNE recherche en cours
+de: KEINE laufende Forschung
+fr: niv. {0}
+de: Stufe {0}
+fr: , reste {0}
+de: , noch {0}
+fr: , À L'ARRÊT
+de: , STILLSTAND
+fr: Cubes : {0}
+de: Matrizen: {0}
+fr: File : {0}
+de: Warteschlange: {0}
+fr: vide
+de: leer
+fr: {0} sur {1} : {2} restants, {3}/min
+de: {0} auf {1}: noch {2}, {3}/min
+fr: , épuisé dans {0}
+de: , erschöpft in {0}
+fr: , pas d'extraction
+de: , kein Abbau
+fr: Icarus n'est pas sur une planète exploitée.
+de: Icarus ist nicht auf einem erschlossenen Planeten.
+fr: {0} à {1} m :
+de: {0} in {1} m:
+fr: pétrole, ne s'épuise pas complètement (le débit baisse)
+de: Rohöl, versiegt nie ganz (die Fördermenge sinkt)
+fr: {0} restants, {1}/{2} filons exploités, {3} foreuse(s)
+de: noch {0}, {1}/{2} Adern abgebaut, {3} Bergbaumaschine(n)
+fr: dont {0} à l'arrêt (pleine ou sans courant)
+de: davon {0} im Stillstand (voll oder ohne Strom)
+fr: , pas exploité
+de: , nicht abgebaut
+fr: , inépuisable avec tes recherches
+de: , unerschöpflich mit deiner Forschung
+fr: -> partie exploitée vidée dans {0}
+de: -> abgebauter Teil leer in {0}
+fr: (à plein régime {0}/min : {1})
+de: (bei voller Leistung {0}/min: {1})
+fr: {0} : produit {1}, demandé {2}, voiles {3}, structure {4}/{5}, cellules {6}/{7}
+de: {0}: erzeugt {1}, angefordert {2}, Segel {3}, Gerüst {4}/{5}, Zellen {6}/{7}
+fr: aucune
+de: keine
+
+# ---- 01a Journal.cs
+fr: Pas encore assez de relevés ({0}). Il en faut deux, un toutes les 5 minutes.
+de: Noch nicht genug Messungen ({0}). Es braucht zwei, eine alle 5 Minuten.
+fr: stable à {0}
+de: stabil bei {0}
+fr: Ruche {0} ({1}) :
+de: Hive {0} ({1}):
+fr: Base au sol {0} ({1}) :
+de: Bodenbasis {0} ({1}):
+fr: NOUVELLE, niveau {0}, menace {1}, unités {2}
+de: NEU, Stufe {0}, Bedrohung {1}, Einheiten {2}
+fr: menace {0}, niveau {1}, unités {2}
+de: Bedrohung {0}, Stufe {1}, Einheiten {2}
+fr: , {0} vague(s) lancée(s)
+de: , {0} Welle(n) gestartet
+fr: {0} ({1}) : disparue
+de: {0} ({1}): verschwunden
+fr: {0} ruches ou bases sans changement
+de: {0} Hives oder Basen unverändert
+fr: Nuée des ombres : rien à signaler
+de: Dunkelnebel: nichts zu melden
+fr: Énergie {0} : demande {1}, capacité {2}
+de: Energie {0}: Bedarf {1}, Kapazität {2}
+fr: , satisfaction tombée à {0}
+de: , Versorgung gefallen auf {0}
+fr: Stock en baisse, {0} : {1} (prod {2}/min, conso {3}/min)
+de: Bestand sinkt, {0}: {1} (Prod. {2}/min, Verbrauch {3}/min)
+fr: Production en baisse, {0} : {1} par minute
+de: Produktion sinkt, {0}: {1} pro Minute
+fr: Production en hausse, {0} : {1} par minute
+de: Produktion steigt, {0}: {1} pro Minute
+fr: Production : pas de changement marquant
+de: Produktion: keine nennenswerte Änderung
+fr: Objet introuvable dans le journal : {0}
+de: Gegenstand nicht im Protokoll gefunden: {0}
+fr: (heure | prod/min | conso/min | stock)
+de: (Uhrzeit | Prod./min | Verbrauch/min | Bestand)
+fr: Goulot qui s'aggrave, {0} : {1} machines bloquées
+de: Engpass verschärft sich, {0}: {1} Maschinen blockiert
+fr: Goulot qui s'améliore, {0} : {1} machines bloquées
+de: Engpass entspannt sich, {0}: {1} Maschinen blockiert
+fr: Filon {0} sur {1} : {2}, vide dans {3} à ce rythme
+de: Ader {0} auf {1}: {2}, leer in {3} bei diesem Tempo
+
+# ---- 01b Copilote.cs
+fr: {0} années-lumière
+de: {0} Lichtjahre
+fr: {0} unités astronomiques
+de: {0} astronomische Einheiten
+fr: . Attention, {0} est sur la route. Fais un détour
+de: . Achtung, {0} liegt auf dem Weg. Mach einen Umweg
+fr: Distorsion impossible jusque là : pas assez d'énergie ni de recharge. Mets du combustible dans le mécha
+de: Warp bis dorthin unmöglich: weder genug Energie noch Aufladung. Gib Brennstoff in den Mech
+fr: Environ {0} en distorsion
+de: Etwa {0} im Warp
+fr: Environ {0} à vitesse maximale
+de: Etwa {0} bei Höchstgeschwindigkeit
+fr: , {0} arrêts et {1} de recharge
+de: , {0} Stopps und {1} Aufladen
+fr: , {0} arrêt et {1} de recharge
+de: , {0} Stopp und {1} Aufladen
+fr: , mais il faut {0} de recharge pour l'atteindre
+de: , aber es braucht {0} Aufladen, um hinzukommen
+fr: . Attention, pas assez de propulseurs de distorsion : {0} pour {1}
+de: . Achtung, nicht genug Raum-Warper: {0} für {1}
+fr: . Sans distorsion, c'est très long
+de: . Ohne Warp dauert es sehr lange
+fr: {0} secondes
+de: {0} Sekunden
+fr: {0} minutes
+de: {0} Minuten
+fr: {0} heures
+de: {0} Stunden
+
+# ---- 01c Vol.cs
+fr: la ruche {0}
+de: der Hive {0}
+fr: Ruche du système {0}
+de: Hive des Systems {0}
+fr: Base numéro {0}
+de: Basis Nummer {0}
+fr: , menace à {0}
+de: , Bedrohung bei {0}
+fr: Menace {0}
+de: Bedrohung {0}
+fr: Le repère de navigation est désactivé dans la configuration du mod
+de: Die Navigationsmarkierung ist in der Mod-Konfiguration deaktiviert
+fr: Itinéraire remis
+de: Route wiederhergestellt
+fr: Itinéraire annulé
+de: Route abgebrochen
+fr: Je ne connais pas de planète ou d'étoile de ce nom : {0}
+de: Ich kenne keinen Planeten oder Stern mit diesem Namen: {0}
+fr: Tu es déjà sur {0}
+de: Du bist schon auf {0}
+fr: Tu n'as encore aucune usine
+de: Du hast noch keine Fabrik
+fr: Tu es déjà dessus
+de: Du bist schon dort
+fr: Je ne connais pas encore ta dernière planète
+de: Ich kenne deinen letzten Planeten noch nicht
+fr: Je ne trouve pas la menace numéro {0}
+de: Ich finde die Bedrohung Nummer {0} nicht
+fr: Aucune menace dans tes systèmes
+de: Keine Bedrohung in deinen Systemen
+fr: Je ne trouve pas cette ruche
+de: Ich finde diesen Hive nicht
+fr: Il faut être en vol dans l'espace
+de: Du musst im All fliegen
+fr: Aucune étoile droit devant
+de: Kein Stern direkt voraus
+fr: Retour au cap précédent, {0}
+de: Zurück zum vorherigen Kurs, {0}
+fr: Aucun itinéraire en cours
+de: Keine laufende Route
+fr: Cap sur {0}
+de: Kurs auf {0}
+
+# ---- 01d Ordres.cs
+fr: Rien à annuler
+de: Nichts rückgängig zu machen
+fr: Les ordres de combat sont désactivés (launcher, Paramètres)
+de: Die Kampfbefehle sind deaktiviert (Launcher, Einstellungen)
+fr: Le mécha est détruit
+de: Der Mech ist zerstört
+fr: Impossible en distorsion
+de: Im Warp nicht möglich
+fr: Ferme d'abord la fenêtre ouverte
+de: Schließ zuerst das offene Fenster
+fr: Mode combat annulé, la flotte rentre
+de: Gefechtsmodus abgebrochen, die Flotte kehrt an Bord zurück
+fr: Mode combat. {0}
+de: Gefechtsmodus. {0}
+fr: Fin du mode combat
+de: Ende des Gefechtsmodus
+fr: Au sol : {0}.
+de: Am Boden: {0}.
+fr: Dans l'espace : {0}
+de: Im All: {0}
+fr: Flotte au sol
+de: Bodenflotte
+fr: Flotte spatiale
+de: Raumflotte
+fr: La flotte rentre
+de: Die Flotte kehrt an Bord zurück
+fr: Ordres : mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+de: Befehle: mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+fr: {0} indisponible
+de: {0} nicht verfügbar
+fr: {0} : toutes dehors
+de: {0}: alle draußen
+fr: {0} : toutes prêtes
+de: {0}: alle bereit
+fr: Dehors
+de: Draußen
+fr: . Prêtes : {0}
+de: . Bereit: {0}
+fr: Prêtes
+de: Bereit
+fr: Décochées
+de: Abgewählt
+fr: Sans vaisseau
+de: Ohne Schiff
+fr: Pas de flotte en distorsion
+de: Keine Flotte im Warp
+fr: Aucune flotte disponible
+de: Keine Flotte verfügbar
+fr: La flotte est désactivée dans l'écran de combat
+de: Die Flotte ist im Kampfbildschirm deaktiviert
+fr: Impossible de sortir la flotte ici
+de: Die Flotte kann hier nicht ausrücken
+fr: Je ne connais pas l'unité {0}
+de: Ich kenne die Einheit {0} nicht
+fr: Énergie du mécha trop basse
+de: Energie des Mechs zu niedrig
+fr: . Unité décochée : {0}
+de: . Abgewählte Einheit: {0}
+fr: L'unité {0} est déjà dehors
+de: Die Einheit {0} ist schon draußen
+fr: La flotte est déjà dehors
+de: Die Flotte ist schon draußen
+fr: Aucun vaisseau prêt
+de: Kein Schiff bereit
+fr: Unité {0} lancée
+de: Einheit {0} gestartet
+fr: Une unité lancée
+de: Eine Einheit gestartet
+fr: {0} unités lancées
+de: {0} Einheiten gestartet
+fr: Aucune flotte dehors
+de: Keine Flotte draußen
+fr: La flotte revient
+de: Die Flotte kommt zurück
+fr: , couvre {0} de la planète avec {1} générateurs
+de: , deckt {0} des Planeten mit {1} Generatoren ab
+fr: , couvre {0} de la planète avec {1} générateur
+de: , deckt {0} des Planeten mit {1} Generator ab
+fr: Il faut être sur une planète
+de: Du musst auf einem Planeten sein
+fr: Attaque en cours.
+de: Angriff läuft.
+fr: {0} tourelles, {1} sans munitions
+de: {0} Geschütze, {1} ohne Munition
+fr: {0} tourelles, toutes armées
+de: {0} Geschütze, alle bestückt
+fr: Pas de bouclier
+de: Kein Schild
+fr: Bouclier chargé à {0}
+de: Schild geladen auf {0}
+fr: Aucune base ennemie active
+de: Keine aktive feindliche Basis
+fr: {0} bases ennemies, la plus menaçante est la numéro {1}, à {2}
+de: {0} feindliche Basen, die bedrohlichste ist Nummer {1}, bei {2}
+fr: {0} base ennemie, la numéro {1}, à {2}
+de: {0} feindliche Basis, Nummer {1}, bei {2}
+fr: Je ne connais pas cette touche
+de: Diese Taste kenne ich nicht
+
+# ---- 01f Rapport de combat.cs
+fr: , et {0} autres
+de: , und {0} weitere
+fr: Ennemis détruits : {0}. Vaisseaux perdus : {1}
+de: Feinde zerstört: {0}. Schiffe verloren: {1}
+fr: . Bâtiments perdus : {0}
+de: . Gebäude verloren: {0}
+fr: Aucun vaisseau perdu
+de: Kein Schiff verloren
+fr: Vaisseaux perdus, {0} : {1}
+de: Schiffe verloren, {0}: {1}
+fr: . Bâtiments perdus, {0} : {1}
+de: . Gebäude verloren, {0}: {1}
+fr: . Ennemis détruits : {0}
+de: . Feinde zerstört: {0}
+fr: Rien n'a été détruit pendant ce combat
+de: In diesem Kampf wurde nichts zerstört
+
+# ---- 01g Bataille.cs
+fr: noyau
+de: Kern
+fr: noyaux
+de: Kerne
+fr: usine
+de: Fabrik
+fr: usines
+de: Fabriken
+fr: tourelle
+de: Geschütz
+fr: tourelles
+de: Geschütze
+fr: récepteur
+de: Empfänger
+fr: récepteurs
+de: Empfänger
+fr: bouclier
+de: Schild
+fr: boucliers
+de: Schilde
+fr: pont
+de: Brücke
+fr: ponts
+de: Brücken
+fr: vaisseau
+de: Schiff
+fr: vaisseaux
+de: Schiffe
+fr: {0} bases rasées, trous ouverts
+de: {0} Basen zerstört, Löcher offen
+fr: 1 base rasée, trou ouvert
+de: 1 Basis zerstört, Loch offen
+fr: . Elle est morte
+de: . Er ist tot
+fr: , {0} autres morceaux debout
+de: , {0} weitere Teile stehen noch
+fr: , {0} graines
+de: , {0} Seeds
+fr: , {0} graine
+de: , {0} Seed
+fr: , mais le jeu la compte encore vivante
+de: , aber das Spiel zählt ihn noch als lebendig
+fr: racine {0}, relais {1}, graines {2}, bâtiments {3}, morceaux {4}
+de: Wurzel {0}, Relais {1}, Seeds {2}, Gebäude {3}, Teile {4}
+fr: Il faut être sur la planète
+de: Du musst auf dem Planeten sein
+fr: Bases de {0}
+de: Basen von {0}
+fr: Aucune ruche ici, on est entre deux étoiles
+de: Hier kein Hive, wir sind zwischen zwei Sternen
+fr: Aucune ruche active dans ce système
+de: Kein aktiver Hive in diesem System
+fr: Pas de ruche {0} active dans ce système
+de: Kein aktiver Hive {0} in diesem System
+fr: {0} est trop loin pour un scan
+de: {0} ist zu weit weg für einen Scan
+fr: {0}, niveau {1}
+de: {0}, Stufe {1}
+fr: , {0} relais
+de: , {0} Relais
+fr: . Plus rien à détruire
+de: . Nichts mehr zu zerstören
+fr: , sauf
+de: , außer
+fr: Noyau actif
+de: Kern aktiv
+fr: Noyau détruit
+de: Kern zerstört
+fr: . Attention, le remplissage automatique de la flotte est coupé
+de: . Achtung, das automatische Auffüllen der Flotte ist aus
+fr: . On attaque quoi ?
+de: . Was greifen wir an?
+fr: Réserves de {0}. Matière {1}, énergie {2}
+de: Reserven von {0}. Materie {1}, Energie {2}
+fr: matière {0}/{1}, énergie {2}/{3}, matière produite {4}, dépensée {5}
+de: Materie {0}/{1}, Energie {2}/{3}, Materie erzeugt {4}, verbraucht {5}
+fr: Aucun combat suivi. Dis d'abord : scanne la ruche
+de: Kein Kampf verfolgt. Sag zuerst: scanne den Hive
+fr: {0} sur {1}
+de: {0} von {1}
+fr: Rien à compter ici
+de: Hier gibt es nichts zu zählen
+fr: Noyau de {0} détruit, mais il reste {1} relais
+de: Kern von {0} zerstört, aber es bleiben {1} Relais
+fr: , surtout vers {0}
+de: , vor allem Richtung {0}
+fr: , vers {0}
+de: , Richtung {0}
+fr: . Je mets le cap ?
+de: . Soll ich den Kurs setzen?
+fr: Plus de {0}
+de: Keine {0} mehr
+fr: les relais
+de: die Relais
+fr: la graine
+de: den Seed
+fr: les bases
+de: die Basen
+fr: Il n'y en a pas au sol
+de: Am Boden gibt es keine
+fr: les {0} ennemis
+de: die feindlichen {0}
+fr: les {0} des bases
+de: die {0} der Basen
+fr: Il faut être dans l'espace
+de: Du musst im All sein
+fr: Rien à attaquer ici, on est entre deux étoiles
+de: Hier gibt es nichts anzugreifen, wir sind zwischen zwei Sternen
+fr: Il n'y en a pas sur une ruche
+de: Auf einem Hive gibt es keine
+fr: le noyau de {0}
+de: den Kern von {0}
+fr: les {0} de {1}
+de: die {0} von {1}
+fr: Ces cibles sont encore protégées. Détruis le reste d'abord
+de: Diese Ziele sind noch geschützt. Zerstöre zuerst den Rest
+fr: {0} ici
+de: {0} hier
+fr: Noyau déjà détruit.
+de: Kern schon zerstört.
+fr: ce qui l'entourait
+de: was ihn umgab
+fr: Aucune graine dans le coin
+de: Kein Seed in der Nähe
+fr: Aucun relais dans ce système
+de: Kein Relais in diesem System
+fr: Aucune base sur cette planète
+de: Keine Basis auf diesem Planeten
+fr: Je ne trouve aucune cible sur {0}
+de: Ich finde kein Ziel auf {0}
+fr: La cible la plus proche est à {0} mètres, trop loin pour la flotte. Rapproche-toi, chef
+de: Das nächste Ziel ist {0} Meter entfernt, zu weit für die Flotte. Komm näher, Chef
+fr: Cible à {0} unités astronomiques. La flotte fait demi-tour à 2. Rapproche-toi, chef
+de: Ziel in {0} astronomischen Einheiten. Die Flotte kehrt bei 2 um. Komm näher, Chef
+fr: . J'ai coché « Attaquer les structures »
+de: . Ich habe „Strukturen angreifen“ angekreuzt
+fr: . J'ai coché l'attaque des relais
+de: . Ich habe den Angriff auf Relais angekreuzt
+fr: La flotte attaque {0}
+de: Die Flotte greift {0} an
+fr: Évasion
+de: Ausweichen
+fr: . Cap sur {0}
+de: . Kurs auf {0}
+fr: . Attention, {0} est sur la route
+de: . Achtung, {0} liegt auf dem Weg
+fr: Évasion annulée
+de: Ausweichen abgebrochen
+fr: . La flotte revient
+de: . Die Flotte kommt zurück
+
+# ---- 01h Recherche et graines.cs
+fr: Retour au cap précédent
+de: Zurück zum vorherigen Kurs
+fr: Je n'ai rien demandé
+de: Ich habe nichts gefragt
+fr: D'accord
+de: In Ordnung
+fr: Préciser ?produit= ou ?trouve=
+de: ?produit= oder ?trouve= angeben
+fr: Tu n'en produis nulle part
+de: Du stellst das nirgends her
+fr: Sur {0}
+de: Auf {0}
+fr: , {0} par minute
+de: , {0} pro Minute
+fr: , {0} en stock
+de: , {0} auf Lager
+fr: . Aussi sur {0}
+de: . Auch auf {0}
+fr: , à {0} mètres
+de: , {0} Meter entfernt
+fr: Aucune station n'en a
+de: Keine Station hat welches
+fr: Ici même
+de: Genau hier
+fr: , station {0}
+de: , Station {0}
+fr: , {0} dedans
+de: , {0} darin
+fr: Base principale : {0}
+de: Hauptbasis: {0}
+fr: , elle fabrique {0} sortes de bâtiments
+de: , sie stellt {0} Gebäudearten her
+fr: {0} planètes avec des bâtiments. Les plus grosses : {1}
+de: {0} Planeten mit Gebäuden. Die größten: {1}
+fr: {0} planète avec des bâtiments. Les plus grosses : {1}
+de: {0} Planet mit Gebäuden. Die größten: {1}
+fr: {0} ({1}) : {2} bâtiments
+de: {0} ({1}): {2} Gebäude
+fr: {0} kilomètres
+de: {0} Kilometer
+fr: vers {0}, à {1}
+de: Richtung {0}, {1} entfernt
+fr: . Elle se plantera dans {0}
+de: . Er landet in {0}
+fr: , {0} en distorsion
+de: , {0} im Warp
+fr: . Je ne vois que ce système. Il faudrait {0}
+de: . Ich sehe nur dieses System. Dafür bräuchte es {0}
+fr: Aucune graine en vue
+de: Kein Seed in Sicht
+fr: {0} graines en route. La plus proche va {1}
+de: {0} Seeds unterwegs. Der nächste fliegt {1}
+fr: Une graine {0}
+de: Ein Seed {0}
+fr: . Je mets le cap dessus ?
+de: . Soll ich Kurs darauf setzen?
+fr: Graine {0}
+de: Seed {0}
+fr: Elle n'est plus là
+de: Er ist nicht mehr da
+fr: Cap sur la graine annulé
+de: Kurs auf den Seed abgebrochen
+fr: Cap sur la graine
+de: Kurs auf den Seed
+fr: . On y va ?
+de: . Los geht's?
+
+# ---- 01i Exploration.cs
+fr: l'exploration de l'univers niveau {0}
+de: Universumserkundung Stufe {0}
+fr: géante gazeuse
+de: Gasriese
+fr: océan
+de: Ozean
+fr: {0} veines
+de: {0} Adern
+fr: . {0} planètes cachées. Pour en voir plus, il faudrait {1}
+de: . {0} Planeten verborgen. Um mehr zu sehen, bräuchte es {1}
+fr: J'étudie {0} planètes. Redemande dans une minute
+de: Ich untersuche {0} Planeten. Frag in einer Minute noch einmal
+fr: Aucune planète connue n'en a
+de: Kein bekannter Planet hat welches
+fr: {0}, à {1}
+de: {0}, {1} entfernt
+fr: . {0} autres
+de: . {0} weitere
+fr: . {0} autre
+de: . {0} weiterer
+fr: Tout ce qui est demandé tourne comme prévu
+de: Alles Angeforderte läuft wie geplant
+fr: {0} : {1} du prévu, {2} sur {3} par minute
+de: {0}: {1} des Plans, {2} von {3} pro Minute
+fr: Purge arrêtée
+de: Säuberung gestoppt
+fr: Il faut être dans un système
+de: Du musst in einem System sein
+fr: La Nuée des ombres est désactivée dans cette partie
+de: Der Dunkelnebel ist in diesem Spiel deaktiviert
+fr: Système {0} déjà propre
+de: System {0} schon sauber
+fr: {0} niveau {1}
+de: {0} Stufe {1}
+fr: {0} relais
+de: {0} Relais
+fr: {0} planètes occupées
+de: {0} besetzte Planeten
+fr: {0} planète occupée
+de: {0} besetzter Planet
+fr: Purge de {0}.
+de: Säuberung von {0}.
+fr: Elle est jeune : on commence par {0}
+de: Er ist jung: wir beginnen mit {0}
+fr: On commence par {0}
+de: Wir beginnen mit {0}
+fr: Il ne reste que des relais en vol
+de: Es bleiben nur Relais im Flug
+fr: {0} est trop forte pour l'instant.
+de: {0} ist im Moment zu stark.
+fr: On commence ici, {0} : {1}
+de: Wir beginnen hier, {0}: {1}
+fr: On commence par {0} : {1}
+de: Wir beginnen mit {0}: {1}
+fr: {0} bases
+de: {0} Basen
+fr: {0} base
+de: {0} Basis
+
+# ---- 01j Balises.cs
+fr: numéro {0}
+de: Nummer {0}
+fr: à droite
+de: rechts
+fr: à gauche
+de: links
+fr: droit devant
+de: geradeaus
+fr: devant, {0}
+de: vorne, {0}
+fr: derrière, {0}
+de: hinten, {0}
+fr: derrière toi
+de: hinter dir
+fr: à {0} mètres
+de: {0} Meter entfernt
+fr: Tu n'as aucune balise holographique
+de: Du hast kein holographisches Leuchtfeuer
+fr: Je ne connais pas de balise de ce nom : {0}
+de: Ich kenne kein Leuchtfeuer mit diesem Namen: {0}
+fr: Balise {0}
+de: Leuchtfeuer {0}
+fr: , sur {0}
+de: , auf {0}
+fr: {0} balises.
+de: {0} Leuchtfeuer.
+fr: {0} balise.
+de: {0} Leuchtfeuer.
+fr: Sur {0} : {1}
+de: Auf {0}: {1}
+fr: . Attention, réglée pour attirer les relais : {0}
+de: . Achtung, eingestellt, um Relais anzulocken: {0}
+fr: Cette balise n'existe plus
+de: Dieses Leuchtfeuer gibt es nicht mehr
+fr: Je laisse tomber la balise
+de: Ich lasse das Leuchtfeuer fallen
+fr: . Je te guide ?
+de: . Soll ich dich führen?
+fr: Cette station n'existe plus
+de: Diese Station gibt es nicht mehr
+fr: Je laisse tomber la station
+de: Ich lasse die Station fallen
+fr: Station {0}
+de: Station {0}
+
+# ---- 01l Touches.cs
+fr: Jarvis : parler (maintenir)
+de: Jarvis: sprechen (halten)
+fr: Jarvis : marche
+de: Jarvis: an
+fr: Jarvis : arrêt
+de: Jarvis: aus
+
+# ---- 01n Trous.cs
+fr: Pose-toi sur la planète d'abord.
+de: Lande zuerst auf dem Planeten.
+fr: Aucun trou à reboucher sur {0}.
+de: Kein Loch zu füllen auf {0}.
+fr: {0} trous sur {1}.
+de: {0} Löcher auf {1}.
+fr: {0} trou sur {1}.
+de: {0} Loch auf {1}.
+fr: Tu as {0} fondations et {1} de sable. Je rebouche ?
+de: Du hast {0} Fundamente und {1} Erdhaufen. Soll ich sie füllen?
+fr: Tu as quitté la planète. Rien n'est rebouché.
+de: Du hast den Planeten verlassen. Nichts wurde gefüllt.
+fr: L'outil de terrassement du jeu n'est pas prêt. Rien n'est rebouché.
+de: Das Terraforming-Werkzeug des Spiels ist nicht bereit. Nichts wurde gefüllt.
+fr: Coût : {0} fondations et {1} de sable.
+de: Kosten: {0} Fundamente und {1} Erdhaufen.
+fr: {0} trous rebouchés.
+de: {0} Löcher gefüllt.
+fr: Trou rebouché.
+de: Loch gefüllt.
+fr: {0} trous rebouchés sur {1}. Il manque des fondations ou du sable.
+de: {0} Löcher gefüllt von {1}. Es fehlen Fundamente oder Erdhaufen.
+
+# ---- 01p Options.cs
+fr: Attaques
+de: Angriffe
+fr: Nuée des ombres
+de: Dunkelnebel
+fr: Filons épuisés
+de: Erschöpfte Adern
+fr: Vol
+de: Flug
+fr: Mécha
+de: Mech
+fr: Rapports de combat
+de: Kampfberichte
+fr: Purge du système
+de: Systemsäuberung
+fr: Balises
+de: Leuchtfeuer
+fr: Volume de Jarvis
+de: Lautstärke von Jarvis
+fr: Annonces
+de: Meldungen
+fr: Essentielles
+de: Wesentliche
+fr: Importantes
+de: Wichtige
+fr: Toutes
+de: Alle
+fr: Types d'annonces
+de: Arten von Meldungen
+fr: Filon épuisé
+de: Ader erschöpft
+fr: Chaque filon
+de: Jede Ader
+fr: Quand une foreuse n'a plus rien à extraire
+de: Wenn eine Bergbaumaschine nichts mehr abzubauen hat
+fr: Quand ce minerai n'est plus exploité sur la planète
+de: Wenn dieses Erz auf dem Planeten nicht mehr abgebaut wird
+fr: Ordres de combat à la voix
+de: Kampfbefehle per Stimme
+fr: Reprendre la dernière partie au lancement
+de: Beim Start den letzten Spielstand fortsetzen
+fr: Je joue avec un casque
+de: Ich spiele mit Headset
+fr: Quand Jarvis est à l'arrêt :
+de: Wenn Jarvis aus ist:
+fr: – se taire (plus aucune annonce)
+de: – schweigen (keine Ansagen mehr)
+fr: – écouter la touche « parler »
+de: – auf die Taste „Sprechen“ hören
+fr: Réglages de la voix (nom, voix, langue, micro)
+de: Einstellungen der Stimme (Name, Stimme, Sprache, Mikrofon)
+fr: Ouvrir
+de: Öffnen
+fr: Changer ces touches
+de: Diese Tasten ändern
+fr: Changer
+de: Ändern
+fr: Le jeu lit aussi ses annonces (Son > Volume de diffusion système) : mets-le à 0 pour ne pas les entendre deux fois.
+de: Das Spiel liest seine Meldungen auch selbst vor (Audio > Lautstärke der Systemdurchsagen): stell sie auf 0, um sie nicht doppelt zu hören.
+fr: Jarvis à l'arrêt
+de: Jarvis aus
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). La case suivante : à l'arrêt, maintenir la touche « parler » le fait quand même écouter, sans dire son nom.
+de: Jarvis hat zwei Zustände: an hört er zu, wenn du seinen Namen sagst; aus (Taste „Aus“ oder „Pause“) hört er nicht mehr zu. Angehakt: im Ruhezustand schweigt er auch (keine Ansagen, keine Pieptöne). Nächstes Feld: im Ruhezustand lässt ihn das Halten der Taste „Sprechen“ trotzdem zuhören, ohne seinen Namen.
+fr: Casque
+de: Headset
+fr: Avec un casque, Jarvis entend ton « oui » ou ton « non » pendant qu'il pose sa question : plus besoin d'attendre le bip. Sans casque, ne coche pas : le micro l'entendrait parler, il pourrait se répondre à lui-même et tourner en boucle.
+de: Mit Headset hört Jarvis dein „ja“ oder „nein“, während er seine Frage stellt: kein Warten auf den Piepton mehr. Ohne Headset nicht ankreuzen: das Mikrofon würde ihn sprechen hören, er könnte sich selbst antworten und in eine Schleife geraten.
+fr: Annonces dites. Clic : les couper.
+de: Meldungen an. Klick: ausschalten.
+fr: Annonces coupées. Clic : les remettre.
+de: Meldungen aus. Klick: wieder einschalten.
+
+# ---- 01s Exploiter.cs
+fr: Aucune partie en cours.
+de: Kein laufendes Spiel.
+fr: Un chantier attend déjà ton accord. Dis « valide le chantier » ou « annule le chantier ».
+de: Eine Baustelle wartet schon auf deine Zustimmung. Sag „Baustelle bestätigen“ oder „Baustelle abbrechen“.
+fr: Planète vierge et liquide.
+de: Unberührter Ozeanplanet.
+fr: Planète vierge.
+de: Unberührter Planet.
+fr: {0} gisements sous l'eau.
+de: {0} Vorkommen unter Wasser.
+fr: {0} gisements enterrés ou sous l'eau.
+de: {0} Vorkommen vergraben oder unter Wasser.
+fr: Il manque jusqu'à {0} fondations.
+de: Es fehlen bis zu {0} Fundamente.
+fr: Il manque jusqu'à {0} blocs de terre.
+de: Es fehlen bis zu {0} Erdhaufen.
+fr: Je pose le socle de la base et je fais ressortir les filons ?
+de: Soll ich das Fundament der Basis legen und die Adern hochholen?
+fr: Je les fais ressortir ?
+de: Soll ich sie hochholen?
+fr: Impossible pour l'instant.
+de: Im Moment nicht möglich.
+fr: Il manque {0} fondations.
+de: Es fehlen {0} Fundamente.
+fr: Il manque {0} blocs de terre.
+de: Es fehlen {0} Erdhaufen.
+fr: Il manque {0} grandes foreuses dans le mécha.
+de: Es fehlen {0} große Bergbaumaschinen im Mech.
+fr: Il manque {0} stations dans le mécha.
+de: Es fehlen {0} Stationen im Mech.
+fr: Rien à poser.
+de: Nichts zu platzieren.
+fr: {0} grandes foreuses
+de: {0} große Bergbaumaschinen
+fr: {0} stations
+de: {0} Stationen
+fr: {0} échangeurs d'énergie
+de: {0} Energieaustauscher
+fr: {0} pompes à eau
+de: {0} Wasserpumpen
+fr: {0} centrales géothermiques
+de: {0} Geothermie-Kraftwerke
+fr: {0} panneaux solaires
+de: {0} Solarmodule
+fr: {0} éoliennes
+de: {0} Windturbinen
+fr: Je lance les drones ?
+de: Soll ich die Drohnen losschicken?
+fr: Mise en production.
+de: Produktion startet.
+fr: Plus rien n'attend.
+de: Es wartet nichts mehr.
+fr: D'accord, j'ai tout retiré.
+de: In Ordnung, ich habe alles entfernt.
+
+# ---- 01v Beton.cs
+fr: Aucun bétonnage en cours.
+de: Kein Betonieren im Gang.
+fr: Bétonnage arrêté.
+de: Betonieren gestoppt.
+fr: Le bétonnage est déjà en cours.
+de: Das Betonieren läuft bereits.
+fr: Rien à bétonner sur {0} : il ne reste que l'eau que je garde près de tes {1} pompes à eau.
+de: Auf {0} gibt es nichts zu betonieren: übrig ist nur das Wasser, das ich neben deinen {1} Wasserpumpen freilasse.
+fr: {0} est déjà entièrement bétonnée.
+de: {0} ist schon vollständig betoniert.
+fr: {0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge.
+de: {0}: {1} Felder zu betonieren und {2} neu zu streichen, Produktionszone in Gelb, der Rest in Rot.
+fr: {0} : {1} cases à bétonner et {2} à repeindre, toute la planète de la même couleur.
+de: {0}: {1} Felder zu betonieren und {2} neu zu streichen, der ganze Planet in einer Farbe.
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations (stations, coffres de la planète et mécha) et {3} de sable.
+de: Es braucht {0} Fundamente und etwa {1} Erdhaufen. Du hast {2} Fundamente (Stationen, Kisten des Planeten und Mech) und {3} Erdhaufen.
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le mécha et {3} de sable.
+de: Es braucht {0} Fundamente und etwa {1} Erdhaufen. Du hast {2} Fundamente im Mech und {3} Erdhaufen.
+fr: Je m'arrêterai quand il n'y en aura plus.
+de: Ich höre auf, wenn keine mehr da sind.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton la comble, sauf l'eau près de tes {1} pompes à eau, que je garde.
+de: Achtung: {0} % des Planeten liegen unter Wasser. Das Fundament füllt es auf, außer dem Wasser bei deinen {1} Wasserpumpen, das ich behalte.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler.
+de: Achtung: {0} % des Planeten liegen unter Wasser. Das Fundament wird es auffüllen.
+fr: Je bétonne ?
+de: Soll ich betonieren?
+fr: {0} est bétonnée à {1} %.
+de: {0} ist zu {1} % betoniert.
+fr: Zone de production en jaune, le reste en rouge.
+de: Produktionszone gelb, der Rest rot.
+fr: Tes fondations (stations, coffres de la planète et mécha) suffisent pour tout finir.
+de: Deine Fundamente (Stationen, Kisten des Planeten und Mecha) reichen, um alles fertigzustellen.
+fr: Avec tes fondations (stations, coffres de la planète et mécha), je peux faire environ {0} % de ce qu'il reste.
+de: Mit deinen Fundamenten (Stationen, Kisten des Planeten und Mecha) schaffe ich etwa {0} % vom Rest.
+fr: Ça prendra environ {0} % de ton sable.
+de: Das braucht etwa {0} % deines Sands.
+fr: Il te manque du sable : tu en as environ {0} % de ce qu'il faut.
+de: Dir fehlt Sand: du hast etwa {0} % von dem, was nötig ist.
+fr: Je repeins aussi les fondations d'une autre couleur (gratuit).
+de: Ich streiche auch die Fundamente in einer anderen Farbe neu (kostenlos).
+fr: Je garde un lac autour de tes {0} pompes à eau.
+de: Ich lasse einen See um deine {0} Wasserpumpen frei.
+fr: Aucune pompe à eau : je comble toute l'eau.
+de: Keine Wasserpumpe: ich fülle das ganze Wasser auf.
+fr: (Détail : {0} cases à poser, {1} à repeindre, {2} fondations disponibles.)
+de: (Einzelheiten: {0} Felder zu legen, {1} neu zu streichen, {2} Fundamente verfügbar.)
+fr: Tu as quitté la planète. Rien n'est bétonné.
+de: Du hast den Planeten verlassen. Nichts wurde betoniert.
+fr: Bétonnage lancé. Je te préviens quand c'est fini.
+de: Betonieren gestartet. Ich sage Bescheid, wenn es fertig ist.
+fr: {0} fondations posées, {1} cases repeintes, {2} de sable.
+de: {0} Fundamente gelegt, {1} Felder neu gestrichen, {2} Erdhaufen.
+fr: Mesure : {0} cases couvertes ({1} de plus qu'au départ), {2} fondations parties de ton stock.
+de: Messung: {0} Felder bedeckt ({1} mehr als am Anfang), {2} Fundamente aus deinem Vorrat verbraucht.
+fr: tu as quitté la planète
+de: du hast den Planeten verlassen
+fr: il manque du sable
+de: es fehlen Erdhaufen
+fr: il manque des fondations
+de: es fehlen Fundamente
+
+# ---- 01w Raser.cs
+fr: Rien à démonter sur {0}.
+de: Nichts abzubauen auf {0}.
+fr: Tes stations temporaires sont encore pleines à {0} % : attends que les vaisseaux les vident avant de relancer.
+de: Deine temporären Stationen sind noch zu {0} % voll: warte, bis die Frachter sie leeren, bevor du es neu startest.
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations, entrepôts et réservoirs non vides gardés.
+de: {0}: {1} Gebäude abzubauen, davon {2} Geister; {3} Stationen, nicht leere Lager und Tanks bleiben.
+fr: Puis j'évacue : les ressources rangées sur la planète partent dans des stations temporaires, les demandées d'abord. J'évacue ?
+de: Dann evakuiere ich: Die auf dem Planeten gelagerten Ressourcen kommen in temporäre Stationen, angeforderte zuerst. Evakuieren?
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas va dans des entrepôts à côté de toi. Je rase ?
+de: Alles kommt in dein Inventar; was nicht passt, kommt in Lagerkisten neben dir. Soll ich räumen?
+fr: Tu as quitté la planète. Rien n'est démonté.
+de: Du hast den Planeten verlassen. Nichts wurde abgebaut.
+fr: Sûr ? Tout sera démonté sur {0}, sauf les stations logistiques et le pod de départ. Pas de retour en arrière. Je rase vraiment ?
+de: Sicher? Auf {0} wird alles abgebaut, außer den Logistikstationen und der Startkapsel. Kein Zurück. Soll ich wirklich abräumen?
+fr: Pas encore de démontage depuis le lancement du jeu.
+de: Seit dem Spielstart noch kein Abbau.
+fr: Au sol sur {0} : {1} objets, {2} sortes.
+de: Am Boden auf {0}: {1} Gegenstände, {2} Sorten.
+fr: Entrepôts sur {0} : {1}, {2} cases libres sur {3}.
+de: Lager auf {0}: {1}, {2} freie Plätze von {3}.
+fr: {0} bâtiments démontés sur {1}.
+de: {0} Gebäude auf {1} abgebaut.
+fr: Je m'arrête : plus de place dans ton inventaire ni dans tes entrepôts. {0} bâtiments restent.
+de: Ich höre auf: kein Platz mehr im Inventar oder in deinen Lagern. {0} Gebäude bleiben.
+fr: {0} n'ont pas pu l'être.
+de: {0} konnten nicht abgebaut werden.
+fr: Ce qui ne rentrait pas dans ton inventaire est dans {0} entrepôts à côté de toi.
+de: Was nicht in dein Inventar passte, liegt in {0} Lagerkisten neben dir.
+fr: Les fluides sont dans {0} réservoirs.
+de: Die Flüssigkeiten sind in {0} Tanks.
+fr: {0} objets ajoutés aux stations de la planète qui en avaient déjà.
+de: {0} Gegenstände zu den Stationen des Planeten hinzugefügt, die sie schon hatten.
+fr: Il manque des entrepôts : {0} objets restent au sol.
+de: Zu wenige Lagerkisten: {0} Gegenstände bleiben am Boden.
+fr: Rien à évacuer : plus de ressources rangées sur la planète.
+de: Nichts zu evakuieren: keine gelagerten Ressourcen mehr auf dem Planeten.
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes, dont {3} demandées ailleurs ; {4} entrepôts et réservoirs vidés démontés.
+de: Evakuierung: {0} temporäre Stationen, {1} Gegenstände in {2} Sorten, davon {3} anderswo angefordert; {4} geleerte Lager und Tanks abgebaut.
+fr: Il manque des stations interstellaires dans ton inventaire pour tout évacuer.
+de: Dir fehlen interstellare Stationen im Inventar, um alles zu evakuieren.
+fr: Temporaire
+de: Temporär
+
+# ---- 01z Blocs.cs
+fr: Les blocs sont déjà peints.
+de: Die Blöcke sind schon gestrichen.
+fr: Tu as quitté la planète. Rien n'est peint.
+de: Du hast den Planeten verlassen. Nichts wurde gestrichen.
+fr: Blocs peints : la production en rouge, les fondations en jaune.
+de: Blöcke gestrichen: Produktion rot, Fundamente gelb.
+fr: {0} blocs de production, dont {1} pour les fondations. Je les peins en rouge, les fondations en jaune ?
+de: {0} Produktionsblöcke, davon {1} für Fundamente. Soll ich sie rot streichen und die Fundamente gelb?
+
+# ---- 01zf Espace.cs
+fr: Message n° {0}
+de: Botschaft Nr. {0}
+
+# ---- 21 Jarvis Cortex.cs
+fr: Cortex en ligne.
+de: Cortex online.
+
+# ---- 21c IA.cs
+fr: Journal de BepInEx introuvable : {0}
+de: BepInEx-Protokoll nicht gefunden: {0}
+fr: {0} erreurs depuis le lancement du jeu, dont {1} qui citent Jarvis.
+de: {0} Fehler seit dem Spielstart, davon {1} mit Jarvis.
+fr: Les {0} plus récentes (la dernière en haut) :
+de: Die {0} neuesten (die letzte oben):
+fr: Pas encore d'historique de la voix ({0}).
+de: Noch kein Verlauf der Stimme ({0}).
+fr: Par jour : phrases comprises, score moyen, sous le seuil.
+de: Pro Tag: verstandene Sätze, mittlere Punktzahl, unter der Schwelle.
+fr: seuil {0}
+de: Schwelle {0}
+fr: Commandes les moins bien comprises (score moyen, nombre) :
+de: Am schlechtesten verstandene Befehle (mittlere Punktzahl, Anzahl):
+fr: Phrases sous le seuil (les 30 dernières) :
+de: Sätze unter der Schwelle (die letzten 30):
+
+# ---- 21d Espace.cs
+fr: dans le vide, à {0} de {1}
+de: im leeren Raum, {0} von {1}
+fr: donne {0}, délai {1}
+de: gibt {0}, Wartezeit {1}
+fr: Le repère est désactivé dans les réglages.
+de: Die Markierung ist in den Einstellungen ausgeschaltet.
+fr: Rien à lire pour l'instant.
+de: Noch nichts zu lesen.
+fr: Ce message n'est pas encore détecté.
+de: Das ist noch nicht erfasst.
+fr: Communicateur de la Nuée des ombres
+de: Kommunikator des Dunklen Nebels
+fr: Repère posé sur {0} : {1}, à {2}. C'est toi qui voles.
+de: Markierung auf {0} gesetzt: {1}, {2} entfernt. Du fliegst.
+fr: Par sorte d'objet : récoltés, en attente du délai, rien à prendre.
+de: Je Objektart: eingesammelt, wartet auf die Abklingzeit, nichts zu holen.
+fr: Messages cosmiques : {0} dans la galaxie, {1} détectés, {2} trouvés.
+de: Kosmische Botschaften: {0} in der Galaxie, {1} erfasst, {2} gefunden.
+fr: Communicateur de la Nuée des ombres : près de {0}, à {1}.
+de: Kommunikator des Dunklen Nebels: bei {0}, {1} entfernt.
+fr: Autres objets de l'espace (doodads) : {0}.
+de: Andere Objekte im All (Doodads): {0}.
+
+# ---- Plus utilisées (à effacer quand plus besoin)
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas est perdu. Je rase ?
+de: Alles kommt in dein Inventar; was nicht passt, geht verloren. Soll ich räumen?
+fr: Puis j'évacue : ce qui est rangé sur la planète et demandé par une station va dans des stations temporaires. J'évacue ?
+de: Dann evakuiere ich: Was auf dem Planeten lagert und von einer Station angefordert wird, kommt in temporäre Stationen. Evakuieren?
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes demandés ailleurs ; {3} entrepôts et réservoirs vidés démontés.
+de: Evakuierung: {0} temporäre Stationen, {1} Gegenstände in {2} Sorten, anderswo angefordert; {3} geleerte Lager und Tanks abgebaut.
+fr: Rien à évacuer : aucun objet rangé autour de toi n'est demandé par une station.
+de: Nichts zu evakuieren: Kein Gegenstand um dich herum wird von einer Station angefordert.
+fr: À l'arrêt, Jarvis se tait (plus aucune annonce)
+de: Im Ruhezustand schweigt Jarvis (keine Ansagen mehr)
+fr: Touche « parler » à l'arrêt
+de: Taste „Sprechen“ im Ruhezustand
+fr: Puis j'évacue : ce qui est rangé autour de toi et demandé par une station va dans des stations temporaires. J'évacue ?
+de: Dann evakuiere ich: Was um dich herum lagert und von einer Station angefordert wird, kommt in temporäre Stationen. Evakuieren?
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). Dans tous les cas, maintenir la touche « parler » le fait écouter tout de suite, sans dire son nom, même à l'arrêt.
+de: Jarvis hat zwei Zustände: an hört er zu, wenn du seinen Namen sagst; aus (Taste „Aus“ oder „Pause“) hört er nicht mehr zu. Angehakt: im Ruhezustand schweigt er auch (keine Ansagen, keine Pieptöne). In jedem Fall lässt ihn das Halten der Taste „Sprechen“ sofort zuhören, ohne seinen Namen, auch im Ruhezustand.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
+de: Achtung: {0} % des Planeten liegen unter Wasser. Der Beton füllt es auf, und die Wasserpumpen bleiben stehen.
+fr: Rien à évacuer : aucun objet rangé sur la planète n'est demandé par une station.
+de: Nichts zu evakuieren: Kein auf dem Planeten gelagerter Gegenstand wird von einer Station angefordert.
+fr: Muet à l'arrêt (la touche « parler » marche toujours)
+de: Im Ruhezustand stumm (die Taste „Sprechen“ funktioniert immer)
+fr: Muet à l'arrêt
+de: Im Ruhezustand stumm
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations et entrepôts non vides gardés.
+de: {0}: {1} Gebäude abzubauen, davon {2} Geister; {3} Stationen und nicht leere Lager bleiben.
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations gardées.
+de: {0}: {1} Gebäude abzubauen, davon {2} Geister; {3} Stationen bleiben.

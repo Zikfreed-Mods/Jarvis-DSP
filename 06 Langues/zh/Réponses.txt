@@ -267,8 +267,8 @@ zh: 前往 {0}
 # ---- 01d Ordres.cs
 fr: Rien à annuler
 zh: 没有可以撤销的
-fr: Les ordres de combat sont désactivés (fenêtre de réglage de la voix)
-zh: 战斗指令已关闭（语音设置窗口）
+fr: Les ordres de combat sont désactivés (launcher, Paramètres)
+zh: 战斗指令已关闭（启动器，选项）
 fr: Le mécha est détruit
 zh: 机甲已被摧毁
 fr: Impossible en distorsion
@@ -783,6 +783,12 @@ fr: Reprendre la dernière partie au lancement
 zh: 启动时继续上次的游戏
 fr: Je joue avec un casque
 zh: 我戴耳机玩
+fr: Quand Jarvis est à l'arrêt :
+zh: Jarvis 暂停时：
+fr: – se taire (plus aucune annonce)
+zh: – 保持安静（不再播报）
+fr: – écouter la touche « parler »
+zh: – 响应“说话”键
 fr: Réglages de la voix (nom, voix, langue, micro)
 zh: 语音设置（名字、声音、语言、麦克风）
 fr: Ouvrir
@@ -793,6 +799,10 @@ fr: Changer
 zh: 更改
 fr: Le jeu lit aussi ses annonces (Son > Volume de diffusion système) : mets-le à 0 pour ne pas les entendre deux fois.
 zh: 游戏也会朗读自己的播报（声音 > 系统播报音量）：把它调到 0，就不会听到两遍。
+fr: Jarvis à l'arrêt
+zh: Jarvis 暂停
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). La case suivante : à l'arrêt, maintenir la touche « parler » le fait quand même écouter, sans dire son nom.
+zh: Jarvis 有两种状态：开启时，说出他的名字他就会听；暂停时（“停止”键或“暂停”），他不再听。勾选后：暂停时他也保持安静（不再播报，也没有提示音）。下一个选项：暂停时，按住“说话”键仍能让他听，无需说他的名字。
 fr: Casque
 zh: 耳机
 fr: Avec un casque, Jarvis entend ton « oui » ou ton « non » pendant qu'il pose sa question : plus besoin d'attendre le bip. Sans casque, ne coche pas : le micro l'entendrait parler, il pourrait se répondre à lui-même et tourner en boucle.
@@ -845,6 +855,10 @@ fr: {0} pompes à eau
 zh: {0} 个抽水站
 fr: {0} centrales géothermiques
 zh: {0} 座地热发电站
+fr: {0} panneaux solaires
+zh: {0} 块太阳能板
+fr: {0} éoliennes
+zh: {0} 台风力涡轮机
 fr: Je lance les drones ?
 zh: 要我派出无人机吗？
 fr: Mise en production.
@@ -861,6 +875,8 @@ fr: Bétonnage arrêté.
 zh: 地基铺设已停止。
 fr: Le bétonnage est déjà en cours.
 zh: 地基铺设已在进行中。
+fr: Rien à bétonner sur {0} : il ne reste que l'eau que je garde près de tes {1} pompes à eau.
+zh: {0} 上没有需要铺设的了：只剩我在你的 {1} 个抽水站旁保留的水。
 fr: {0} est déjà entièrement bétonnée.
 zh: {0}已全部铺满地基。
 fr: {0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge.
@@ -873,19 +889,177 @@ fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le
 zh: 需要 {0} 个地基和约 {1} 沙土。机甲中有 {2} 个地基和 {3} 沙土。
 fr: Je m'arrêterai quand il n'y en aura plus.
 zh: 用完时我会停下。
-fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
-zh: 注意：行星有 {0} % 在水下。铺设地基会填平水面，抽水站将停止工作。
+fr: Attention : {0} % de la planète est sous l'eau. Le béton la comble, sauf l'eau près de tes {1} pompes à eau, que je garde.
+zh: 注意：行星有 {0}% 在水下。地基会填平它，但保留你 {1} 台抽水站附近的水。
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler.
+zh: 注意：行星有 {0}% 在水下。地基会把它填平。
 fr: Je bétonne ?
 zh: 要开始铺设吗？
+fr: {0} est bétonnée à {1} %.
+zh: {0} 已铺设 {1}%。
+fr: Zone de production en jaune, le reste en rouge.
+zh: 生产区为黄色，其余为红色。
+fr: Tes fondations (stations, coffres de la planète et mécha) suffisent pour tout finir.
+zh: 你的地基（物流站、星球上的箱子和机甲）足够全部完成。
+fr: Avec tes fondations (stations, coffres de la planète et mécha), je peux faire environ {0} % de ce qu'il reste.
+zh: 用你的地基（物流站、星球上的箱子和机甲），我能完成剩余部分的约 {0}%。
+fr: Ça prendra environ {0} % de ton sable.
+zh: 这将用掉你约 {0}% 的沙土。
+fr: Il te manque du sable : tu en as environ {0} % de ce qu'il faut.
+zh: 你的沙土不够：只有所需的约 {0}%。
+fr: Je repeins aussi les fondations d'une autre couleur (gratuit).
+zh: 我也会重新涂色其他颜色的地基（免费）。
+fr: Je garde un lac autour de tes {0} pompes à eau.
+zh: 我会在你的 {0} 个抽水站周围保留一片湖。
+fr: Aucune pompe à eau : je comble toute l'eau.
+zh: 没有抽水站：我会填满所有的水。
+fr: (Détail : {0} cases à poser, {1} à repeindre, {2} fondations disponibles.)
+zh: （明细：{0} 格待铺设，{1} 格待重新涂色，可用地基 {2} 个。）
 fr: Tu as quitté la planète. Rien n'est bétonné.
 zh: 你已离开行星。没有铺设任何地基。
 fr: Bétonnage lancé. Je te préviens quand c'est fini.
 zh: 已开始铺设地基。完成后我会通知你。
 fr: {0} fondations posées, {1} cases repeintes, {2} de sable.
 zh: 铺设 {0} 个地基，重新上色 {1} 格，消耗 {2} 沙土。
+fr: Mesure : {0} cases couvertes ({1} de plus qu'au départ), {2} fondations parties de ton stock.
+zh: 实测：{0} 格已覆盖（比开始时多 {1} 格），你的库存中用掉了 {2} 个地基。
 fr: tu as quitté la planète
 zh: 你已离开行星
 fr: il manque du sable
 zh: 沙土不足
 fr: il manque des fondations
 zh: 地基不足
+
+# ---- 01w Raser.cs
+fr: Rien à démonter sur {0}.
+zh: {0} 上没有可拆除的东西。
+fr: Tes stations temporaires sont encore pleines à {0} % : attends que les vaisseaux les vident avant de relancer.
+zh: 你的临时物流站还有 {0}% 满：等运输船清空后再重新执行。
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations, entrepôts et réservoirs non vides gardés.
+zh: {0}：要拆除 {1} 个建筑，其中 {2} 个虚影；保留 {3} 个物流站、非空仓库和储液罐。
+fr: Puis j'évacue : les ressources rangées sur la planète partent dans des stations temporaires, les demandées d'abord. J'évacue ?
+zh: 然后撤离：星球上存放的资源放进临时物流站，有需求的优先。要撤离吗？
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas va dans des entrepôts à côté de toi. Je rase ?
+zh: 所有东西都放进你的背包；放不下的放进你旁边的储物仓。要清空吗？
+fr: Tu as quitté la planète. Rien n'est démonté.
+zh: 你已离开行星。什么都没有拆除。
+fr: Sûr ? Tout sera démonté sur {0}, sauf les stations logistiques et le pod de départ. Pas de retour en arrière. Je rase vraiment ?
+zh: 确定吗？{0} 上的所有建筑都会被拆除，物流运输站和初始舱除外。无法撤销。真的要拆光吗？
+fr: Pas encore de démontage depuis le lancement du jeu.
+zh: 游戏启动以来还没有拆除过。
+fr: Au sol sur {0} : {1} objets, {2} sortes.
+zh: {0} 地面上：{1} 个物品，{2} 种。
+fr: Entrepôts sur {0} : {1}, {2} cases libres sur {3}.
+zh: {0} 上的仓库：{1} 个，{3} 格中空 {2} 格。
+fr: {0} bâtiments démontés sur {1}.
+zh: 已在 {1} 上拆除 {0} 座建筑。
+fr: Je m'arrête : plus de place dans ton inventaire ni dans tes entrepôts. {0} bâtiments restent.
+zh: 我停下了：你的背包和仓库都没有空间了。还剩 {0} 个建筑。
+fr: {0} n'ont pas pu l'être.
+zh: {0} 座无法拆除。
+fr: Ce qui ne rentrait pas dans ton inventaire est dans {0} entrepôts à côté de toi.
+zh: 背包放不下的东西在你旁边的 {0} 个储物仓里。
+fr: Les fluides sont dans {0} réservoirs.
+zh: 流体在 {0} 个储液罐里。
+fr: {0} objets ajoutés aux stations de la planète qui en avaient déjà.
+zh: {0} 个物品补进了星球上已有该物品的物流站。
+fr: Il manque des entrepôts : {0} objets restent au sol.
+zh: 储物仓不够：{0} 个物品留在地上。
+fr: Rien à évacuer : plus de ressources rangées sur la planète.
+zh: 没有可撤离的：星球上已没有存放的资源。
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes, dont {3} demandées ailleurs ; {4} entrepôts et réservoirs vidés démontés.
+zh: 撤离：{0} 个临时物流站，{2} 种共 {1} 个物品，其中 {3} 种其他地方有需求；拆除了 {4} 个清空的仓库和储液罐。
+fr: Il manque des stations interstellaires dans ton inventaire pour tout évacuer.
+zh: 你的背包里星际物流站不够，无法全部撤离。
+fr: Temporaire
+zh: 临时
+
+# ---- 01z Blocs.cs
+fr: Les blocs sont déjà peints.
+zh: 这些区块已经涂好了。
+fr: Tu as quitté la planète. Rien n'est peint.
+zh: 你已离开这颗行星。没有涂色。
+fr: Blocs peints : la production en rouge, les fondations en jaune.
+zh: 区块已涂色：生产区为红色，地基区为黄色。
+fr: {0} blocs de production, dont {1} pour les fondations. Je les peins en rouge, les fondations en jaune ?
+zh: {0} 个生产区块，其中 {1} 个生产地基。要把它们涂成红色，地基区涂成黄色吗？
+
+# ---- 01zf Espace.cs
+fr: Message n° {0}
+zh: 第 {0} 号讯息
+
+# ---- 21 Jarvis Cortex.cs
+fr: Cortex en ligne.
+zh: Cortex 已上线。
+
+# ---- 21c IA.cs
+fr: Journal de BepInEx introuvable : {0}
+zh: 找不到 BepInEx 日志：{0}
+fr: {0} erreurs depuis le lancement du jeu, dont {1} qui citent Jarvis.
+zh: 游戏启动以来有 {0} 个错误，其中 {1} 个提到 Jarvis。
+fr: Les {0} plus récentes (la dernière en haut) :
+zh: 最近的 {0} 个（最新的在最上面）：
+fr: Pas encore d'historique de la voix ({0}).
+zh: 还没有语音记录（{0}）。
+fr: Par jour : phrases comprises, score moyen, sous le seuil.
+zh: 每天：听懂的句子、平均分、低于阈值的数量。
+fr: seuil {0}
+zh: 阈值 {0}
+fr: Commandes les moins bien comprises (score moyen, nombre) :
+zh: 最难听懂的命令（平均分、次数）：
+fr: Phrases sous le seuil (les 30 dernières) :
+zh: 低于阈值的句子（最近 30 条）：
+
+# ---- 21d Espace.cs
+fr: dans le vide, à {0} de {1}
+zh: 在虚空中，距 {1} {0}
+fr: donne {0}, délai {1}
+zh: 给予 {0}，冷却 {1}
+fr: Le repère est désactivé dans les réglages.
+zh: 标记已在设置中关闭。
+fr: Rien à lire pour l'instant.
+zh: 暂时没有可读取的内容。
+fr: Ce message n'est pas encore détecté.
+zh: 这个还没有被探测到。
+fr: Communicateur de la Nuée des ombres
+zh: 黑雾通讯器
+fr: Repère posé sur {0} : {1}, à {2}. C'est toi qui voles.
+zh: 已在 {0} 上设置标记：{1}，距离 {2}。由你来飞。
+fr: Par sorte d'objet : récoltés, en attente du délai, rien à prendre.
+zh: 按物体种类：已收集、冷却中、无可收集。
+fr: Messages cosmiques : {0} dans la galaxie, {1} détectés, {2} trouvés.
+zh: 宇宙讯息：星系中共 {0} 个，已探测 {1} 个，已发现 {2} 个。
+fr: Communicateur de la Nuée des ombres : près de {0}, à {1}.
+zh: 黑雾通讯器：在 {0} 附近，距离 {1}。
+fr: Autres objets de l'espace (doodads) : {0}.
+zh: 其他太空物体（doodads）：{0}。
+
+# ---- Plus utilisées (à effacer quand plus besoin)
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas est perdu. Je rase ?
+zh: 所有东西都放进你的背包；放不下的会丢失。要清空吗？
+fr: Puis j'évacue : ce qui est rangé sur la planète et demandé par une station va dans des stations temporaires. J'évacue ?
+zh: 然后撤离：星球上存放的、被物流站需求的物品，放进临时物流站。要撤离吗？
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes demandés ailleurs ; {3} entrepôts et réservoirs vidés démontés.
+zh: 撤离：{0} 个临时物流站，{2} 种共 {1} 个被其他地方需求的物品；拆除了 {3} 个清空的仓库和储液罐。
+fr: Rien à évacuer : aucun objet rangé autour de toi n'est demandé par une station.
+zh: 没有可撤离的：你周围存放的物品都没有物流站需求。
+fr: À l'arrêt, Jarvis se tait (plus aucune annonce)
+zh: 暂停时 Jarvis 保持安静（不再播报）
+fr: Touche « parler » à l'arrêt
+zh: 暂停时“说话”键有效
+fr: Puis j'évacue : ce qui est rangé autour de toi et demandé par une station va dans des stations temporaires. J'évacue ?
+zh: 然后撤离：你周围存放的、被物流站需求的物品，放进临时物流站。要撤离吗？
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). Dans tous les cas, maintenir la touche « parler » le fait écouter tout de suite, sans dire son nom, même à l'arrêt.
+zh: Jarvis 有两种状态：开启时，说出他的名字他就会听；暂停时（“停止”键或“暂停”），他不再听。勾选后：暂停时他也保持安静（不再播报，也没有提示音）。无论哪种情况，按住“说话”键都能让他立刻听，无需说他的名字，即使在暂停时。
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
+zh: 注意：行星有 {0} % 在水下。铺设地基会填平水面，抽水站将停止工作。
+fr: Rien à évacuer : aucun objet rangé sur la planète n'est demandé par une station.
+zh: 没有可撤离的：星球上存放的物品都没有物流站需求。
+fr: Muet à l'arrêt (la touche « parler » marche toujours)
+zh: 暂停时静音（“说话”键仍然有效）
+fr: Muet à l'arrêt
+zh: 暂停时静音
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations et entrepôts non vides gardés.
+zh: {0}：要拆除 {1} 个建筑，其中 {2} 个虚影；保留 {3} 个物流站和非空仓库。
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations gardées.
+zh: {0}：要拆除 {1} 座建筑，其中 {2} 个蓝图虚影；保留 {3} 座物流站。

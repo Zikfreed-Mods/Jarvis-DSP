@@ -68,6 +68,13 @@ namespace JarvisDSP
             Historique.Commande("annonce", code.ToString(), (lieu + " " + nom).Trim());
         }
 
+        // Voix de Cortex (Zikfreed, 11/12) : texte libre, dit par la voix avec une autre voix que celle de Jarvis (code 190).
+        public static void DireCortex(string texte)
+        {
+            if (string.IsNullOrEmpty(texte)) return;
+            Ajouter(190, "", texte.Replace('|', '/').Replace("\r", "").Replace('\n', ' ').Trim());
+        }
+
         // « depuis » absent : donne seulement le dernier numéro, sans ressasser les anciennes.
         public static string Depuis(Dictionary<string, string> a)
         {

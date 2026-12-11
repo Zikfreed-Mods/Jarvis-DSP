@@ -1,0 +1,95 @@
+# 한국어 사용 설명서 (런처 안의 "How to use" 창). 런처와 음성은 아직 한국어가 없으므로 버튼 이름과 음성 명령은 영어 그대로입니다.
+[mode_emploi]
+⚠ 음성 인식은 아직 한국어를 지원하지 않습니다. 곧 추가됩니다. 그때까지는 창 위쪽에서 English를 고르세요: Jarvis는 영어를 알아듣고 영어로 대답합니다.
+
+필요한 것
+• Windows 10 또는 11, Steam판 Dyson Sphere Program, 마이크.
+• 영어 Windows 음성 인식: Windows 설정 > 시간 및 언어 > 언어 및 지역 > English (United States) > 언어 옵션 > 음성 인식.
+
+설치
+1. 창 위쪽에서 English를 고르세요.
+2. "Install Jarvis"를 누르세요. 아직 모드 프로필이 없으면 런처가 하나("Jarvis")를 만들고, 게임의 모드 로더인 BepInEx를 Thunderstore에서 내려받습니다.
+3. "Play"를 누르세요. 게임이 Jarvis와 함께 시작됩니다. 처음에는 런처가 r2modman처럼 게임 폴더에 작은 파일 두 개(winhttp.dll, doorstop_config.ini)를 넣습니다: 이 파일이 없으면 어떤 모드도 실행되지 않습니다. Steam에서 바로 실행하면 모드 없이 시작됩니다.
+4. "Settings"에서 "Create the desktop shortcut"을 누르세요. 이 창을 건너뛰려면 "starts the game directly"를 체크하세요.
+
+업데이트
+"Update"는 최신 버전을 받아 설치합니다. "Settings"에서 체크하지 않으면 아무것도 저절로 확인하지 않습니다.
+
+자동 설치가 안 될 때
+1. r2modman을 설치하세요(아래 버튼). r2modman에서 Dyson Sphere Program을 고르고, 프로필을 만들고, xiaoye97의 "BepInExPack"을 설치하세요(Online 탭).
+2. 릴리스 페이지(아래 버튼)에서 "Jarvis_Voice_DSP-<버전>.zip"을 받아("Source code" 아님) 압축을 풀고(오른쪽 클릭 > 모두 압축 풀기) "Installer Jarvis.cmd"를 더블클릭하세요.
+3. r2modman에서 "Start modded"로 게임을 시작하세요.
+
+JARVIS 사용법
+1. 처음 한 번: "Set up Jarvis"(이름과 마이크 테스트)와 "Set up voices"(목소리, Listen으로 들어 보기).
+2. "Play"로 게임을 시작하세요: 음성이 함께 시작되고 "Jarvis, online"이라고 말합니다.
+3. 게임 중에는 이름을 부른 뒤 요청을 영어로 말하세요: "Jarvis, energy", "Jarvis, the threat", "Jarvis, what is blocked". 또는 "talk" 키(게임 옵션의 키 설정 페이지)를 누른 채로 이름 없이 말하세요.
+4. "Jarvis, open the manual"은 모든 명령을 보여 줍니다. "Jarvis, settings"는 이 런처를 다시 엽니다.
+5. 게임을 바꾸는 일은 모두 먼저 물어봅니다: "Jarvis, yes" 또는 "Jarvis, no"로 대답하세요.
+
+백신 프로그램
+런처와 음성 프로그램은 서명되어 있지 않습니다(서명은 비쌉니다). Windows가 "Windows의 PC 보호"를 보여 주면 "추가 정보"를 누른 뒤 "실행"을 누르세요. 파일이 사라지면 백신의 격리 목록을 확인하세요.
+
+PC 밖으로 나가는 것
+게임 중에는 아무것도 없습니다: 음성 인식은 Windows의 오프라인 기능입니다. "Install", "Update", "Check"만 인터넷에 연결합니다(Jarvis는 GitHub, BepInEx는 Thunderstore). Jarvis는 절대 메카를 조종하지 않습니다.
+
+[mode_emploi_r2modman]
+⚠ 음성 인식은 아직 한국어를 지원하지 않습니다. 곧 추가됩니다. 그때까지는 창 위쪽에서 English를 고르세요: Jarvis는 영어를 알아듣고 영어로 대답합니다.
+
+필요한 것
+• Windows 10 또는 11, Steam판 Dyson Sphere Program, 마이크.
+• 영어 Windows 음성 인식: Windows 설정 > 시간 및 언어 > 언어 및 지역 > English (United States) > 언어 옵션 > 음성 인식.
+
+설치와 업데이트
+Jarvis는 다른 모드처럼 r2modman으로 설치하고 업데이트합니다. 이 런처는 설정용입니다: 언어(위쪽), 이름과 마이크("Set up Jarvis"), 목소리("Set up voices"), AI("Set up Cortex"), "Settings".
+
+플레이
+• r2modman에서: "Start modded".
+• 또는 여기서: "Play"는 r2modman을 열지 않고 이 프로필로 게임을 시작합니다. 처음에는 런처가 r2modman처럼 게임 폴더에 작은 파일 두 개(winhttp.dll, doorstop_config.ini)를 넣습니다. Steam에서 바로 실행하면 모드 없이 시작됩니다.
+• "Settings"에서: "Create the desktop shortcut".
+
+게임 중
+"Jarvis, settings" 또는 게임 옵션의 Jarvis 탭이 이 런처를 다시 엽니다.
+
+JARVIS 사용법
+1. 처음 한 번: "Set up Jarvis"(이름과 마이크 테스트)와 "Set up voices"(목소리, Listen으로 들어 보기).
+2. "Play"로 게임을 시작하세요: 음성이 함께 시작되고 "Jarvis, online"이라고 말합니다.
+3. 게임 중에는 이름을 부른 뒤 요청을 영어로 말하세요: "Jarvis, energy", "Jarvis, the threat", "Jarvis, what is blocked". 또는 "talk" 키(게임 옵션의 키 설정 페이지)를 누른 채로 이름 없이 말하세요.
+4. "Jarvis, open the manual"은 모든 명령을 보여 줍니다. "Jarvis, settings"는 이 런처를 다시 엽니다.
+5. 게임을 바꾸는 일은 모두 먼저 물어봅니다: "Jarvis, yes" 또는 "Jarvis, no"로 대답하세요.
+
+백신 프로그램
+런처와 음성 프로그램은 서명되어 있지 않습니다(서명은 비쌉니다). Windows가 "Windows의 PC 보호"를 보여 주면 "추가 정보"를 누른 뒤 "실행"을 누르세요. 파일이 사라지면 백신의 격리 목록을 확인하세요.
+
+PC 밖으로 나가는 것
+아무것도 없습니다: 음성 인식은 Windows의 오프라인 기능이고, 이 런처는 인터넷에 연결하지 않습니다. Jarvis는 절대 메카를 조종하지 않습니다.
+
+[mode_emploi_cortex]
+⚠ 음성 인식은 아직 한국어를 지원하지 않습니다. 곧 추가됩니다. 버튼 이름은 영어 런처 기준입니다.
+
+JARVIS CORTEX란
+AI(Claude, ChatGPT, Qwen…)를 게임에 연결하는 선택 사항인 두 번째 모드입니다: 행성, 연구, 메카를 읽고, 드론이 건설할 유령 건물을 놓을 수도 있습니다. Jarvis가 필요합니다. AI가 없으면 아무 일도 하지 않습니다.
+
+설치
+• GitHub 런처에서: "Install / Update", 그다음 "Jarvis + Cortex".
+• Cortex는 아직 Thunderstore에 없습니다: r2modman을 쓴다면 GitHub 런처를 받으세요(아래 "Releases page" 버튼).
+• 이 PC에 설치된 AI도 필요합니다: Claude 앱(Code 탭), VS Code, Claude Code, ChatGPT Codex, Qwen Code… 브라우저 채팅은 게임에 닿을 수 없습니다.
+
+연결
+1. "Play"로 게임을 한 번 시작하세요: Cortex가 AI 폴더(Documents\Dyson Sphere Program\Jarvis IA)를 만듭니다.
+2. 게임이 실행 중일 때 "Set up Cortex"(주황색 버튼)를 열고 "Copy the connection prompt"를 누르세요.
+3. AI와의 대화에 붙여 넣고(Ctrl+V) 보내세요. 게임을 읽을 권한(127.0.0.1:8770, 이 PC 안)을 물으면 "예, 다시 묻지 않기"로 대답하세요: 읽기만 합니다.
+4. 게임이 "Cortex online"이라고 말하고 창에 "Cortex connected"가 표시됩니다. 새 대화에서는 문장을 다시 붙여 넣으세요.
+
+아직 이 PC에 AI가 없다면
+1. "Set up Cortex" 아래쪽: 목록에서 AI(Claude Code, ChatGPT Codex, Qwen Code 또는 "Other AI…")를 고르고 "Install and connect"를 누르세요. 설치되어 있지 않으면 설치 페이지가 열립니다: 설치한 뒤 다시 누르세요.
+2. 게임이 실행 중이면 AI 폴더에서 명령 창이 열리고 AI에게 인사합니다. Claude Code는 영어로 질문합니다:
+• 폴더 신뢰: "1. Yes, I trust this folder"를 고르고 Enter를 누르세요. 안내되는 권한 2개는 게임 읽기 두 가지(127.0.0.1:8770)뿐입니다.
+• 로그인을 요청하면(또는 /login을 입력하면): "1. Claude account with subscription"(Claude 구독)을 고르세요. Console("Anthropic Console", 사용량 과금)은 고르지 마세요. 브라우저가 한 번 열립니다.
+3. 게임이 "Cortex online"이라고 말하고 창에 "Cortex connected"가 표시됩니다.
+
+사용법
+AI 창에서 말을 거세요: "왜 기초가 안 오지?", "티타늄 농장은 어디에 지을까?", "행성을 기초로 덮어 줘". 게임을 바꾸는 일은 AI가 게임 안에서 질문하고, 당신이 "Jarvis, yes"로 대답합니다. AI의 목소리는 "Set up voices"에서 고릅니다.
+
+PC 밖으로 나가는 것
+게임을 시작할 때는 아무것도 나가지 않습니다. AI에게 말을 걸면, 질문과 AI가 게임에서 읽은 내용이 당신의 계정으로 AI 서비스(Anthropic, OpenAI, Alibaba…)를 거칩니다. 주의: Cortex는 관리자처럼 게임 전체를 읽습니다. 발견의 재미를 망칠 수 있는 명령도 있어서, AI는 당신이 요청할 때만 그 명령을 씁니다.

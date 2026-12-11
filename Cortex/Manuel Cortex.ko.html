@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis Cortex — 설명서</title>
+<style>
+  :root { --fond: #f6f5f2; --carte: #ffffff; --texte: #1f2328; --doux: #5b636b; --trait: #d9d6cf; --accent: #c4561a; --code: #f0ede6; --ecrit: #a3271b; --lit: #2d6a3e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #16181b; --carte: #1f2226; --texte: #e6e3dc; --doux: #9aa1a8; --trait: #33373c; --accent: #f0883e; --code: #2a2e33; --ecrit: #f07167; --lit: #7bc98f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header { padding: 28px 32px 12px; max-width: 1500px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .2px; }
+  h1 span { color: var(--accent); }
+  .sous { color: var(--doux); margin: 0 0 16px; }
+  #recherche { width: 100%; max-width: 520px; padding: 9px 12px; font: inherit; border: 1px solid var(--trait); border-radius: 8px; background: var(--carte); color: var(--texte); }
+  main { max-width: 1500px; margin: 0 auto; padding: 8px 32px 40px; columns: 2 640px; column-gap: 22px; }
+  details { break-inside: avoid; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; margin: 0 0 18px; padding: 4px 18px 10px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 10px 0 6px; list-style: none; }
+  summary::before { content: "▸ "; color: var(--accent); }
+  details[open] > summary::before { content: "▾ "; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 20px; }
+  code { background: var(--code); border-radius: 4px; padding: 1px 5px; font: 13px Consolas, monospace; }
+  .cmd { border-top: 1px solid var(--trait); padding: 9px 0 6px; }
+  .cmd:first-of-type { border-top: 0; }
+  .cmd b { font-family: Consolas, monospace; font-size: 14px; }
+  .etiq { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 10px; padding: 0 8px; margin-left: 6px; vertical-align: 1px; }
+  .lit { color: var(--lit); border: 1px solid var(--lit); }
+  .ecrit { color: var(--ecrit); border: 1px solid var(--ecrit); }
+  .args { color: var(--doux); font-size: 13.5px; }
+  .regle { border-left: 3px solid var(--accent); padding-left: 10px; }
+  .base { color: var(--doux); border: 1px solid var(--doux); }
+  .plus { border-left: 3px solid var(--accent); padding-left: 8px; margin: 4px 0 6px; }
+  .plus b:first-child { color: var(--accent); }
+  .prevu { font-style: italic; color: var(--doux); }
+  .cache { display: none; }
+  footer { text-align: center; color: var(--doux); font-size: 13px; padding: 0 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Jarvis <span>Cortex</span> — 설명서</h1>
+  <p class="sous">Jarvis는 목소리, Cortex는 두뇌.</p>
+  <p class="regle"><b>⚠ 음성 인식은 아직 한국어를 지원하지 않습니다. 곧 추가됩니다.</b> 그때까지 Jarvis에게는 영어로 말하세요. 당신의 AI는 한국어로 답합니다.</p>
+  <input id="recherche" type="search" placeholder="명령어나 단어 검색 (메카, 유령, 기초…)" autofocus>
+</header>
+<main id="contenu">
+
+<details open>
+  <summary>Cortex란</summary>
+  <p><b>Cortex가 없어도 Jarvis는 훌륭한 집사입니다</b>. 질문에 답하고 명령을 실행하지만, "전부 아니면 전무"입니다 (행성 전체, 모든 광맥). 인터넷도 AI도 필요 없습니다.</p>
+  <p><b>Cortex에 AI를 연결하면 집사가 생각하기 시작합니다.</b> AI는 거의 당신처럼 게임을 봅니다. 공장, 재고, 행성, 하이브, 당신의 메카, 그리고 열린 창의 글자까지. 무엇이 잘못됐는지 이해하고 무엇을 해야 할지 알려 줍니다. 슈퍼히어로 슈트 속 조수처럼 관찰하고, 계산하고, 조언합니다… 그리고 "예"라고 말하는 사람은 언제나 당신입니다.</p>
+  <p class="plus"><b>한 문장으로</b>: Cortex 없는 Jarvis는 신문을 읽습니다. Cortex를 단 Jarvis는 신문을 읽고, 경제를 이해하고, 무엇을 사야 할지 알려 줍니다.</p>
+  <p class="args">AI는 게임의 거의 모든 것을 읽을 수 있지만 정직하게 플레이합니다. 당신의 연구로 드러난 것만 말합니다. Cortex는 Jarvis가 필요하며, 당신이 AI에게 질문하기 전까지는 아무것도 PC 밖으로 나가지 않습니다.</p>
+</details>
+
+<details open>
+  <summary>AI 연결하기</summary>
+  <ul>
+    <li><b>Jarvis + Cortex</b>를 설치합니다 (런처의 <b>Update</b> 창).</li>
+    <li>Jarvis와 함께 게임을 시작합니다. 플레이 중에 Jarvis는 <code>http://127.0.0.1:8770/</code>에서 글로 답합니다 (당신의 PC에서만).</li>
+    <li>PC에서 명령을 실행할 수 있는 AI를 사용하세요. 예: 본인 계정의 <b>Claude Code</b> (유료 키 불필요).</li>
+    <li><b>가장 쉬운 방법</b>: 게임이 실행 중일 때 런처에서 <b>Set up Cortex (your AI)</b>(주황색 버튼)를 열고 <b>Copy the connection prompt</b>를 누른 뒤, AI와의 대화에 붙여 넣어 보내세요. 게임이 "Cortex online"이라고 말합니다. AI는 Cortex가 만든 <code>Documents\Dyson Sphere Program\Jarvis IA</code> 폴더에서도 지침을 찾습니다.</li>
+    <li><b>아직 이 PC에 AI가 없나요?</b> 같은 창 아래쪽에서 AI를 고른 뒤 <b>Install and connect</b>를 누르세요.</li>
+    <li>그다음엔 평소처럼 말하면 됩니다: "내 공장이 왜 막혔어?", "가진 걸로 튼튼한 메카를 만들어 줘"…</li>
+  </ul>
+  <p class="args">연결 거부 = 게임이 꺼져 있거나 Jarvis 없이 시작됨. 개발자는 명령을 직접 호출할 수도 있습니다: <code>curl -s http://127.0.0.1:8770/resume</code>.</p>
+  <p class="args">Jarvis의 음성은 아직 한국어를 알아듣지 못합니다. 명령은 영어로 말하고, Jarvis의 답도 영어입니다. 당신의 AI는 당신의 언어로 답합니다.</p>
+</details>
+
+<details open>
+  <summary>규칙 (항상)</summary>
+  <ul class="regle">
+    <li><b>기본은 읽기 전용.</b> 게임을 바꾸는 일은 먼저 묻습니다 ("기초를 깔까요?"). 예 또는 아니오를 답하는 건 AI가 아니라 <b>당신</b>입니다.</li>
+    <li><b>메카 자동 조종은 없습니다.</b> AI는 표식을 두고, 비행은 당신이 합니다.</li>
+    <li><b>메카 디자인을 대신 적용하지 않습니다</b>: "적용" 클릭은 당신의 몫입니다.</li>
+    <li><b>치트 없음</b>: Jarvis는 당신의 연구로 알 수 있는 것만 말합니다. 숨겨진 정보 = 어떤 연구가 부족한지 알려 줍니다.</li>
+    <li><b>시작 포드는 절대 건드리지 않습니다</b> (메카가 처음 나타나는 건물): 일부 멀티플레이 모드와 Steam 업적이 이것에 달려 있습니다. 없애고 싶으면 직접 해체하세요.</li>
+    <li>짧은 답: 문제, 원인, 행동. 우선순위는 최대 세 개.</li>
+  </ul>
+  <p><span class="etiq lit">읽기</span> 표시 명령은 아무것도 바꾸지 않습니다. <span class="etiq ecrit">쓰기</span> 표시 명령은 게임을 바꾸며, 당신이 명령할 때만 실행됩니다.</p>
+  <p><span class="etiq base">(Jarvis)</span> 표시 명령은 Jarvis에 음성으로 이미 있습니다. Jarvis는 "전부 아니면 전무"입니다. <b>Cortex 추가</b> 줄은 AI가 당신의 게임에 맞춰 무엇을 더하는지 알려 줍니다.</p>
+</details>
+
+<details open>
+  <summary>어디서 시작할까</summary>
+  <div class="cmd"><b>/guide</b><span class="etiq lit">읽기</span><p>AI가 가장 먼저 읽을 것: 누가 무엇을 하는지, 게임 조회 방법, 규칙, 필요별 도구.</p></div>
+  <div class="cmd"><b>/resume</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">읽기</span><p>게임 전체 요약.</p></div>
+  <div class="cmd"><b>/recherches</b><span class="etiq lit">읽기</span><p>현재 위치: 단계 (화이트 큐브 전인지 후인지), 매트릭스, 완료한 연구, 업그레이드, 진행 중, 다음. 처음 보는 게임에서는 먼저 읽으세요.</p></div>
+  <div class="cmd"><b>/aide</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">읽기</span><p>Jarvis와 Cortex의 모든 명령 목록.</p></div>
+</details>
+
+<details>
+  <summary>공장 이해하기</summary>
+  <div class="cmd"><b>/goulots</b>, <b>/production</b>, <b>/objet?nom=</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">읽기</span><p>기계를 막는 것과 그 이유. 아이템별 생산과 소비. 아이템을 행성별로 (재고, 생산자).</p></div>
+  <div class="cmd"><b>/energie</b>, <b>/stations</b>, <b>/minerais</b>, <b>/filon</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">읽기</span><p>전력, 물류 스테이션, 채굴 중인 광맥과 남은 기간.</p></div>
+  <div class="cmd"><b>/evolution?heures=2&amp;quoi=</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">읽기</span><p>무엇이 바뀌었는지 (위협, 전력, 생산, 병목, 광맥). 당신의 PC에 남은 기록 기준.</p>
+    <p class="plus"><b>Cortex 추가</b>: Jarvis는 숫자를 읽어 줍니다. AI는 그것을 엮어서 (병목 + 재고 + 변화) 무엇을 할지 최대 세 가지 우선순위로 알려 줍니다.</p></div>
+  <div class="cmd"><b>/lignes?objet=</b><span class="etiq lit">읽기</span><p>한 아이템을 행성 사이에서 누가 누구에게 공급하는지: 공급과 수요, 재고, 수송선 사거리, 최소 적재량, 워프. 수요마다 닿는 공급과 닿지 않는 공급.</p></div>
+  <div class="cmd"><b>/surveiller?planete=&amp;station=&amp;objet=</b><span class="etiq lit">읽기</span><p>Jarvis가 타워 안 아이템 재고를 지켜보다가 절반이 되면 스스로 알립니다 (실제로 들어오는 양으로 계산한 남은 시간 포함). 그다음 "타워 가득". 아이템 없이: 감시 목록. <code>retirer=1</code>로 중지.</p></div>
+</details>
+
+<details>
+  <summary>건설하기</summary>
+  <p>AI는 <b>유령</b>(건설 대기 건물)을 놓습니다. 드론은 당신이 "예"라고 한 뒤에만 짓습니다.</p>
+  <div class="cmd"><b>/planete?nom=</b><span class="etiq lit">읽기</span><p>건설 관점에서 본 행성: 광상 (위치, 채굴 여부, 광맥별 전력), 발전소, 스테이션, 빈 채굴기, 파괴된 기지의 구멍. <code>gisement=n</code>: 한 광상의 광맥.</p></div>
+  <div class="cmd"><b>/foreuse?gisement=n</b><span class="etiq lit">읽기</span><p>광상을 가장 많이 덮는 채굴기의 위치와 각도, 그리고 다음 단계 (돌리기 또는 옮기기).</p></div>
+  <div class="cmd"><b>/fantome?objet=&amp;lat=&amp;lon=&amp;angle=</b><span class="etiq ecrit">쓰기</span><p>건물 유령을 놓습니다 (도 단위, 북쪽과 동쪽이 양수). 드론은 당신의 "예"를 기다립니다.</p></div>
+  <div class="cmd"><b>/fantomes</b><span class="etiq ecrit">쓰기</span><p>대기 중인 유령. <code>valider=1</code>은 당신의 "예"에서만, <code>annuler=1</code>은 제거, <code>tous=1</code>은 주변 전부.</p></div>
+  <div class="cmd"><b>/exploiter</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">쓰기</span><p>유령으로 행성을 개발합니다 (지열, 고급 채굴기, 스테이션, 전력), 풍력 단지 (<code>eolien=1</code>)와 태양광 단지 (<code>solaire=1</code>). 용암 행성에서는: 지열 먼저, 용암 위에는 절대 기초를 깔지 않습니다. 질문 후 당신의 "예".</p>
+    <p class="plus"><b>Cortex 추가</b>: Jarvis는 모든 광맥을 캡니다. AI는 부족한 것만 캐고 (<code>minerais=fer,silice</code>), 다음 에너지 단지에 어느 행성을 고를지 알려 줍니다.</p></div>
+  <div class="cmd"><b>/geothermie</b><span class="etiq lit">읽기</span><p>행성의 지열 발전소: 세기, 간섭, MW. <code>carte=1</code>: 용암, 빈자리와 그 세기.</p></div>
+</details>
+
+<details>
+  <summary>지면</summary>
+  <div class="cmd"><b>/betonner</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">쓰기</span><p>메카 기초 도구의 색과 무늬로 행성 전체에 기초를 깝니다. 질문 후 당신의 "예". <code>etat=1</code> = 진행 상황.</p></div>
+  <div class="cmd"><b>/beton?couleur=&amp;zone=1</b><span class="etiq ecrit">쓰기</span><p>Cortex 버전: 원하는 색 (이름 또는 번호), <code>zone=1</code> = 생산 구역을 노란색으로, 기초는 행성의 스테이션과 상자에서도 가져옵니다. 비용을 알려 주고 당신의 "예"를 기다립니다. <code>fin=1</code>로 중지.</p></div>
+  <div class="cmd"><b>/peindre?lat=&amp;lon=&amp;rayon=&amp;couleur=</b><span class="etiq ecrit">쓰기</span><p>원 안에 이미 깔린 기초를 무료로 다시 칠합니다.</p></div>
+  <div class="cmd"><b>/blocs</b><span class="etiq ecrit">쓰기</span><p>생산 블록을 표시합니다: 건물 버스는 빨간색, 기초 블록은 노란색 (무료, 이미 깔린 기초). <code>voir=1</code>: 목록만. 질문 후 당신의 "예".</p></div>
+  <div class="cmd"><b>/reboucher</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">쓰기</span><p>행성에 있는 파괴된 기지의 구멍을 모두 메웁니다 (당신의 기초와 흙으로). 질문 후 당신의 "예".</p>
+    <p class="plus"><b>Cortex 추가</b> <span class="prevu">(예정)</span>: 일부 구멍만. 예를 들어 광맥 근처나 앞으로 건설할 자리.</p></div>
+  <div class="cmd"><b>/raser</b>, <b>evacuer=1</b>, <b>etat=1</b><span class="etiq ecrit">쓰기</span><p>물류 스테이션, 시작 포드, 가득 찬 창고와 탱크를 제외하고 행성 전체를 해체합니다. 플레이어의 "예"가 두 번 필요합니다 (음성). 인벤토리에 들어가지 않는 것은 메카 옆에 놓은 창고 기둥과 탱크로 갑니다. 공간이 없으면 멈추고, 땅에 떨어지는 것은 없습니다. <code>evacuer=1</code>: 그다음 자원 (건물은 절대 아님)은 "Temporary" 성간 스테이션으로 가서 수송선이 가져갑니다. <code>etat=1</code>: 마지막 결과.</p>
+    <p class="plus"><b>Cortex 추가</b> <span class="prevu">(예정)</span>: 한 구역만, 타워를 제외한 전부, 또는 한 종류의 건물만 철거 ("오래된 채굴기 치워 줘").</p></div>
+</details>
+
+<details>
+  <summary>메카</summary>
+  <p>AI는 게임의 정확한 공식으로 메카를 설계합니다. 편집기를 열고 디자인을 불러오거나 만들지만, <b>적용은 절대 하지 않습니다</b>: 클릭은 당신이 합니다.</p>
+  <div class="cmd"><b>/mecha</b><span class="etiq lit">읽기</span><p>적용된 디자인과 편집기 안의 디자인 (무게, 에너지, 내구도), 뼈별 장갑, 8개 슬롯 (재료와 색), 30가지 재료와 "이 디자인 전체를 이 재료로" 및 그 비용, 디자인 예비분.</p></div>
+  <div class="cmd"><b>/mecha?guide=1</b><span class="etiq lit">읽기</span><p>모든 지식: 게임의 공식, 디자인의 구조, "멋진 디자인"의 규칙.</p></div>
+  <div class="cmd"><b>/mecha?etapes=&lt;재료&gt;</b><span class="etiq lit">읽기</span><p>뼈별 강화를 가장 이득이 큰 순서로, 당신의 재고 (인벤토리와 공장) 기준으로. 게임 초반에 이상적: 가장 효과 큰 부위부터 강화합니다.</p></div>
+  <div class="cmd"><b>/mecha?creer=&lt;재료&gt;&amp;nom=</b>, <b>peindre=</b><span class="etiq ecrit">쓰기</span><p>메카 디자인에 사본을 만듭니다 (전체를 한 재료로, 또는 <code>etapes=k</code>로 처음 몇 단계만, 또는 다시 칠해서 신체 부위별 두 가지 톤). 기존 디자인을 덮어쓰지 않습니다.</p></div>
+  <div class="cmd"><b>/mecha?ouvrir=1</b>, <b>charger=&lt;디자인&gt;</b><span class="etiq lit">읽기</span><p>편집기를 열고 (게임은 일시 정지) 디자인을 불러옵니다. 적용하지는 않습니다.</p></div>
+  <p class="args">알아 두면 좋은 점: 뼈마다 채움 한계가 있습니다 (넘으면 큐브가 거의 효과가 없음). 모든 재료의 내구도를 두 배로 해도 HP는 약 +1,700뿐. 옮긴 재료는 디자인 예비분에 남고, 디자인을 바꾸면 예전 장갑도 그리로 돌아갑니다.</p>
+</details>
+
+<details>
+  <summary>전투와 탐사</summary>
+  <div class="cmd"><b>/menace</b>, <b>/defense</b>, <b>/purge</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">읽기</span><p>다크 포그, 당신의 방어, 목표별 성계 소탕.</p></div>
+  <div class="cmd"><b>/ressource?nom=</b>, <b>/ou?produit=|trouve=</b>, <b>/mesplanetes</b>, <b>/lieux</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">읽기</span><p>광석이나 아이템을 찾을 곳, 당신의 행성, 알려진 천체.</p></div>
+  <div class="cmd"><b>/combat</b>, <b>/graines</b>, <b>/itineraire</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">쓰기</span><p>함대, 씨앗, 비행 표식: <b>당신이 명령할 때만</b>. AI가 스스로 시작하지 않습니다.</p>
+    <p class="plus"><b>Cortex 추가</b>: 하이브를 치기 전에 AI가 그 구성, 당신의 함대, 메카, 예비분을 읽고 계획을 제안합니다 (무엇을 먼저 칠지, 무엇을 가져갈지).</p></div>
+</details>
+
+<details>
+  <summary>게임의 코드와 화면</summary>
+  <div class="cmd"><b>/fiche?quoi=recettes|batiments|objets&amp;nom=</b><span class="etiq lit">읽기</span><p>설치된 버전의 정확한 수치 (메뉴에서도 작동). 긴 답: 파일로 저장하세요.</p></div>
+  <div class="cmd"><b>/ui</b><span class="etiq lit">읽기</span><p>열린 창 (<code>fenetres=1</code>), 당신이 보는 그대로의 창 글자 (<code>type=UIxxx&amp;textes=1</code>), 창의 트리.</p></div>
+  <div class="cmd"><b>/erreurs</b><span class="etiq lit">읽기</span><p>게임 시작 이후 모드의 오류. 가장 최근 것이 맨 위. 이제 스크린샷이 필요 없습니다: AI에게 "오류가 났어, 봐 줘"라고 말하세요. 설명해 주고 수정을 제안할 수도 있습니다.</p>
+    <p class="plus"><b>주의</b>: 당신의 PC에서 한 수정은 공식과 다른 버전이 되고, 다음 업데이트가 덮어씁니다. 수정 내용을 보내 주세요 (버그 보고 또는 GitHub 제안): 모두에게 도움이 됩니다.</p></div>
+  <div class="cmd"><b>/voix?jours=7</b><span class="etiq lit">읽기</span><p>음성이 날마다 알아들은 것: 문장, 평균 점수, 놓친 문장, 가장 잘 못 알아듣는 명령 (<code>detail=1</code>: 놓친 문장). 점수가 떨어지면 AI가 마이크 테스트를 다시 하거나 당신의 말투를 명령에 추가하자고 제안합니다. 발음하기 어려운 단어가 있다면 큰 도움이 됩니다.</p></div>
+  <div class="cmd"><b>/espace</b>, <b>cap=n</b><span class="etiq lit">읽기</span><p>은하의 우주 메시지: 몇 개인지, 무엇을 탐지하거나 찾았는지, 위치, 거리; <code>cap=n</code>은 탐지한 메시지에 표시를 놓습니다. 주의: Cortex는 관리자처럼 게임 전체를 읽습니다; <code>spoil=1</code>은 아직 찾지 못한 것도 보여 주어 발견의 재미를 망칠 수 있습니다: 당신이 요청할 때만 AI가 사용합니다.</p></div>
+  <div class="cmd"><b>/touches</b>, <b>/annonces</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">읽기</span><p>당신의 키. Jarvis가 읽어 주는 게임 알림.</p></div>
+</details>
+
+<details>
+  <summary>예정</summary>
+  <p class="prevu">아직 Cortex에 없는 것: 앞으로 올 기능.</p>
+  <div class="cmd"><b>철거 ++와 메우기 ++</b><p>구역 선택, 타워 유지, 한 종류의 건물만, 일부 구멍만.</p></div>
+  <div class="cmd"><b>한국어 음성</b><p>Jarvis가 다른 로컬 음성 인식 엔진 (인터넷 없이)으로 한국어를 알아듣게 될 예정입니다.</p></div>
+</details>
+
+<p class="args">AI가 번역했습니다: 수정 환영합니다. 헷갈리면 영어판과 비교해 보세요.</p>
+</main>
+<footer>Jarvis Cortex 0.3.0 · AI (Claude)와 함께 제작 · 모든 것은 당신의 PC에 남습니다</footer>
+<script>
+  const champ = document.getElementById('recherche');
+  const blocs = [...document.querySelectorAll('#contenu details')];
+  const sans = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  champ.addEventListener('input', () => {
+    const q = sans(champ.value.trim());
+    blocs.forEach(d => {
+      const lignes = [...d.querySelectorAll('.cmd, p, li')];
+      if (!q) { d.classList.remove('cache'); lignes.forEach(l => l.classList.remove('cache')); return; }
+      let vu = sans(d.querySelector('summary').textContent).includes(q);
+      lignes.forEach(l => { const ok = vu || sans(l.textContent).includes(q); l.classList.toggle('cache', !ok); });
+      const trouve = vu || lignes.some(l => !l.classList.contains('cache'));
+      d.classList.toggle('cache', !trouve);
+      if (trouve) d.open = true;
+    });
+  });
+</script>
+</body>
+</html>

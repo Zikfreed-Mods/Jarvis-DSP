@@ -1,0 +1,1065 @@
+﻿# MOD の返答（日本語）。フランス語から AI で翻訳しました：修正を歓迎します（GitHub issues）。各項目：「fr:」がコード内の原文、次の「ja:」が訳文。{0}、{1}… = 値；\n = 改行。空欄 = フランス語。
+
+# ---- 01 JarvisDSP.cs
+fr: Le jeu ne répond pas (chargement en cours, ou fenêtre en arrière-plan figée).
+ja: ゲームが応答しません（読み込み中、またはバックグラウンドのウィンドウが固まっています）。
+fr: Aucune partie en cours (menu principal ou chargement).
+ja: 進行中のゲームがありません（メインメニューまたは読み込み中）。
+fr: (sur {0})
+ja: （{0}）
+fr: (disponible sur {0}, attendu sur {1})
+ja: （{0} にあり、{1} で必要）
+fr: produit hors machines classiques (collecteur, fractionneur, récepteur...)
+ja: 通常の機械以外で生産（採集機、分留塔、受信機など）
+fr: aucun producteur ici, stock {0} : voir le transport
+ja: ここに生産者なし、在庫 {0}：輸送を確認
+fr: AUCUNE production
+ja: 生産なし
+fr: producteurs SANS COURANT ({0}/{1})
+ja: 電力のない生産者（{0}/{1}）
+fr: en amont, manque de {0} ({1}/{2} producteurs à l'arrêt)
+ja: 上流で {0} が不足（{1}/{2} の生産者が停止）
+fr: produit mais pas acheminé ({0}/{1} producteurs pleins) : transport
+ja: 生産されているが運ばれていない（{0}/{1} の生産者が満杯）：輸送
+fr: capacité insuffisante : {0}/min possible pour {1}/min demandés
+ja: 能力不足：必要 {1}/分 に対して {0}/分 まで
+fr: capacité suffisante, répartition ou transport à vérifier ({0}/{1} en marche)
+ja: 能力は十分、分配か輸送を確認（{0}/{1} が稼働中）
+fr: aucun
+ja: なし
+fr: . Bloque aussi :
+ja: 。ほかにも詰まらせているもの：
+fr: (+{0} autres)
+ja: （ほか {0}）
+fr: Préciser ?nom=
+ja: ?nom= を指定してください
+fr: Objet introuvable : {0}
+ja: アイテムが見つかりません：{0}
+fr: Plusieurs objets : {0}
+ja: 複数のアイテム：{0}
+fr: {0} : ni produit ni consommé pour l'instant.
+ja: {0}：今のところ生産も消費もされていません。
+fr: Total : {0}
+ja: 合計：{0}
+fr: Attendu par {0} machines. Cause : {1}
+ja: {0} 台の機械が必要としています。原因：{1}
+fr: prod {0}/min (réf {1}), conso {2}/min (réf {3}), stock {4}
+ja: 生産 {0}/分（参照 {1}）、消費 {2}/分（参照 {3}）、在庫 {4}
+fr: , producteurs {0}/{1} en marche
+ja: 、生産者 {0}/{1} が稼働中
+fr: , {0} en manque
+ja: 、{0} が材料不足
+fr: , {0} pleins
+ja: 、{0} が満杯
+fr: , {0} sans courant
+ja: 、{0} が電力なし
+fr: , {0} réseaux sur {1}
+ja: 、電力網 {1} のうち {0}
+fr: , {0} réseau sur {1}
+ja: 、電力網 {1} のうち {0}
+fr: , à {0}
+ja: 、{0}
+fr: , satisfaction {0}
+ja: 、充足率 {0}
+fr: , {0} réseau(x) en déficit
+ja: 、{0} の電力網が不足
+fr: , {0} générateur(s) sans combustible
+ja: 、{0} 台の発電機が燃料切れ
+fr: , accumulé {0}J
+ja: 、蓄電 {0}J
+fr: ({0} sans combustible)
+ja: （{0} が燃料切れ）
+fr: {0} planète(s) sans souci
+ja: 問題のない惑星 {0} 個
+fr: Assez de courant partout
+ja: どこも電力は十分
+fr: Manque de courant : {0}
+ja: 電力不足：{0}
+fr: . Et {0} autres planètes
+ja: 。ほかに {0} 個の惑星
+fr: . Générateurs sans combustible : {0}
+ja: 。燃料切れの発電機：{0}
+fr: et {0} autres
+ja: ほか {0}
+fr: Stations : {0} ; batterie <10% : {1} ; interstellaires sans vaisseau : {2} ; avec vaisseaux mais sans propulseur de distorsion : {3} ; sans drone : {4}
+ja: ステーション：{0}；バッテリー 10% 未満：{1}；船のない星間ステーション：{2}；船はあるが空間歪曲器なし：{3}；ドローンなし：{4}
+fr: mode pacifique
+ja: 平和モード
+fr: ennemi passif
+ja: 受動的な敵
+fr: trêve : encore {0}
+ja: 休戦：残り {0}
+fr: Ruche {0} ({1}) : niveau {2}, menace {3}, vagues {4}, unités {5}
+ja: ハイブ {0}（{1}）：レベル {2}、脅威 {3}、攻撃 {4} 回、ユニット {5}
+fr: , ATTAQUE EN COURS
+ja: 、攻撃中
+fr: Base au sol numéro {0} sur {1} : rasée, trou ouvert
+ja: 地上基地 {0} 番（{1}）：破壊済み、穴あり
+fr: Base au sol numéro {0} sur {1} : niveau {2}, menace {3}, vagues {4}, unités {5}
+ja: 地上基地 {0} 番（{1}）：レベル {2}、脅威 {3}、攻撃 {4} 回、ユニット {5}
+fr: Défense {0} : {1} tourelles, {2} sans munitions
+ja: 防衛 {0}：タワー {1} 基、弾薬切れ {2} 基
+fr: {0} ruche(s)/base(s) proches sous 50% de menace
+ja: 近くの脅威 50% 未満のハイブ/基地 {0}
+fr: {0} ruche(s) sans menace dans d'autres systèmes
+ja: ほかの星系の脅威のないハイブ {0}
+fr: AUCUNE recherche en cours
+ja: 進行中の研究なし
+fr: niv. {0}
+ja: レベル {0}
+fr: , reste {0}
+ja: 、残り {0}
+fr: , À L'ARRÊT
+ja: 、停止中
+fr: Cubes : {0}
+ja: マトリクス：{0}
+fr: File : {0}
+ja: キュー：{0}
+fr: vide
+ja: 空
+fr: {0} sur {1} : {2} restants, {3}/min
+ja: {0}（{1}）：残り {2}、{3}/分
+fr: , épuisé dans {0}
+ja: 、{0} で枯渇
+fr: , pas d'extraction
+ja: 、採掘なし
+fr: Icarus n'est pas sur une planète exploitée.
+ja: イカロスは開発済みの惑星にいません。
+fr: {0} à {1} m :
+ja: {0}、{1} m：
+fr: pétrole, ne s'épuise pas complètement (le débit baisse)
+ja: 原油、完全には枯渇しません（産出量が下がります）
+fr: {0} restants, {1}/{2} filons exploités, {3} foreuse(s)
+ja: 残り {0}、採掘中の鉱脈 {1}/{2}、採鉱機 {3} 台
+fr: dont {0} à l'arrêt (pleine ou sans courant)
+ja: うち {0} 台が停止中（満杯または電力なし）
+fr: , pas exploité
+ja: 、未採掘
+fr: , inépuisable avec tes recherches
+ja: 、あなたの研究で無尽蔵
+fr: -> partie exploitée vidée dans {0}
+ja: -> 採掘中の部分は {0} で空
+fr: (à plein régime {0}/min : {1})
+ja: （全力で {0}/分：{1}）
+fr: {0} : produit {1}, demandé {2}, voiles {3}, structure {4}/{5}, cellules {6}/{7}
+ja: {0}：発電 {1}、要求 {2}、ソーラーセイル {3}、フレーム {4}/{5}、セル {6}/{7}
+fr: aucune
+ja: なし
+
+# ---- 01a Journal.cs
+fr: Pas encore assez de relevés ({0}). Il en faut deux, un toutes les 5 minutes.
+ja: 記録がまだ足りません（{0}）。5 分ごとに 1 回、2 回分必要です。
+fr: stable à {0}
+ja: {0} で安定
+fr: Ruche {0} ({1}) :
+ja: ハイブ {0}（{1}）：
+fr: Base au sol {0} ({1}) :
+ja: 地上基地 {0}（{1}）：
+fr: NOUVELLE, niveau {0}, menace {1}, unités {2}
+ja: 新規、レベル {0}、脅威 {1}、ユニット {2}
+fr: menace {0}, niveau {1}, unités {2}
+ja: 脅威 {0}、レベル {1}、ユニット {2}
+fr: , {0} vague(s) lancée(s)
+ja: 、攻撃 {0} 回発生
+fr: {0} ({1}) : disparue
+ja: {0}（{1}）：消滅
+fr: {0} ruches ou bases sans changement
+ja: 変化のないハイブまたは基地 {0}
+fr: Nuée des ombres : rien à signaler
+ja: ダークフォグ：特に異常なし
+fr: Énergie {0} : demande {1}, capacité {2}
+ja: 電力 {0}：需要 {1}、能力 {2}
+fr: , satisfaction tombée à {0}
+ja: 、充足率が {0} に低下
+fr: Stock en baisse, {0} : {1} (prod {2}/min, conso {3}/min)
+ja: 在庫減少、{0}：{1}（生産 {2}/分、消費 {3}/分）
+fr: Production en baisse, {0} : {1} par minute
+ja: 生産減少、{0}：毎分 {1}
+fr: Production en hausse, {0} : {1} par minute
+ja: 生産増加、{0}：毎分 {1}
+fr: Production : pas de changement marquant
+ja: 生産：目立った変化なし
+fr: Objet introuvable dans le journal : {0}
+ja: ログにアイテムが見つかりません：{0}
+fr: (heure | prod/min | conso/min | stock)
+ja: （時刻 | 生産/分 | 消費/分 | 在庫）
+fr: Goulot qui s'aggrave, {0} : {1} machines bloquées
+ja: ボトルネック悪化、{0}：{1} 台の機械が停止
+fr: Goulot qui s'améliore, {0} : {1} machines bloquées
+ja: ボトルネック改善、{0}：{1} 台の機械が停止
+fr: Filon {0} sur {1} : {2}, vide dans {3} à ce rythme
+ja: 鉱脈 {0}（{1}）：{2}、このペースで {3} 後に空
+
+# ---- 01b Copilote.cs
+fr: {0} années-lumière
+ja: {0} 光年
+fr: {0} unités astronomiques
+ja: {0} 天文単位
+fr: . Attention, {0} est sur la route. Fais un détour
+ja: 。注意、{0} が進路上にあります。迂回してください
+fr: Distorsion impossible jusque là : pas assez d'énergie ni de recharge. Mets du combustible dans le mécha
+ja: そこまでワープできません：エネルギーも充電も足りません。メカに燃料を入れてください
+fr: Environ {0} en distorsion
+ja: ワープで約 {0}
+fr: Environ {0} à vitesse maximale
+ja: 最高速度で約 {0}
+fr: , {0} arrêts et {1} de recharge
+ja: 、停止 {0} 回、充電 {1}
+fr: , {0} arrêt et {1} de recharge
+ja: 、停止 {0} 回、充電 {1}
+fr: , mais il faut {0} de recharge pour l'atteindre
+ja: 、ただし到達には {0} の充電が必要
+fr: . Attention, pas assez de propulseurs de distorsion : {0} pour {1}
+ja: 。注意、空間歪曲器が足りません：{1} に対して {0}
+fr: . Sans distorsion, c'est très long
+ja: 。ワープなしだと非常に長くかかります
+fr: {0} secondes
+ja: {0} 秒
+fr: {0} minutes
+ja: {0} 分
+fr: {0} heures
+ja: {0} 時間
+
+# ---- 01c Vol.cs
+fr: la ruche {0}
+ja: ハイブ {0}
+fr: Ruche du système {0}
+ja: {0} 星系のハイブ
+fr: Base numéro {0}
+ja: 基地 {0} 番
+fr: , menace à {0}
+ja: 、脅威 {0}
+fr: Menace {0}
+ja: 脅威 {0}
+fr: Le repère de navigation est désactivé dans la configuration du mod
+ja: ナビゲーションマーカーは MOD の設定で無効になっています
+fr: Itinéraire remis
+ja: 航路を戻しました
+fr: Itinéraire annulé
+ja: 航路をキャンセルしました
+fr: Je ne connais pas de planète ou d'étoile de ce nom : {0}
+ja: その名前の惑星や恒星は知りません：{0}
+fr: Tu es déjà sur {0}
+ja: もう {0} にいます
+fr: Tu n'as encore aucune usine
+ja: まだ工場がありません
+fr: Tu es déjà dessus
+ja: もうその上にいます
+fr: Je ne connais pas encore ta dernière planète
+ja: 最後の惑星がまだわかりません
+fr: Je ne trouve pas la menace numéro {0}
+ja: 脅威 {0} 番が見つかりません
+fr: Aucune menace dans tes systèmes
+ja: あなたの星系に脅威はありません
+fr: Je ne trouve pas cette ruche
+ja: そのハイブが見つかりません
+fr: Il faut être en vol dans l'espace
+ja: 宇宙を飛行中である必要があります
+fr: Aucune étoile droit devant
+ja: 真正面に恒星はありません
+fr: Retour au cap précédent, {0}
+ja: 前の航路に戻ります、{0}
+fr: Aucun itinéraire en cours
+ja: 進行中の航路はありません
+fr: Cap sur {0}
+ja: {0} へ航路設定
+
+# ---- 01d Ordres.cs
+fr: Rien à annuler
+ja: 取り消すものはありません
+fr: Les ordres de combat sont désactivés (launcher, Paramètres)
+ja: 戦闘命令は無効になっています（ランチャー、設定）
+fr: Le mécha est détruit
+ja: メカが破壊されています
+fr: Impossible en distorsion
+ja: ワープ中は不可能です
+fr: Ferme d'abord la fenêtre ouverte
+ja: まず開いているウィンドウを閉じてください
+fr: Mode combat annulé, la flotte rentre
+ja: 戦闘モードをキャンセル、艦隊は帰還中
+fr: Mode combat. {0}
+ja: 戦闘モード。{0}
+fr: Fin du mode combat
+ja: 戦闘モード終了
+fr: Au sol : {0}.
+ja: 地上：{0}。
+fr: Dans l'espace : {0}
+ja: 宇宙：{0}
+fr: Flotte au sol
+ja: 地上艦隊
+fr: Flotte spatiale
+ja: 宇宙艦隊
+fr: La flotte rentre
+ja: 艦隊は帰還中
+fr: Ordres : mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+ja: 命令：mode, quitter, lancer, rappeler, rentrer, evasion, scan, reserves, rapport, pertes, attaquer, etat
+fr: {0} indisponible
+ja: {0} は使用不可
+fr: {0} : toutes dehors
+ja: {0}：すべて出撃中
+fr: {0} : toutes prêtes
+ja: {0}：すべて準備完了
+fr: Dehors
+ja: 出撃中
+fr: . Prêtes : {0}
+ja: 。準備完了：{0}
+fr: Prêtes
+ja: 準備完了
+fr: Décochées
+ja: チェックなし
+fr: Sans vaisseau
+ja: 艦船なし
+fr: Pas de flotte en distorsion
+ja: ワープ中は艦隊なし
+fr: Aucune flotte disponible
+ja: 使える艦隊がありません
+fr: La flotte est désactivée dans l'écran de combat
+ja: 艦隊は戦闘画面で無効になっています
+fr: Impossible de sortir la flotte ici
+ja: ここでは艦隊を出せません
+fr: Je ne connais pas l'unité {0}
+ja: ユニット {0} は知りません
+fr: Énergie du mécha trop basse
+ja: メカのエネルギーが低すぎます
+fr: . Unité décochée : {0}
+ja: 。チェックなしのユニット：{0}
+fr: L'unité {0} est déjà dehors
+ja: ユニット {0} はすでに出撃中
+fr: La flotte est déjà dehors
+ja: 艦隊はすでに出撃中
+fr: Aucun vaisseau prêt
+ja: 準備のできた艦船はありません
+fr: Unité {0} lancée
+ja: ユニット {0} 発進
+fr: Une unité lancée
+ja: ユニット 1 つ発進
+fr: {0} unités lancées
+ja: ユニット {0} つ発進
+fr: Aucune flotte dehors
+ja: 出撃中の艦隊はありません
+fr: La flotte revient
+ja: 艦隊が戻ってきます
+fr: , couvre {0} de la planète avec {1} générateurs
+ja: 、発電機 {1} 基で惑星の {0} をカバー
+fr: , couvre {0} de la planète avec {1} générateur
+ja: 、発電機 {1} 基で惑星の {0} をカバー
+fr: Il faut être sur une planète
+ja: 惑星にいる必要があります
+fr: Attaque en cours.
+ja: 攻撃を受けています。
+fr: {0} tourelles, {1} sans munitions
+ja: タワー {0} 基、弾薬切れ {1} 基
+fr: {0} tourelles, toutes armées
+ja: タワー {0} 基、すべて装填済み
+fr: Pas de bouclier
+ja: シールドなし
+fr: Bouclier chargé à {0}
+ja: シールド充電 {0}
+fr: Aucune base ennemie active
+ja: 活動中の敵基地はありません
+fr: {0} bases ennemies, la plus menaçante est la numéro {1}, à {2}
+ja: 敵基地 {0}、最も脅威が高いのは {1} 番、{2}
+fr: {0} base ennemie, la numéro {1}, à {2}
+ja: 敵基地 {0}、{1} 番、{2}
+fr: Je ne connais pas cette touche
+ja: そのキーは知りません
+
+# ---- 01f Rapport de combat.cs
+fr: , et {0} autres
+ja: 、ほか {0}
+fr: Ennemis détruits : {0}. Vaisseaux perdus : {1}
+ja: 撃破した敵：{0}。失った艦船：{1}
+fr: . Bâtiments perdus : {0}
+ja: 。失った建物：{0}
+fr: Aucun vaisseau perdu
+ja: 失った艦船はありません
+fr: Vaisseaux perdus, {0} : {1}
+ja: 失った艦船、{0}：{1}
+fr: . Bâtiments perdus, {0} : {1}
+ja: 。失った建物、{0}：{1}
+fr: . Ennemis détruits : {0}
+ja: 。撃破した敵：{0}
+fr: Rien n'a été détruit pendant ce combat
+ja: この戦闘では何も破壊されませんでした
+
+# ---- 01g Bataille.cs
+fr: noyau
+ja: コア
+fr: noyaux
+ja: コア
+fr: usine
+ja: 工場
+fr: usines
+ja: 工場
+fr: tourelle
+ja: タワー
+fr: tourelles
+ja: タワー
+fr: récepteur
+ja: 受信機
+fr: récepteurs
+ja: 受信機
+fr: bouclier
+ja: シールド
+fr: boucliers
+ja: シールド
+fr: pont
+ja: ブリッジ
+fr: ponts
+ja: ブリッジ
+fr: vaisseau
+ja: 艦船
+fr: vaisseaux
+ja: 艦船
+fr: {0} bases rasées, trous ouverts
+ja: 破壊済みの基地 {0}、穴あり
+fr: 1 base rasée, trou ouvert
+ja: 破壊済みの基地 1、穴あり
+fr: . Elle est morte
+ja: 。ハイブは死んでいます
+fr: , {0} autres morceaux debout
+ja: 、ほかに {0} 個の部品が残っています
+fr: , {0} graines
+ja: 、ファイアシード {0}
+fr: , {0} graine
+ja: 、ファイアシード {0}
+fr: , mais le jeu la compte encore vivante
+ja: 、ただしゲームはまだ生きているとみなしています
+fr: racine {0}, relais {1}, graines {2}, bâtiments {3}, morceaux {4}
+ja: ルート {0}、中継ステーション {1}、ファイアシード {2}、建物 {3}、部品 {4}
+fr: Il faut être sur la planète
+ja: その惑星にいる必要があります
+fr: Bases de {0}
+ja: {0} の基地
+fr: Aucune ruche ici, on est entre deux étoiles
+ja: ここにハイブはありません、恒星の間にいます
+fr: Aucune ruche active dans ce système
+ja: この星系に活動中のハイブはありません
+fr: Pas de ruche {0} active dans ce système
+ja: この星系に活動中のハイブ {0} はありません
+fr: {0} est trop loin pour un scan
+ja: {0} はスキャンするには遠すぎます
+fr: {0}, niveau {1}
+ja: {0}、レベル {1}
+fr: , {0} relais
+ja: 、中継ステーション {0}
+fr: . Plus rien à détruire
+ja: 。破壊するものはもうありません
+fr: , sauf
+ja: 、ただし
+fr: Noyau actif
+ja: コア稼働中
+fr: Noyau détruit
+ja: コア破壊済み
+fr: . Attention, le remplissage automatique de la flotte est coupé
+ja: 。注意、艦隊の自動補充がオフです
+fr: . On attaque quoi ?
+ja: 。何を攻撃しますか？
+fr: Réserves de {0}. Matière {1}, énergie {2}
+ja: {0} の備蓄。物質 {1}、エネルギー {2}
+fr: matière {0}/{1}, énergie {2}/{3}, matière produite {4}, dépensée {5}
+ja: 物質 {0}/{1}、エネルギー {2}/{3}、生産した物質 {4}、消費 {5}
+fr: Aucun combat suivi. Dis d'abord : scanne la ruche
+ja: 追跡中の戦闘はありません。まず「ハイブをスキャン」と言ってください
+fr: {0} sur {1}
+ja: {1} のうち {0}
+fr: Rien à compter ici
+ja: ここには数えるものがありません
+fr: Noyau de {0} détruit, mais il reste {1} relais
+ja: {0} のコアを破壊、ただし中継ステーションが {1} 残っています
+fr: , surtout vers {0}
+ja: 、主に {0} 方向
+fr: , vers {0}
+ja: 、{0} 方向
+fr: . Je mets le cap ?
+ja: 。航路を設定しますか？
+fr: Plus de {0}
+ja: {0} はもうありません
+fr: les relais
+ja: 中継ステーション
+fr: la graine
+ja: ファイアシード
+fr: les bases
+ja: 基地
+fr: Il n'y en a pas au sol
+ja: 地上にはありません
+fr: les {0} ennemis
+ja: 敵の {0}
+fr: les {0} des bases
+ja: 基地の {0}
+fr: Il faut être dans l'espace
+ja: 宇宙にいる必要があります
+fr: Rien à attaquer ici, on est entre deux étoiles
+ja: ここに攻撃するものはありません、恒星の間にいます
+fr: Il n'y en a pas sur une ruche
+ja: ハイブにはありません
+fr: le noyau de {0}
+ja: {0} のコア
+fr: les {0} de {1}
+ja: {1} の {0}
+fr: Ces cibles sont encore protégées. Détruis le reste d'abord
+ja: これらの目標はまだ守られています。先に残りを破壊してください
+fr: {0} ici
+ja: ここに {0}
+fr: Noyau déjà détruit.
+ja: コアは破壊済みです。
+fr: ce qui l'entourait
+ja: その周りにあったもの
+fr: Aucune graine dans le coin
+ja: 近くにファイアシードはありません
+fr: Aucun relais dans ce système
+ja: この星系に中継ステーションはありません
+fr: Aucune base sur cette planète
+ja: この惑星に基地はありません
+fr: Je ne trouve aucune cible sur {0}
+ja: {0} に目標が見つかりません
+fr: La cible la plus proche est à {0} mètres, trop loin pour la flotte. Rapproche-toi, chef
+ja: 一番近い目標は {0} メートル先で、艦隊には遠すぎます。近づいてください、ボス
+fr: Cible à {0} unités astronomiques. La flotte fait demi-tour à 2. Rapproche-toi, chef
+ja: 目標は {0} 天文単位先。艦隊は 2 で引き返します。近づいてください、ボス
+fr: . J'ai coché « Attaquer les structures »
+ja: 。「構造物を攻撃」にチェックを入れました
+fr: . J'ai coché l'attaque des relais
+ja: 。中継ステーションへの攻撃にチェックを入れました
+fr: La flotte attaque {0}
+ja: 艦隊が {0} を攻撃
+fr: Évasion
+ja: 回避
+fr: . Cap sur {0}
+ja: 。{0} へ航路設定
+fr: . Attention, {0} est sur la route
+ja: 。注意、{0} が進路上にあります
+fr: Évasion annulée
+ja: 回避をキャンセル
+fr: . La flotte revient
+ja: 。艦隊が戻ってきます
+
+# ---- 01h Recherche et graines.cs
+fr: Retour au cap précédent
+ja: 前の航路に戻ります
+fr: Je n'ai rien demandé
+ja: 何も聞いていません
+fr: D'accord
+ja: 了解
+fr: Préciser ?produit= ou ?trouve=
+ja: ?produit= か ?trouve= を指定してください
+fr: Tu n'en produis nulle part
+ja: どこでも生産していません
+fr: Sur {0}
+ja: {0}
+fr: , {0} par minute
+ja: 、毎分 {0}
+fr: , {0} en stock
+ja: 、在庫 {0}
+fr: . Aussi sur {0}
+ja: 。ほかに {0}
+fr: , à {0} mètres
+ja: 、{0} メートル先
+fr: Aucune station n'en a
+ja: 持っているステーションはありません
+fr: Ici même
+ja: ちょうどここ
+fr: , station {0}
+ja: 、ステーション {0}
+fr: , {0} dedans
+ja: 、中に {0}
+fr: Base principale : {0}
+ja: メインの基地：{0}
+fr: , elle fabrique {0} sortes de bâtiments
+ja: 、{0} 種類の建物を製造
+fr: {0} planètes avec des bâtiments. Les plus grosses : {1}
+ja: 建物のある惑星 {0} 個。大きいもの：{1}
+fr: {0} planète avec des bâtiments. Les plus grosses : {1}
+ja: 建物のある惑星 {0} 個。大きいもの：{1}
+fr: {0} ({1}) : {2} bâtiments
+ja: {0}（{1}）：建物 {2}
+fr: {0} kilomètres
+ja: {0} キロメートル
+fr: vers {0}, à {1}
+ja: {0} 方向、{1} 先
+fr: . Elle se plantera dans {0}
+ja: 。{0} 後に着地します
+fr: , {0} en distorsion
+ja: 、ワープで {0}
+fr: . Je ne vois que ce système. Il faudrait {0}
+ja: 。この星系しか見えません。{0} が必要です
+fr: Aucune graine en vue
+ja: ファイアシードは見当たりません
+fr: {0} graines en route. La plus proche va {1}
+ja: ファイアシード {0} 個が移動中。一番近いものは {1}
+fr: Une graine {0}
+ja: ファイアシード 1 個 {0}
+fr: . Je mets le cap dessus ?
+ja: 。そこへ航路を設定しますか？
+fr: Graine {0}
+ja: ファイアシード {0}
+fr: Elle n'est plus là
+ja: もういません
+fr: Cap sur la graine annulé
+ja: ファイアシードへの航路をキャンセル
+fr: Cap sur la graine
+ja: ファイアシードへ航路設定
+fr: . On y va ?
+ja: 。行きますか？
+
+# ---- 01i Exploration.cs
+fr: l'exploration de l'univers niveau {0}
+ja: 宇宙探査レベル {0}
+fr: géante gazeuse
+ja: ガス惑星
+fr: océan
+ja: 海洋
+fr: {0} veines
+ja: 鉱脈 {0}
+fr: . {0} planètes cachées. Pour en voir plus, il faudrait {1}
+ja: 。隠れた惑星 {0} 個。もっと見るには {1} が必要です
+fr: J'étudie {0} planètes. Redemande dans une minute
+ja: {0} 個の惑星を調べています。1 分後にもう一度聞いてください
+fr: Aucune planète connue n'en a
+ja: 持っている既知の惑星はありません
+fr: {0}, à {1}
+ja: {0}、{1} 先
+fr: . {0} autres
+ja: 。ほか {0}
+fr: . {0} autre
+ja: 。ほか {0}
+fr: Tout ce qui est demandé tourne comme prévu
+ja: 要求されたものはすべて計画どおり稼働中
+fr: {0} : {1} du prévu, {2} sur {3} par minute
+ja: {0}：計画の {1}、毎分 {3} のうち {2}
+fr: Purge arrêtée
+ja: 掃討を停止
+fr: Il faut être dans un système
+ja: 星系にいる必要があります
+fr: La Nuée des ombres est désactivée dans cette partie
+ja: このゲームではダークフォグが無効です
+fr: Système {0} déjà propre
+ja: {0} 星系はすでに掃討済み
+fr: {0} niveau {1}
+ja: {0} レベル {1}
+fr: {0} relais
+ja: 中継ステーション {0}
+fr: {0} planètes occupées
+ja: 占領された惑星 {0} 個
+fr: {0} planète occupée
+ja: 占領された惑星 {0} 個
+fr: Purge de {0}.
+ja: {0} の掃討。
+fr: Elle est jeune : on commence par {0}
+ja: 若いハイブです：{0} から始めます
+fr: On commence par {0}
+ja: {0} から始めます
+fr: Il ne reste que des relais en vol
+ja: 残っているのは飛行中の中継ステーションだけです
+fr: {0} est trop forte pour l'instant.
+ja: {0} は今のところ強すぎます。
+fr: On commence ici, {0} : {1}
+ja: ここから始めます、{0}：{1}
+fr: On commence par {0} : {1}
+ja: {0} から始めます：{1}
+fr: {0} bases
+ja: 基地 {0}
+fr: {0} base
+ja: 基地 {0}
+
+# ---- 01j Balises.cs
+fr: numéro {0}
+ja: {0} 番
+fr: à droite
+ja: 右
+fr: à gauche
+ja: 左
+fr: droit devant
+ja: 真正面
+fr: devant, {0}
+ja: 前方、{0}
+fr: derrière, {0}
+ja: 後方、{0}
+fr: derrière toi
+ja: あなたの後ろ
+fr: à {0} mètres
+ja: {0} メートル先
+fr: Tu n'as aucune balise holographique
+ja: ホログラムビーコンがありません
+fr: Je ne connais pas de balise de ce nom : {0}
+ja: その名前のビーコンは知りません：{0}
+fr: Balise {0}
+ja: ビーコン {0}
+fr: , sur {0}
+ja: 、{0}
+fr: {0} balises.
+ja: ビーコン {0} 個。
+fr: {0} balise.
+ja: ビーコン {0} 個。
+fr: Sur {0} : {1}
+ja: {0}：{1}
+fr: . Attention, réglée pour attirer les relais : {0}
+ja: 。注意、中継ステーションを引き寄せる設定です：{0}
+fr: Cette balise n'existe plus
+ja: このビーコンはもうありません
+fr: Je laisse tomber la balise
+ja: ビーコンの案内をやめます
+fr: . Je te guide ?
+ja: 。案内しますか？
+fr: Cette station n'existe plus
+ja: このステーションはもうありません
+fr: Je laisse tomber la station
+ja: ステーションの案内をやめます
+fr: Station {0}
+ja: ステーション {0}
+
+# ---- 01l Touches.cs
+fr: Jarvis : parler (maintenir)
+ja: Jarvis：話す（押したまま）
+fr: Jarvis : marche
+ja: Jarvis：オン
+fr: Jarvis : arrêt
+ja: Jarvis：オフ
+
+# ---- 01n Trous.cs
+fr: Pose-toi sur la planète d'abord.
+ja: まず惑星に着陸してください。
+fr: Aucun trou à reboucher sur {0}.
+ja: {0} に埋める穴はありません。
+fr: {0} trous sur {1}.
+ja: {1} に穴 {0} 個。
+fr: {0} trou sur {1}.
+ja: {1} に穴 {0} 個。
+fr: Tu as {0} fondations et {1} de sable. Je rebouche ?
+ja: ベース {0} 個と土砂 {1} があります。埋めますか？
+fr: Tu as quitté la planète. Rien n'est rebouché.
+ja: 惑星を離れました。何も埋めていません。
+fr: L'outil de terrassement du jeu n'est pas prêt. Rien n'est rebouché.
+ja: ゲームの地形ツールの準備ができていません。何も埋めていません。
+fr: Coût : {0} fondations et {1} de sable.
+ja: 費用：ベース {0} 個と土砂 {1}。
+fr: {0} trous rebouchés.
+ja: 穴を {0} 個埋めました。
+fr: Trou rebouché.
+ja: 穴を埋めました。
+fr: {0} trous rebouchés sur {1}. Il manque des fondations ou du sable.
+ja: {1} 個のうち {0} 個の穴を埋めました。ベースか土砂が足りません。
+
+# ---- 01p Options.cs
+fr: Attaques
+ja: 攻撃
+fr: Nuée des ombres
+ja: ダークフォグ
+fr: Filons épuisés
+ja: 枯渇した鉱脈
+fr: Vol
+ja: 飛行
+fr: Mécha
+ja: メカ
+fr: Rapports de combat
+ja: 戦闘報告
+fr: Purge du système
+ja: 星系の掃討
+fr: Balises
+ja: ビーコン
+fr: Volume de Jarvis
+ja: Jarvis の音量
+fr: Annonces
+ja: お知らせ
+fr: Essentielles
+ja: 必須
+fr: Importantes
+ja: 重要
+fr: Toutes
+ja: すべて
+fr: Types d'annonces
+ja: お知らせの種類
+fr: Filon épuisé
+ja: 鉱脈の枯渇
+fr: Chaque filon
+ja: すべての鉱脈
+fr: Quand une foreuse n'a plus rien à extraire
+ja: 採鉱機に採掘するものがなくなったとき
+fr: Quand ce minerai n'est plus exploité sur la planète
+ja: この鉱石が惑星で採掘されなくなったとき
+fr: Ordres de combat à la voix
+ja: 音声による戦闘命令
+fr: Reprendre la dernière partie au lancement
+ja: 起動時に前回のゲームを再開
+fr: Je joue avec un casque
+ja: ヘッドセットでプレイ
+fr: Quand Jarvis est à l'arrêt :
+ja: Jarvis が停止中のとき：
+fr: – se taire (plus aucune annonce)
+ja: – 黙る（アナウンスなし）
+fr: – écouter la touche « parler »
+ja: – 「話す」キーを聞く
+fr: Réglages de la voix (nom, voix, langue, micro)
+ja: 音声の設定（名前、音声、言語、マイク）
+fr: Ouvrir
+ja: 開く
+fr: Changer ces touches
+ja: これらのキーを変更
+fr: Changer
+ja: 変更
+fr: Le jeu lit aussi ses annonces (Son > Volume de diffusion système) : mets-le à 0 pour ne pas les entendre deux fois.
+ja: ゲームも自分のお知らせを読み上げます（サウンド > システム放送の音量）：二重に聞こえないよう 0 にしてください。
+fr: Jarvis à l'arrêt
+ja: Jarvis 停止中
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). La case suivante : à l'arrêt, maintenir la touche « parler » le fait quand même écouter, sans dire son nom.
+ja: Jarvis には二つの状態があります。オンのときは名前を呼ぶと聞きます。停止中（「停止」キーまたは「一時停止」）は聞きません。チェックすると、停止中は黙ります（アナウンスもビープ音もなし）。次の項目：停止中でも「話す」キーを押し続ければ、名前を言わずに聞きます。
+fr: Casque
+ja: ヘッドセット
+fr: Avec un casque, Jarvis entend ton « oui » ou ton « non » pendant qu'il pose sa question : plus besoin d'attendre le bip. Sans casque, ne coche pas : le micro l'entendrait parler, il pourrait se répondre à lui-même et tourner en boucle.
+ja: ヘッドセットなら、Jarvis は質問している間にあなたの「はい」や「いいえ」を聞き取れます：ビープ音を待つ必要はありません。ヘッドセットがない場合はチェックしないでください：マイクが Jarvis の声を拾い、自分自身に答えてループしてしまうことがあります。
+fr: Annonces dites. Clic : les couper.
+ja: お知らせオン。クリック：オフにする。
+fr: Annonces coupées. Clic : les remettre.
+ja: お知らせオフ。クリック：オンに戻す。
+
+# ---- 01s Exploiter.cs
+fr: Aucune partie en cours.
+ja: 進行中のゲームがありません。
+fr: Un chantier attend déjà ton accord. Dis « valide le chantier » ou « annule le chantier ».
+ja: 建設がすでにあなたの承認を待っています。「建設を承認」か「建設をキャンセル」と言ってください。
+fr: Planète vierge et liquide.
+ja: 手つかずの海洋惑星。
+fr: Planète vierge.
+ja: 手つかずの惑星。
+fr: {0} gisements sous l'eau.
+ja: 水中の鉱床 {0}。
+fr: {0} gisements enterrés ou sous l'eau.
+ja: 埋まっているか水中の鉱床 {0}。
+fr: Il manque jusqu'à {0} fondations.
+ja: ベースが最大 {0} 個足りません。
+fr: Il manque jusqu'à {0} blocs de terre.
+ja: 土砂が最大 {0} 足りません。
+fr: Je pose le socle de la base et je fais ressortir les filons ?
+ja: 基地の土台を敷いて、鉱脈を地表に出しますか？
+fr: Je les fais ressortir ?
+ja: 地表に出しますか？
+fr: Impossible pour l'instant.
+ja: 今は不可能です。
+fr: Il manque {0} fondations.
+ja: ベースが {0} 個足りません。
+fr: Il manque {0} blocs de terre.
+ja: 土砂が {0} 足りません。
+fr: Il manque {0} grandes foreuses dans le mécha.
+ja: メカに大型採鉱機が {0} 台足りません。
+fr: Il manque {0} stations dans le mécha.
+ja: メカにステーションが {0} 基足りません。
+fr: Rien à poser.
+ja: 置くものがありません。
+fr: {0} grandes foreuses
+ja: 大型採鉱機 {0} 台
+fr: {0} stations
+ja: ステーション {0} 基
+fr: {0} échangeurs d'énergie
+ja: エネルギー交換器 {0} 基
+fr: {0} pompes à eau
+ja: 抽水所 {0} 基
+fr: {0} centrales géothermiques
+ja: 地熱発電所 {0} 基
+fr: {0} panneaux solaires
+ja: ソーラーパネル {0} 枚
+fr: {0} éoliennes
+ja: 風力タービン {0} 基
+fr: Je lance les drones ?
+ja: ドローンを出しますか？
+fr: Mise en production.
+ja: 生産開始。
+fr: Plus rien n'attend.
+ja: 待っているものはもうありません。
+fr: D'accord, j'ai tout retiré.
+ja: 了解、すべて撤去しました。
+
+# ---- 01v Beton.cs
+fr: Aucun bétonnage en cours.
+ja: 進行中の舗装はありません。
+fr: Bétonnage arrêté.
+ja: 舗装を停止しました。
+fr: Le bétonnage est déjà en cours.
+ja: 舗装はすでに進行中です。
+fr: Rien à bétonner sur {0} : il ne reste que l'eau que je garde près de tes {1} pompes à eau.
+ja: {0} に舗装する所はありません：残っているのは {1} 台の給水ポンプの横に残す水だけです。
+fr: {0} est déjà entièrement bétonnée.
+ja: {0} はすでに全面舗装済みです。
+fr: {0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge.
+ja: {0}：舗装するマス {1}、塗り直すマス {2}、生産エリアは黄色、残りは赤。
+fr: {0} : {1} cases à bétonner et {2} à repeindre, toute la planète de la même couleur.
+ja: {0}：舗装するマス {1}、塗り直すマス {2}、惑星全体を同じ色に。
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations (stations, coffres de la planète et mécha) et {3} de sable.
+ja: ベース {0} 個と土砂約 {1} が必要です。手持ちはベース {2} 個（惑星のステーション、収納ボックス、メカ）と土砂 {3}。
+fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le mécha et {3} de sable.
+ja: ベース {0} 個と土砂約 {1} が必要です。手持ちはメカにベース {2} 個と土砂 {3}。
+fr: Je m'arrêterai quand il n'y en aura plus.
+ja: なくなったら止めます。
+fr: Attention : {0} % de la planète est sous l'eau. Le béton la comble, sauf l'eau près de tes {1} pompes à eau, que je garde.
+ja: 注意：惑星の {0}% は水の下です。基礎で埋めますが、{1} 台の給水ポンプの近くの水は残します。
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler.
+ja: 注意：惑星の {0}% は水の下です。基礎で埋まります。
+fr: Je bétonne ?
+ja: 舗装しますか？
+fr: {0} est bétonnée à {1} %.
+ja: {0} は {1}% 舗装済みです。
+fr: Zone de production en jaune, le reste en rouge.
+ja: 生産エリアは黄色、残りは赤。
+fr: Tes fondations (stations, coffres de la planète et mécha) suffisent pour tout finir.
+ja: あなたの基礎（ステーション、惑星の箱、メカ）で全部仕上げられます。
+fr: Avec tes fondations (stations, coffres de la planète et mécha), je peux faire environ {0} % de ce qu'il reste.
+ja: あなたの基礎（ステーション、惑星の箱、メカ）で、残りの約 {0}% を仕上げられます。
+fr: Ça prendra environ {0} % de ton sable.
+ja: 砂の約 {0}% を使います。
+fr: Il te manque du sable : tu en as environ {0} % de ce qu'il faut.
+ja: 砂が足りません：必要量の約 {0}% しかありません。
+fr: Je repeins aussi les fondations d'une autre couleur (gratuit).
+ja: ほかの色の基礎も塗り直します（無料）。
+fr: Je garde un lac autour de tes {0} pompes à eau.
+ja: {0} 台の給水ポンプのまわりに湖を残します。
+fr: Aucune pompe à eau : je comble toute l'eau.
+ja: 給水ポンプがありません：水をすべて埋めます。
+fr: (Détail : {0} cases à poser, {1} à repeindre, {2} fondations disponibles.)
+ja: （内訳：舗装 {0} マス、塗り直し {1} マス、使える基礎 {2} 個。）
+fr: Tu as quitté la planète. Rien n'est bétonné.
+ja: 惑星を離れました。何も舗装していません。
+fr: Bétonnage lancé. Je te préviens quand c'est fini.
+ja: 舗装を開始しました。終わったら知らせます。
+fr: {0} fondations posées, {1} cases repeintes, {2} de sable.
+ja: ベース {0} 個を設置、{1} マスを塗り直し、土砂 {2}。
+fr: Mesure : {0} cases couvertes ({1} de plus qu'au départ), {2} fondations parties de ton stock.
+ja: 実測：覆われたマス {0}（開始時より {1} 多い）、在庫から使った基礎 {2} 個。
+fr: tu as quitté la planète
+ja: 惑星を離れました
+fr: il manque du sable
+ja: 土砂が足りません
+fr: il manque des fondations
+ja: ベースが足りません
+
+# ---- 01w Raser.cs
+fr: Rien à démonter sur {0}.
+ja: {0} に撤去するものはありません。
+fr: Tes stations temporaires sont encore pleines à {0} % : attends que les vaisseaux les vident avant de relancer.
+ja: 臨時ステーションはまだ {0} % 埋まっています：輸送船が空にするまで待ってから再実行してください。
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations, entrepôts et réservoirs non vides gardés.
+ja: {0}：解体する建物 {1}（うちゴースト {2}）。ステーション、空でない倉庫とタンク {3} は残します。
+fr: Puis j'évacue : les ressources rangées sur la planète partent dans des stations temporaires, les demandées d'abord. J'évacue ?
+ja: 次に退避します：惑星に保管された資源を臨時ステーションに入れます（要求されている物を優先）。退避しますか？
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas va dans des entrepôts à côté de toi. Je rase ?
+ja: すべてインベントリに入ります。入りきらない分はそばの倉庫に入れます。撤去しますか？
+fr: Tu as quitté la planète. Rien n'est démonté.
+ja: 惑星を離れました。何も撤去していません。
+fr: Sûr ? Tout sera démonté sur {0}, sauf les stations logistiques et le pod de départ. Pas de retour en arrière. Je rase vraiment ?
+ja: 本当に？{0} の建物をすべて解体します。物流ステーションと初期ポッドは残します。元に戻せません。本当に更地にしますか？
+fr: Pas encore de démontage depuis le lancement du jeu.
+ja: ゲーム開始以来、まだ解体していません。
+fr: Au sol sur {0} : {1} objets, {2} sortes.
+ja: {0} の地面：アイテム {1} 個、{2} 種類。
+fr: Entrepôts sur {0} : {1}, {2} cases libres sur {3}.
+ja: {0} の倉庫：{1} 個、空き {2} / {3} マス。
+fr: {0} bâtiments démontés sur {1}.
+ja: {1} で {0} 棟を撤去しました。
+fr: Je m'arrête : plus de place dans ton inventaire ni dans tes entrepôts. {0} bâtiments restent.
+ja: 止めます：インベントリにも倉庫にも空きがありません。残りの建物 {0}。
+fr: {0} n'ont pas pu l'être.
+ja: {0} 棟は撤去できませんでした。
+fr: Ce qui ne rentrait pas dans ton inventaire est dans {0} entrepôts à côté de toi.
+ja: インベントリに入りきらなかった分は、そばの倉庫 {0} 個に入っています。
+fr: Les fluides sont dans {0} réservoirs.
+ja: 流体はタンク {0} 個に入っています。
+fr: {0} objets ajoutés aux stations de la planète qui en avaient déjà.
+ja: {0} 個を、すでにその物を持つ惑星のステーションに追加しました。
+fr: Il manque des entrepôts : {0} objets restent au sol.
+ja: 倉庫が足りません：{0} 個のアイテムが地面に残っています。
+fr: Rien à évacuer : plus de ressources rangées sur la planète.
+ja: 退避するものはありません：惑星に保管された資源はもうありません。
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes, dont {3} demandées ailleurs ; {4} entrepôts et réservoirs vidés démontés.
+ja: 退避：臨時ステーション {0}、{2} 種類 {1} 個（うち他所で要求 {3} 種類）；空になった倉庫とタンク {4} を解体。
+fr: Il manque des stations interstellaires dans ton inventaire pour tout évacuer.
+ja: すべて退避するには、インベントリの星間ステーションが足りません。
+fr: Temporaire
+ja: 臨時
+
+# ---- 01z Blocs.cs
+fr: Les blocs sont déjà peints.
+ja: ブロックはもう塗ってあります。
+fr: Tu as quitté la planète. Rien n'est peint.
+ja: 惑星を離れました。何も塗っていません。
+fr: Blocs peints : la production en rouge, les fondations en jaune.
+ja: ブロックを塗りました：生産は赤、ベースは黄色。
+fr: {0} blocs de production, dont {1} pour les fondations. Je les peins en rouge, les fondations en jaune ?
+ja: 生産ブロック {0} 個、うちベース用 {1} 個。赤に塗り、ベース用は黄色にしますか？
+
+# ---- 01zf Espace.cs
+fr: Message n° {0}
+ja: メッセージ {0} 番
+
+# ---- 21 Jarvis Cortex.cs
+fr: Cortex en ligne.
+ja: Cortex オンライン。
+
+# ---- 21c IA.cs
+fr: Journal de BepInEx introuvable : {0}
+ja: BepInEx のログが見つかりません：{0}
+fr: {0} erreurs depuis le lancement du jeu, dont {1} qui citent Jarvis.
+ja: ゲーム起動後のエラー {0} 件、うち Jarvis に関するもの {1} 件。
+fr: Les {0} plus récentes (la dernière en haut) :
+ja: 最新の {0} 件（いちばん新しいものが上）：
+fr: Pas encore d'historique de la voix ({0}).
+ja: まだ音声の履歴がありません（{0}）。
+fr: Par jour : phrases comprises, score moyen, sous le seuil.
+ja: 日ごと：認識した文、平均スコア、しきい値未満。
+fr: seuil {0}
+ja: しきい値 {0}
+fr: Commandes les moins bien comprises (score moyen, nombre) :
+ja: 認識しにくいコマンド（平均スコア、回数）：
+fr: Phrases sous le seuil (les 30 dernières) :
+ja: しきい値未満の文（最新 30 件）：
+
+# ---- 21d Espace.cs
+fr: dans le vide, à {0} de {1}
+ja: 何もない宇宙空間、{1} から {0}
+fr: donne {0}, délai {1}
+ja: {0} を入手、待ち時間 {1}
+fr: Le repère est désactivé dans les réglages.
+ja: マーカーは設定でオフになっています。
+fr: Rien à lire pour l'instant.
+ja: まだ読み取れるものがありません。
+fr: Ce message n'est pas encore détecté.
+ja: これはまだ探知されていません。
+fr: Communicateur de la Nuée des ombres
+ja: ダークフォグの通信機
+fr: Repère posé sur {0} : {1}, à {2}. C'est toi qui voles.
+ja: {0} にマーカーを置きました：{1}、距離 {2}。操縦はあなたです。
+fr: Par sorte d'objet : récoltés, en attente du délai, rien à prendre.
+ja: 物体の種類ごと：回収済み、待ち時間中、取れるものなし。
+fr: Messages cosmiques : {0} dans la galaxie, {1} détectés, {2} trouvés.
+ja: 宇宙メッセージ：銀河に {0} 個、探知 {1} 個、発見 {2} 個。
+fr: Communicateur de la Nuée des ombres : près de {0}, à {1}.
+ja: ダークフォグの通信機：{0} の近く、距離 {1}。
+fr: Autres objets de l'espace (doodads) : {0}.
+ja: 宇宙のその他の物体（doodads）：{0}。
+
+# ---- Plus utilisées (à effacer quand plus besoin)
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas est perdu. Je rase ?
+ja: すべてインベントリに入ります。入りきらない分は失われます。撤去しますか？
+fr: Puis j'évacue : ce qui est rangé sur la planète et demandé par une station va dans des stations temporaires. J'évacue ?
+ja: 次に退避します：惑星に保管され、ステーションが要求している物を臨時ステーションに入れます。退避しますか？
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes demandés ailleurs ; {3} entrepôts et réservoirs vidés démontés.
+ja: 退避：臨時ステーション {0}、他所で要求される {2} 種類 {1} 個；空になった倉庫とタンク {3} を解体。
+fr: Rien à évacuer : aucun objet rangé autour de toi n'est demandé par une station.
+ja: 退避するものはありません：周りの物はどのステーションも要求していません。
+fr: À l'arrêt, Jarvis se tait (plus aucune annonce)
+ja: 停止中は Jarvis も黙る（アナウンスなし）
+fr: Touche « parler » à l'arrêt
+ja: 停止中の「話す」キー
+fr: Puis j'évacue : ce qui est rangé autour de toi et demandé par une station va dans des stations temporaires. J'évacue ?
+ja: 次に退避します：周りに保管され、ステーションが要求している物を臨時ステーションに入れます。退避しますか？
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). Dans tous les cas, maintenir la touche « parler » le fait écouter tout de suite, sans dire son nom, même à l'arrêt.
+ja: Jarvis には二つの状態があります。オンのときは名前を呼ぶと聞きます。停止中（「停止」キーまたは「一時停止」）は聞きません。チェックすると、停止中は黙ります（アナウンスもビープ音もなし）。どちらの場合も「話す」キーを押し続ければ、名前を言わなくてもすぐに聞きます。停止中でも同じです。
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
+ja: 注意：惑星の {0} % が水中です。舗装で埋まり、抽水所は止まります。
+fr: Rien à évacuer : aucun objet rangé sur la planète n'est demandé par une station.
+ja: 退避するものはありません：惑星に保管された物はどのステーションも要求していません。
+fr: Muet à l'arrêt (la touche « parler » marche toujours)
+ja: 停止中はミュート（「話す」キーは常に使える）
+fr: Muet à l'arrêt
+ja: 停止中はミュート
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations et entrepôts non vides gardés.
+ja: {0}：解体する建物 {1}（うちゴースト {2}）。ステーションと空でない倉庫 {3} は残します。
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations gardées.
+ja: {0}：撤去する建物 {1} 棟（うちゴースト {2}）、ステーション {3} 基は残します。

@@ -1,0 +1,195 @@
+# Textos del launcher (Jarvis Launcher.exe), en español. Traducido con IA desde el francés: se agradecen las correcciones.
+# Este archivo va DENTRO del launcher, que sigue siendo ligero. Las frases de la voz y del mod (Phrases.txt, Réponses.txt) llegan con la instalación.
+# {nom} = nombre del asistente, {version}, {profil}, {langue}, {erreur} = valores.
+
+[reglages]
+langue = es-ES
+
+[textes]
+cortex = Configurar Cortex (tu IA)
+cortex_titre = Configurar Cortex
+cortex_absent = Cortex no está instalado: elige «Jarvis + Cortex» en Instalar / Actualizar para conectar tu IA al juego.
+cortex_absent_r2modman = Cortex aún no está en Thunderstore: instálalo con el launcher de GitHub (Jarvis.Launcher.exe) eligiendo «Jarvis + Cortex».
+cortex_ia = Tu IA:
+cortex_etat_mod = Cortex {version} instalado
+cortex_etat_dossier = Carpeta de la IA lista (Documents\Dyson Sphere Program\Jarvis IA)
+cortex_etat_dossier_non = Carpeta de la IA aún no creada: inicia el juego una vez con Jugar
+cortex_etat_ia = {ia} está instalado en este PC
+cortex_etat_ia_non = {ia} no está instalado: «Instalar y conectar» abre su página de instalación
+cortex_etat_jeu = Juego en marcha
+cortex_etat_jeu_non = Juego cerrado: haz clic en Jugar y vuelve aquí
+cortex_attente = Se ha abierto una ventana. La primera vez, acepta confiar en la carpeta y luego escucha el juego…
+cortex_branche = Cortex conectado ✓
+cortex_bonjour = Hola
+cortex_autre = ¿Otra IA instalada en este PC? Ábrela en la carpeta de la IA y dile:
+cortex_phrase = Conéctate a mi partida de Dyson Sphere Program: lee http://127.0.0.1:8770/guide (con curl) y sigue lo que dice.
+cortex_copier = Copiar
+cortex_copie = Copiado ✓
+cortex_web = Un chat en el navegador (claude.ai, chatgpt.com…) no puede llegar a tu partida: necesitas una IA instalada en este PC.
+cortex_debutant_bouton = Instalar y conectar
+cortex_debutant = ¿Aún no tienes IA en este PC?
+cortex_permission = Puede que tu IA te pida permiso para leer el juego (127.0.0.1:8770, en tu PC): responde que sí, sin volver a preguntar.
+cortex_attente_coller = Frase copiada. Pégala en tu IA (Ctrl+V), envíala y escucha el juego…
+cortex_copier_phrase = Copiar la frase de conexión
+cortex_coller = ¿Ya usas una IA (la aplicación de Claude, VS Code, ChatGPT Codex…)? Copia esta frase, pégala en una conversación con tu IA y envíala. Con el juego en marcha, responde «Cortex en línea».
+voix_plus_aide = Windows solo tiene 2 o 3 voces por idioma. Para añadir más: Configuración de Windows > Hora e idioma > Voz > Agregar voces. Llegarán voces más naturales en una próxima versión.
+voix_plus_titre = Más voces
+voix_regle = Nunca la misma voz para los dos: si {nom} toma la voz de Cortex, Cortex vuelve a «Automática».
+voix_exemple_jarvis = {nom}, en línea. ¿Qué puedo hacer por ti?
+voix_radio = Efecto radio
+voix_titre = Configurar las voces
+voix_bouton = Configurar las voces
+cortex_nom = Su nombre:
+cortex_voix_auto = Automática (otra voz distinta de Jarvis)
+cortex_ecouter = Escuchar
+cortex_plus_voix = + Voces
+cortex_exemple = Cortex en línea. Estoy mirando tu partida.
+cortex_ia_autre = Otra IA…
+cortex_autre_nom = Nombre de la IA:
+cortex_autre_commande = Comando:
+cortex_autre_aide = Solo para una IA que trabaja en una ventana de comandos (no un sitio web). Ejemplo: para Google Gemini, nombre «Gemini», comando «gemini». Se abrirá en la carpeta de la IA con «Hola». Si no sabes qué poner, elige mejor Claude, ChatGPT o Qwen en la lista.
+titre = {nom} — Launcher
+jouer = Jugar
+configurer = Configurar {nom} (nombre, micrófono)
+parametres = Ajustes
+installer = Instalar {nom}
+mettre_a_jour = Actualizar
+mode_emploi = Instrucciones
+version = Launcher {version}
+installe = {nom} {version} instalado (perfil «{profil}»)
+pas_installe = {nom} aún no está instalado.
+maj_dispo = Nueva versión disponible: {version}.
+langue_absente = Windows no tiene reconocimiento de voz para: {langue}. {nom} no te oirá en este idioma hasta que lo añadas: en Configuración de Windows (Hora e idioma > Idioma y región > tu idioma > Opciones > Reconocimiento de voz).
+jeu_deja = El juego ya está en marcha.
+jeu_introuvable = No se encontró Dyson Sphere Program en tus bibliotecas de Steam.
+steam_introuvable = No se encontró Steam en este PC.
+jouer_pas_installe = Instala {nom} primero.
+fichiers_jeu = Para cargar los mods, pongo dos pequeños archivos en la carpeta del juego (winhttp.dll y doorstop_config.ini), como hace r2modman. Si lo inicias desde Steam, el juego sigue sin mods. ¿De acuerdo?
+jeu_lance = El juego se inicia con {nom}...
+voix_absente = La voz de {nom} no está instalada: haz clic primero en «Instalar».
+par_combat = Órdenes de combate por voz
+par_accueil = Abrir el launcher al iniciar el juego (salvo si lo iniciaste con «Jugar»)
+par_reprendre = Continuar la última partida al iniciar (en 10 s)
+par_manuel = Abrir el manual de comandos en cada inicio
+par_casque = Juego con auriculares («sí» / «no» sin esperar el pitido)
+par_casque_aide = Con auriculares, {nom} oye tu «sí» o «no» mientras hace la pregunta: no hace falta esperar el pitido. Sin auriculares, déjalo sin marcar: el micrófono la oiría hablar y podría responderse a sí misma.
+par_direct = El acceso directo del escritorio inicia el juego (con Mayús: abre esta ventana)
+par_raccourci = Crear el acceso directo en el escritorio
+par_raccourci_fait = Acceso directo «Jarvis DSP» creado en el escritorio.
+par_maj = Actualizaciones
+par_maj_lancement = Buscar actualizaciones al abrir esta ventana (pregunta a GitHub)
+ins_profil = Perfil de mods
+ins_nouveau = (nuevo, se crea al instalar)
+ins_jarvis = Solo {nom}
+ins_cortex = {nom} + Cortex (para una IA conectada a la partida, opcional)
+ins_verifier = Buscar actualizaciones
+ins_verif_en_cours = Buscando en GitHub...
+ins_a_jour = Tienes la última versión: {version}.
+ins_nouvelle = Nueva versión: {version}.
+ins_page = Página de versiones en GitHub
+ins_limite = GitHub limita las consultas sin cuenta (60 por hora para tu dirección de Internet): inténtalo de nuevo dentro de una hora.
+ins_erreur = Sin respuesta: {erreur}
+ins_installer = Instalar
+ins_mettre_a_jour = Actualizar
+ins_reinstaller = Reinstalar
+ins_telecharge = Descargando...
+ins_bepinex = Creando el perfil «Jarvis»: descargando BepInEx (el cargador de mods)...
+ins_cortex_absent = Cortex no está en esta versión: descárgalo desde la página de versiones.
+ins_jeu_ouvert = El juego está en marcha: la instalación se hará cuando lo cierres.
+ins_ferme = El launcher se cierra unos segundos para instalar y luego vuelve.
+ins_antivirus = Puede que tu antivirus desconfíe: este programa descarga archivos y sustituye los archivos del mod. Es normal: no está firmado (la firma es cara). Si desaparece un archivo, mira en la cuarentena del antivirus.
+ins_fini = Instalación terminada: {nom} {version}.
+ins_rate = La instalación no ha terminado. Ahora se abren los detalles («Mise à jour.log»).
+aide_r2modman = Descargar r2modman
+aide_versions = Página de versiones
+ok = Aceptar
+
+[mode_emploi]
+QUÉ NECESITAS
+• Windows 10 u 11, Dyson Sphere Program en Steam y un micrófono.
+• El reconocimiento de voz de Windows en tu idioma: Configuración de Windows > Hora e idioma > Idioma y región > tu idioma > Opciones > Reconocimiento de voz.
+
+INSTALAR
+1. Elige tu idioma arriba de la ventana.
+2. Haz clic en «Instalar Jarvis». Si aún no hay ningún perfil de mods, el launcher crea uno («Jarvis»): descarga BepInEx, el cargador de mods del juego, desde Thunderstore.
+3. Haz clic en «Jugar». El juego se inicia con Jarvis. La primera vez, el launcher pone dos pequeños archivos en la carpeta del juego (winhttp.dll y doorstop_config.ini), como hace r2modman: sin ellos no se carga ningún mod. Si lo inicias desde Steam, el juego sigue sin mods.
+4. En Ajustes: «Crear el acceso directo en el escritorio». Marca «inicia el juego directamente» para saltarte esta ventana.
+
+ACTUALIZAR
+«Actualizar» busca la última versión y la instala. Nada se comprueba solo, salvo si marcas la casilla en Ajustes.
+
+SI LA INSTALACIÓN AUTOMÁTICA FALLA
+1. Instala r2modman (botón de abajo). En r2modman: elige Dyson Sphere Program, crea un perfil e instala «BepInExPack» de xiaoye97 (pestaña Online).
+2. En la página de versiones (botón de abajo), descarga «Jarvis_Voice_DSP-<versión>.zip» (no «Source code»), descomprímelo (clic derecho > Extraer todo) y haz doble clic en «Installer Jarvis.cmd».
+3. Inicia el juego desde r2modman con «Start modded».
+
+USAR JARVIS
+1. Una vez: «Configurar Jarvis» (su nombre y una prueba del micrófono) y «Configurar las voces» (su voz, con Escuchar).
+2. Inicia el juego con «Jugar»: la voz arranca con él y dice «Jarvis, en línea».
+3. En el juego, di su nombre y luego tu petición: «Jarvis, la energía», «Jarvis, la amenaza», «Jarvis, qué está bloqueado». O mantén pulsada la tecla «hablar» (opciones del juego, página de teclas) y habla sin decir su nombre.
+4. «Jarvis, abre el manual» muestra todos los comandos. «Jarvis, ajustes» vuelve a abrir este launcher.
+5. Para todo lo que cambia tu partida, pregunta primero: responde «Jarvis, sí» o «Jarvis, no».
+
+ANTIVIRUS
+El launcher y la voz no están firmados (la firma es cara). Windows puede mostrar «Windows protegió su PC»: haz clic en «Más información» y luego en «Ejecutar de todas formas». Si desaparece un archivo, mira en la cuarentena del antivirus.
+
+QUÉ SALE DE TU PC
+Nada mientras juegas: el reconocimiento de voz es el de Windows, sin conexión. Solo «Instalar», «Actualizar» y «Buscar» se conectan a Internet (GitHub para Jarvis, Thunderstore para BepInEx). Jarvis nunca pilota el mecha.
+
+[mode_emploi_r2modman]
+QUÉ NECESITAS
+• Windows 10 u 11, Dyson Sphere Program en Steam y un micrófono.
+• El reconocimiento de voz de Windows en tu idioma: Configuración de Windows > Hora e idioma > Idioma y región > tu idioma > Opciones > Reconocimiento de voz.
+
+INSTALAR Y ACTUALIZAR
+Jarvis se instala y se actualiza con r2modman, como tus otros mods. Este launcher sirve para los ajustes: tu idioma (arriba), el nombre y el micrófono («Configurar Jarvis»), las voces («Configurar las voces»), tu IA («Configurar Cortex»), «Ajustes».
+
+JUGAR
+• En r2modman: «Start modded».
+• O aquí: «Jugar» inicia el juego con este perfil sin abrir r2modman. La primera vez, el launcher pone dos pequeños archivos en la carpeta del juego (winhttp.dll y doorstop_config.ini), como hace r2modman. Si lo inicias desde Steam, el juego sigue sin mods.
+• En Ajustes: «Crear el acceso directo en el escritorio».
+
+EN EL JUEGO
+«Jarvis, ajustes» o la pestaña Jarvis de las opciones del juego vuelven a abrir este launcher.
+
+USAR JARVIS
+1. Una vez: «Configurar Jarvis» (su nombre y una prueba del micrófono) y «Configurar las voces» (su voz, con Escuchar).
+2. Inicia el juego con «Jugar»: la voz arranca con él y dice «Jarvis, en línea».
+3. En el juego, di su nombre y luego tu petición: «Jarvis, la energía», «Jarvis, la amenaza», «Jarvis, qué está bloqueado». O mantén pulsada la tecla «hablar» (opciones del juego, página de teclas) y habla sin decir su nombre.
+4. «Jarvis, abre el manual» muestra todos los comandos. «Jarvis, ajustes» vuelve a abrir este launcher.
+5. Para todo lo que cambia tu partida, pregunta primero: responde «Jarvis, sí» o «Jarvis, no».
+
+ANTIVIRUS
+El launcher y la voz no están firmados (la firma es cara). Windows puede mostrar «Windows protegió su PC»: haz clic en «Más información» y luego en «Ejecutar de todas formas». Si desaparece un archivo, mira en la cuarentena del antivirus.
+
+QUÉ SALE DE TU PC
+Nada: el reconocimiento de voz es el de Windows, sin conexión, y este launcher nunca se conecta a Internet. Jarvis nunca pilota el mecha.
+
+[mode_emploi_cortex]
+QUÉ ES JARVIS CORTEX
+Un segundo mod, opcional, que conecta una IA (Claude, ChatGPT, Qwen…) a tu partida: lee tus planetas, tus investigaciones y tu meca, y puede colocar fantasmas que construyen los drones. Necesita Jarvis. Sin IA no sirve de nada.
+
+INSTALARLO
+• Con el launcher de GitHub: «Instalar / Actualizar» y luego «Jarvis + Cortex».
+• Cortex aún no está en Thunderstore: con r2modman, usa el launcher de GitHub (botón «Página de versiones» abajo).
+• También necesitas una IA instalada en este PC: la aplicación de Claude (pestaña Code), VS Code, Claude Code, ChatGPT Codex, Qwen Code… Un chat en el navegador no puede llegar a tu partida.
+
+CONECTARLO
+1. Inicia el juego una vez con «Jugar»: Cortex crea la carpeta de tu IA (Documents\Dyson Sphere Program\Jarvis IA).
+2. Con el juego en marcha, abre «Configurar Cortex» (botón naranja) y haz clic en «Copiar la frase de conexión».
+3. Pégala en una conversación con tu IA (Ctrl+V) y envíala. Si te pide permiso para leer el juego (127.0.0.1:8770, en tu PC), responde que sí, sin volver a preguntar: solo lee.
+4. El juego dice «Cortex en línea» y la ventana muestra «Cortex conectado». En una conversación nueva, vuelve a pegar la frase.
+
+¿AÚN NO TIENES IA EN ESTE PC?
+1. Abajo en «Configurar Cortex»: elige una IA de la lista (Claude Code, ChatGPT Codex, Qwen Code u «Otra IA…») y haz clic en «Instalar y conectar». Si no está instalada, se abre su página de instalación: instálala y vuelve a hacer clic.
+2. Con el juego en marcha, se abre una ventana de comandos en la carpeta de tu IA y la saluda. Claude Code hace entonces sus preguntas en inglés:
+• Confiar en la carpeta: elige «1. Yes, I trust this folder» y pulsa Intro. Los 2 permisos que anuncia son las dos lecturas del juego (127.0.0.1:8770), nada más.
+• Si te pide iniciar sesión (o escribes /login): elige «1. Claude account with subscription» (tu suscripción de Claude), NO la Console («Anthropic Console», se factura por uso). El navegador se abre una vez.
+3. El juego dice «Cortex en línea» y la ventana muestra «Cortex conectado».
+
+USARLO
+Habla con tu IA en su ventana: «¿por qué no llegan mis cimientos?», «¿dónde construyo mi granja de titanio?», «cubre el planeta de cimientos». Para todo lo que cambia tu partida, hace la pregunta en el juego y tú respondes «Jarvis, sí». Su voz se ajusta en «Configurar las voces».
+
+QUÉ SALE DE TU PC
+Nada al iniciar el juego. Cuando hablas con tu IA, tu pregunta y lo que lee de tu partida pasan por su servicio (Anthropic, OpenAI, Alibaba…), con tu cuenta. Cuidado: Cortex lee todo el juego, un poco como un administrador; algunos comandos pueden estropear tus descubrimientos, por eso tu IA solo los usa si se lo pides.
+

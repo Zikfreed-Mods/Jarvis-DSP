@@ -21,7 +21,7 @@ namespace JarvisDSP
         static ConfigEntry<int> volume, niveau;
         static ConfigEntry<string> coupees;
         static ConfigEntry<int> filon;
-        static ConfigEntry<bool> combat, reprendre, casque;
+        static ConfigEntry<bool> combat, reprendre, casque, muet, parlerArret;
 
         // Types d'annonces que le joueur peut couper (un clic sur l'icône), et l'objet du jeu qui sert d'icône.
         static readonly string[] types = { "attaques", "nuee", "filons", "vol", "mecha", "rapports", "purge", "balises" };
@@ -42,7 +42,7 @@ namespace JarvisDSP
             }
         }
 
-        public static void Installer(ConfigFile c, ConfigEntry<bool> ordresCombat, ConfigEntry<bool> reprendrePartie, ConfigEntry<bool> casqueVoix)
+        public static void Installer(ConfigFile c, ConfigEntry<bool> ordresCombat, ConfigEntry<bool> reprendrePartie, ConfigEntry<bool> casqueVoix, ConfigEntry<bool> arretMuet, ConfigEntry<bool> parlerAArret)
         {
             volume = c.Bind("Annonces", "Volume", 100, "Volume de la voix de Jarvis, de 0 à 100. Réglé aussi dans Options > Jarvis.");
             niveau = c.Bind("Annonces", "Niveau", 2, "0 = essentielles, 1 = importantes, 2 = toutes. Les réponses à tes ordres sont toujours dites.");
@@ -51,6 +51,8 @@ namespace JarvisDSP
             combat = ordresCombat;
             reprendre = reprendrePartie;
             casque = casqueVoix;
+            muet = arretMuet;
+            parlerArret = parlerAArret;
             Annonces.Volume = volume.Value;
             Annonces.Filtre = Garder;
             Harmony.CreateAndPatchAll(typeof(OptionsJarvis), "zikfreed.dsp.jarvis.options");
@@ -61,12 +63,12 @@ namespace JarvisDSP
         // -1 = toujours dite (réponse à un ordre du joueur), 0 = essentielle, 1 = importante, 2 = détail.
         static int NiveauDe(int code)
         {
-            if ((code >= 151 && code <= 153) || (code >= 156 && code <= 159) || (code >= 161 && code <= 163) || (code >= 171 && code <= 174) || (code >= 178 && code <= 183)) return -1; // 178-179 : fin du chantier, 180-181 : guidage vers une station, réponses à un ordre du joueur
+            if ((code >= 151 && code <= 153) || (code >= 156 && code <= 159) || (code >= 161 && code <= 163) || (code >= 171 && code <= 174) || (code >= 178 && code <= 186)) return -1; // 178-179 : fin du chantier, 180-181 : guidage vers une station, 184-186 : tour surveillée, réponses à un ordre du joueur
             switch (code)
             {
                 case 9: case 10: case 12: case 140: case 141: case 142: case 122: case 123: case 114: case 130: return 0;
                 case 20: case 21: case 11: case 13: case 160: case 164: case 17: case 18: case 19: case 143: case 144:
-                case 150: case 154: case 155: case 131: case 165: case 166: case 167: case 168: case 175: case 176: case 177: return 1;
+                case 150: case 154: case 155: case 131: case 165: case 166: case 167: case 168: case 175: case 176: case 177: case 187: case 188: return 1;
                 default: return 2;
             }
         }
@@ -175,8 +177,8 @@ namespace JarvisDSP
         static Slider glisseur;
         static Text texteVolume, avertissement;
         static UIComboBox choixNiveau, choixFilon;
-        static UIToggle caseCombat, caseReprendre, caseCasque;
-        static UIButton bulleCasque; // infobulle de la case « casque » (réglages de bulle copiés des icônes d'annonces)
+        static UIToggle caseCombat, caseReprendre, caseCasque, caseMuet, caseParler;
+        static UIButton bulleCasque, bulleMuet; // infobulle de la case « casque » (réglages de bulle copiés des icônes d'annonces)
         static readonly List<UIButton> boutonsTypes = new List<UIButton>();
         static readonly List<KeyValuePair<Text, Func<string>>> textes = new List<KeyValuePair<Text, Func<string>>>();
         static Action<UIComboBox> remplirNiveau, remplirFilon;
@@ -349,6 +351,21 @@ namespace JarvisDSP
             caseCasque.toggle.onValueChanged.AddListener(delegate(bool v) { if (!chargement) { casque.Value = v; TouchesJarvis.Dire(v ? "casque 1" : "casque 0"); } });
             bulleCasque = caseCasque.gameObject.GetComponent<UIButton>() ?? caseCasque.gameObject.AddComponent<UIButton>();
             if (boutonsTypes.Count > 0) bulleCasque.tips = boutonsTypes[0].tips; // même bulle que les icônes (modèle, délai, coin)
+            // Un UIButton ajouté à la main n'a pas de « transitions » : UIButton.LateUpdate plantait à chaque image au survol
+            // (erreur rouge NullReferenceException, 9/12).
+            if (bulleCasque.transitions == null) bulleCasque.transitions = new UIButton.Transition[0];
+            // À l'arrêt : muet (Zikfreed, 9/12 : pour qui le trouve trop bavard). La touche « parler » marche toujours.
+            // Petit titre « Quand Jarvis est à l'arrêt : » (Zikfreed, 9/12 : les deux cases ne se comprenaient pas seules), sans case.
+            GameObject titreArret = ligne("tech-queue", () => Rapport.T("Quand Jarvis est à l'arrêt :"), 40);
+            foreach (UIToggle ct in titreArret.GetComponentsInChildren<UIToggle>(true)) ct.gameObject.SetActive(false);
+            caseMuet = ligne("tech-queue", () => Rapport.T("– se taire (plus aucune annonce)"), 40).GetComponentInChildren<UIToggle>(true);
+            caseMuet.toggle.onValueChanged.AddListener(delegate(bool v) { if (!chargement) { muet.Value = v; TouchesJarvis.Dire(v ? "muet 1" : "muet 0"); } });
+            bulleMuet = caseMuet.gameObject.GetComponent<UIButton>() ?? caseMuet.gameObject.AddComponent<UIButton>();
+            if (boutonsTypes.Count > 0) bulleMuet.tips = boutonsTypes[0].tips;
+            if (bulleMuet.transitions == null) bulleMuet.transitions = new UIButton.Transition[0];
+            // La touche « parler » à l'arrêt (Zikfreed, 9/12 : au choix du joueur ; cochée par défaut).
+            caseParler = ligne("tech-queue", () => Rapport.T("– écouter la touche « parler »"), 40).GetComponentInChildren<UIToggle>(true);
+            caseParler.toggle.onValueChanged.AddListener(delegate(bool v) { if (!chargement) { parlerArret.Value = v; TouchesJarvis.Dire(v ? "parlerarret 1" : "parlerarret 0"); } });
 
             // 7 et 8. Fenêtre de la voix, touches de Jarvis.
             Bouton(ligne("new-multi-thread", () => Rapport.T("Réglages de la voix (nom, voix, langue, micro)"), 40), () => Rapport.T("Ouvrir"),
@@ -493,6 +510,13 @@ namespace JarvisDSP
                 caseCombat.isOn = combat.Value;
                 caseReprendre.isOn = reprendre.Value;
                 caseCasque.isOn = casque.Value;
+                caseMuet.isOn = muet.Value;
+                caseParler.isOn = parlerArret.Value;
+                if (bulleMuet != null)
+                {
+                    bulleMuet.tips.tipTitle = Rapport.T("Jarvis à l'arrêt");
+                    bulleMuet.tips.tipText = Rapport.T("Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). La case suivante : à l'arrêt, maintenir la touche « parler » le fait quand même écouter, sans dire son nom.");
+                }
                 if (bulleCasque != null)
                 {
                     bulleCasque.tips.tipTitle = Rapport.T("Casque");
@@ -517,21 +541,65 @@ namespace JarvisDSP
 
     static partial class Rapport
     {
-        // Arbre des objets de la fenêtre des options : nom, actif, composants, place, texte.
-        internal static string ArbreUI(string chemin, int profondeur)
+        // Arbre des objets d'une fenêtre du jeu : nom, actif, composants, place, texte. Lecture seule.
+        // Sans rien : la fenêtre des options. fenetres=1 : les fenêtres ouvertes (type UI…). type=UIMechaEditor : cette fenêtre.
+        // chemin= : sous la fenêtre choisie, ou depuis « UI Root ». actifs=1 : sans ce qui est caché. textes=1 : seulement les
+        // textes visibles, en entier (pour lire une fenêtre comme le joueur : éditeur du mécha, statistiques… ; Zikfreed, 9/12).
+        internal static string ArbreUI(string chemin, int profondeur) { return ArbreUI(chemin, profondeur, "", false, false, false); }
+
+        internal static string ArbreUI(string chemin, int profondeur, string type, bool fenetres, bool actifs, bool textes)
         {
-            UIOptionWindow w = UIRoot.instance == null ? null : UIRoot.instance.optionWindow;
-            if (w == null) return "Pas de fenêtre des options";
-            Transform t = chemin == "" ? w.transform : w.transform.Find(chemin);
+            if (UIRoot.instance == null) return "Pas d'interface";
+            if (fenetres) return FenetresOuvertes();
+            Transform depart;
+            if (type != "")
+            {
+                ManualBehaviour m = UnityEngine.Object.FindObjectsOfType<ManualBehaviour>()
+                    .Where(x => x != null && x.GetType().Name.Equals(type, StringComparison.OrdinalIgnoreCase))
+                    .OrderByDescending(x => x.gameObject.activeInHierarchy).FirstOrDefault();
+                if (m == null) return "Introuvable : type " + type + " (voir /ui?fenetres=1)";
+                depart = m.transform;
+            }
+            else
+            {
+                UIOptionWindow w = UIRoot.instance.optionWindow;
+                depart = w != null ? w.transform : UIRoot.instance.transform;
+            }
+            Transform t = chemin == "" ? depart : depart.Find(chemin);
+            if (t == null && chemin != "") t = UIRoot.instance.transform.Find(chemin.StartsWith("UI Root/") ? chemin.Substring(8) : chemin);
             if (t == null) return "Introuvable : " + chemin;
-            StringBuilder b = new StringBuilder("UI " + Chemin(t) + "\n");
-            Ecrire(b, t, 0, profondeur);
+            StringBuilder b = new StringBuilder("UI " + Chemin(t) + (t.gameObject.activeInHierarchy ? "" : " [fermée ou cachée]") + "\n");
+            if (textes) EcrireTextes(b, t);
+            else Ecrire(b, t, 0, profondeur, actifs);
             return b.ToString();
+        }
+
+        // Fenêtres ouvertes : objets actifs dont le composant s'appelle UI…Window, …Panel, …Editor, …Dialog.
+        static string FenetresOuvertes()
+        {
+            StringBuilder b = new StringBuilder("FENÊTRES OUVERTES (pour lire : /ui?type=<type>&textes=1)\n");
+            foreach (ManualBehaviour m in UnityEngine.Object.FindObjectsOfType<ManualBehaviour>())
+            {
+                if (m == null || !m.gameObject.activeInHierarchy) continue;
+                string n = m.GetType().Name;
+                if (!n.StartsWith("UI") || !(n.EndsWith("Window") || n.EndsWith("Panel") || n.EndsWith("Editor") || n.EndsWith("Dialog") || n.Contains("Editor"))) continue;
+                b.Append("- ").Append(n).Append(" : ").Append(Chemin(m.transform)).Append('\n');
+            }
+            return b.ToString();
+        }
+
+        // Les textes visibles, dans l'ordre, en entier.
+        static void EcrireTextes(StringBuilder b, Transform t)
+        {
+            if (!t.gameObject.activeInHierarchy) return;
+            Text x = t.GetComponent<Text>();
+            if (x != null && x.enabled && x.text.Trim() != "") b.Append(t.name).Append(" : ").Append(x.text.Replace('\n', ' ')).Append('\n');
+            for (int i = 0; i < t.childCount; i++) EcrireTextes(b, t.GetChild(i));
         }
 
         static string Chemin(Transform t) { return t.parent == null ? t.name : Chemin(t.parent) + "/" + t.name; }
 
-        static void Ecrire(StringBuilder b, Transform t, int niveau, int max)
+        static void Ecrire(StringBuilder b, Transform t, int niveau, int max, bool actifs)
         {
             b.Append(new string(' ', niveau * 2)).Append(t.name);
             if (!t.gameObject.activeSelf) b.Append(" [inactif]");
@@ -543,7 +611,7 @@ namespace JarvisDSP
             Text x = t.GetComponent<Text>();
             if (x != null) b.Append(" « ").Append(x.text.Length > 40 ? x.text.Substring(0, 40) + "…" : x.text).Append(" »");
             b.Append(" (").Append(t.childCount).Append(")\n");
-            if (niveau < max) for (int i = 0; i < t.childCount; i++) Ecrire(b, t.GetChild(i), niveau + 1, max);
+            if (niveau < max) for (int i = 0; i < t.childCount; i++) if (!actifs || t.GetChild(i).gameObject.activeSelf) Ecrire(b, t.GetChild(i), niveau + 1, max, actifs);
         }
     }
 }

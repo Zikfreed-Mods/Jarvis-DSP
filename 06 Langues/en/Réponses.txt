@@ -267,8 +267,8 @@ en: Heading for {0}
 # ---- 01d Ordres.cs
 fr: Rien à annuler
 en: Nothing to undo
-fr: Les ordres de combat sont désactivés (fenêtre de réglage de la voix)
-en: Combat orders are turned off (voice settings window)
+fr: Les ordres de combat sont désactivés (launcher, Paramètres)
+en: Combat orders are turned off (launcher, Settings)
 fr: Le mécha est détruit
 en: The mecha is destroyed
 fr: Impossible en distorsion
@@ -783,6 +783,12 @@ fr: Reprendre la dernière partie au lancement
 en: Resume the last game at launch
 fr: Je joue avec un casque
 en: I play with a headset
+fr: Quand Jarvis est à l'arrêt :
+en: When Jarvis is off:
+fr: – se taire (plus aucune annonce)
+en: – stay silent (no announcements)
+fr: – écouter la touche « parler »
+en: – listen to the “talk” key
 fr: Réglages de la voix (nom, voix, langue, micro)
 en: Voice settings (name, voice, language, microphone)
 fr: Ouvrir
@@ -793,6 +799,10 @@ fr: Changer
 en: Change
 fr: Le jeu lit aussi ses annonces (Son > Volume de diffusion système) : mets-le à 0 pour ne pas les entendre deux fois.
 en: The game also reads its own announcements (Audio > System broadcast volume): set it to 0 so you don't hear them twice.
+fr: Jarvis à l'arrêt
+en: Jarvis off
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). La case suivante : à l'arrêt, maintenir la touche « parler » le fait quand même écouter, sans dire son nom.
+en: Jarvis has two states: on, he listens when you say his name; off (“off” key or “pause”), he stops listening. Checked: when off, he also stays silent (no announcements or beeps). Next box: when off, holding the “talk” key still makes him listen, without saying his name.
 fr: Casque
 en: Headset
 fr: Avec un casque, Jarvis entend ton « oui » ou ton « non » pendant qu'il pose sa question : plus besoin d'attendre le bip. Sans casque, ne coche pas : le micro l'entendrait parler, il pourrait se répondre à lui-même et tourner en boucle.
@@ -845,6 +855,10 @@ fr: {0} pompes à eau
 en: {0} water pumps
 fr: {0} centrales géothermiques
 en: {0} geothermal power stations
+fr: {0} panneaux solaires
+en: {0} solar panels
+fr: {0} éoliennes
+en: {0} wind turbines
 fr: Je lance les drones ?
 en: Shall I send the drones?
 fr: Mise en production.
@@ -861,6 +875,8 @@ fr: Bétonnage arrêté.
 en: Paving stopped.
 fr: Le bétonnage est déjà en cours.
 en: Paving is already in progress.
+fr: Rien à bétonner sur {0} : il ne reste que l'eau que je garde près de tes {1} pompes à eau.
+en: Nothing to pave on {0}: only the water I keep next to your {1} water pumps is left.
 fr: {0} est déjà entièrement bétonnée.
 en: {0} is already fully paved.
 fr: {0} : {1} cases à bétonner et {2} à repeindre, zone de production en jaune, le reste en rouge.
@@ -873,19 +889,177 @@ fr: Il faut {0} fondations et environ {1} de sable. Tu as {2} fondations dans le
 en: It takes {0} foundations and about {1} soil. You have {2} foundations in the mecha and {3} soil.
 fr: Je m'arrêterai quand il n'y en aura plus.
 en: I will stop when there is none left.
-fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
-en: Warning: {0} % of the planet is under water. The paving will fill it in and the water pumps will stop.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton la comble, sauf l'eau près de tes {1} pompes à eau, que je garde.
+en: Careful: {0}% of the planet is under water. The concrete fills it, except the water near your {1} water pumps, which I keep.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler.
+en: Careful: {0}% of the planet is under water. The concrete will fill it.
 fr: Je bétonne ?
 en: Shall I pave?
+fr: {0} est bétonnée à {1} %.
+en: {0} is {1} % paved.
+fr: Zone de production en jaune, le reste en rouge.
+en: Production area in yellow, the rest in red.
+fr: Tes fondations (stations, coffres de la planète et mécha) suffisent pour tout finir.
+en: Your foundations (stations, planet chests and mecha) are enough to finish everything.
+fr: Avec tes fondations (stations, coffres de la planète et mécha), je peux faire environ {0} % de ce qu'il reste.
+en: With your foundations (stations, planet chests and mecha), I can do about {0} % of what is left.
+fr: Ça prendra environ {0} % de ton sable.
+en: It will take about {0} % of your sand.
+fr: Il te manque du sable : tu en as environ {0} % de ce qu'il faut.
+en: You are short of sand: you have about {0} % of what is needed.
+fr: Je repeins aussi les fondations d'une autre couleur (gratuit).
+en: I also repaint the foundations of another colour (free).
+fr: Je garde un lac autour de tes {0} pompes à eau.
+en: I keep a lake around your {0} water pumps.
+fr: Aucune pompe à eau : je comble toute l'eau.
+en: No water pump: I fill in all the water.
+fr: (Détail : {0} cases à poser, {1} à repeindre, {2} fondations disponibles.)
+en: (Detail: {0} cells to lay, {1} to repaint, {2} foundations available.)
 fr: Tu as quitté la planète. Rien n'est bétonné.
 en: You left the planet. Nothing is paved.
 fr: Bétonnage lancé. Je te préviens quand c'est fini.
 en: Paving started. I will tell you when it is done.
 fr: {0} fondations posées, {1} cases repeintes, {2} de sable.
 en: {0} foundations laid, {1} tiles repainted, {2} soil.
+fr: Mesure : {0} cases couvertes ({1} de plus qu'au départ), {2} fondations parties de ton stock.
+en: Measure: {0} cells covered ({1} more than at the start), {2} foundations taken from your stock.
 fr: tu as quitté la planète
 en: you left the planet
 fr: il manque du sable
 en: not enough soil
 fr: il manque des fondations
 en: not enough foundations
+
+# ---- 01w Raser.cs
+fr: Rien à démonter sur {0}.
+en: Nothing to dismantle on {0}.
+fr: Tes stations temporaires sont encore pleines à {0} % : attends que les vaisseaux les vident avant de relancer.
+en: Your temporary stations are still {0} % full: wait for the vessels to empty them before running it again.
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations, entrepôts et réservoirs non vides gardés.
+en: {0}: {1} buildings to dismantle, {2} of them ghosts; {3} stations, non-empty storages and tanks kept.
+fr: Puis j'évacue : les ressources rangées sur la planète partent dans des stations temporaires, les demandées d'abord. J'évacue ?
+en: Then I evacuate: the resources stored on the planet go into temporary stations, demanded ones first. Shall I evacuate?
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas va dans des entrepôts à côté de toi. Je rase ?
+en: Everything goes into your inventory; what doesn't fit goes into storage boxes next to you. Shall I clear it?
+fr: Tu as quitté la planète. Rien n'est démonté.
+en: You left the planet. Nothing was dismantled.
+fr: Sûr ? Tout sera démonté sur {0}, sauf les stations logistiques et le pod de départ. Pas de retour en arrière. Je rase vraiment ?
+en: Sure? Everything on {0} will be dismantled, except the logistics stations and the starting pod. There is no undo. Shall I really raze it?
+fr: Pas encore de démontage depuis le lancement du jeu.
+en: No dismantling since the game started.
+fr: Au sol sur {0} : {1} objets, {2} sortes.
+en: On the ground on {0}: {1} items, {2} kinds.
+fr: Entrepôts sur {0} : {1}, {2} cases libres sur {3}.
+en: Storages on {0}: {1}, {2} free slots out of {3}.
+fr: {0} bâtiments démontés sur {1}.
+en: {0} buildings dismantled on {1}.
+fr: Je m'arrête : plus de place dans ton inventaire ni dans tes entrepôts. {0} bâtiments restent.
+en: I stop: no more room in your inventory or your storages. {0} buildings remain.
+fr: {0} n'ont pas pu l'être.
+en: {0} could not be.
+fr: Ce qui ne rentrait pas dans ton inventaire est dans {0} entrepôts à côté de toi.
+en: What didn't fit in your inventory is in {0} storage boxes next to you.
+fr: Les fluides sont dans {0} réservoirs.
+en: The fluids are in {0} tanks.
+fr: {0} objets ajoutés aux stations de la planète qui en avaient déjà.
+en: {0} items added to the planet stations that already held them.
+fr: Il manque des entrepôts : {0} objets restent au sol.
+en: Not enough storage boxes: {0} items stay on the ground.
+fr: Rien à évacuer : plus de ressources rangées sur la planète.
+en: Nothing to evacuate: no more resources stored on the planet.
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes, dont {3} demandées ailleurs ; {4} entrepôts et réservoirs vidés démontés.
+en: Evacuation: {0} temporary stations, {1} items of {2} kinds, {3} of them demanded elsewhere; {4} emptied storages and tanks dismantled.
+fr: Il manque des stations interstellaires dans ton inventaire pour tout évacuer.
+en: You need more interstellar stations in your inventory to evacuate everything.
+fr: Temporaire
+en: Temporary
+
+# ---- 01z Blocs.cs
+fr: Les blocs sont déjà peints.
+en: The blocks are already painted.
+fr: Tu as quitté la planète. Rien n'est peint.
+en: You left the planet. Nothing was painted.
+fr: Blocs peints : la production en rouge, les fondations en jaune.
+en: Blocks painted: production in red, foundations in yellow.
+fr: {0} blocs de production, dont {1} pour les fondations. Je les peins en rouge, les fondations en jaune ?
+en: {0} production blocks, {1} of them for foundations. Shall I paint them red, and the foundations yellow?
+
+# ---- 01zf Espace.cs
+fr: Message n° {0}
+en: Message no. {0}
+
+# ---- 21 Jarvis Cortex.cs
+fr: Cortex en ligne.
+en: Cortex online.
+
+# ---- 21c IA.cs
+fr: Journal de BepInEx introuvable : {0}
+en: BepInEx log not found: {0}
+fr: {0} erreurs depuis le lancement du jeu, dont {1} qui citent Jarvis.
+en: {0} errors since the game started, {1} of them mention Jarvis.
+fr: Les {0} plus récentes (la dernière en haut) :
+en: The {0} most recent (latest at the top):
+fr: Pas encore d'historique de la voix ({0}).
+en: No voice history yet ({0}).
+fr: Par jour : phrases comprises, score moyen, sous le seuil.
+en: Per day: sentences understood, average score, below the threshold.
+fr: seuil {0}
+en: threshold {0}
+fr: Commandes les moins bien comprises (score moyen, nombre) :
+en: Least understood commands (average score, count):
+fr: Phrases sous le seuil (les 30 dernières) :
+en: Sentences below the threshold (last 30):
+
+# ---- 21d Espace.cs
+fr: dans le vide, à {0} de {1}
+en: in empty space, {0} from {1}
+fr: donne {0}, délai {1}
+en: gives {0}, wait {1}
+fr: Le repère est désactivé dans les réglages.
+en: The marker is turned off in the settings.
+fr: Rien à lire pour l'instant.
+en: Nothing to read yet.
+fr: Ce message n'est pas encore détecté.
+en: This one is not detected yet.
+fr: Communicateur de la Nuée des ombres
+en: Dark Fog communicator
+fr: Repère posé sur {0} : {1}, à {2}. C'est toi qui voles.
+en: Marker set on {0}: {1}, {2} away. You fly.
+fr: Par sorte d'objet : récoltés, en attente du délai, rien à prendre.
+en: Per kind of object: collected, waiting for the cooldown, nothing to take.
+fr: Messages cosmiques : {0} dans la galaxie, {1} détectés, {2} trouvés.
+en: Cosmic messages: {0} in the galaxy, {1} detected, {2} found.
+fr: Communicateur de la Nuée des ombres : près de {0}, à {1}.
+en: Dark Fog communicator: near {0}, {1} away.
+fr: Autres objets de l'espace (doodads) : {0}.
+en: Other space objects (doodads): {0}.
+
+# ---- Plus utilisées (à effacer quand plus besoin)
+fr: Tout va dans ton inventaire ; ce qui ne rentre pas est perdu. Je rase ?
+en: Everything goes into your inventory; what doesn't fit is lost. Shall I clear it?
+fr: Puis j'évacue : ce qui est rangé sur la planète et demandé par une station va dans des stations temporaires. J'évacue ?
+en: Then I evacuate: what is stored on the planet and demanded by a station goes into temporary stations. Shall I evacuate?
+fr: Évacuation : {0} stations temporaires, {1} objets de {2} sortes demandés ailleurs ; {3} entrepôts et réservoirs vidés démontés.
+en: Evacuation: {0} temporary stations, {1} items of {2} kinds demanded elsewhere; {3} emptied storages and tanks dismantled.
+fr: Rien à évacuer : aucun objet rangé autour de toi n'est demandé par une station.
+en: Nothing to evacuate: no item stored around you is demanded by a station.
+fr: À l'arrêt, Jarvis se tait (plus aucune annonce)
+en: When off, Jarvis stays silent (no announcements)
+fr: Touche « parler » à l'arrêt
+en: “Talk” key when off
+fr: Puis j'évacue : ce qui est rangé autour de toi et demandé par une station va dans des stations temporaires. J'évacue ?
+en: Then I evacuate: what is stored around you and demanded by a station goes into temporary stations. Shall I evacuate?
+fr: Jarvis a deux états : en marche, il écoute quand tu dis son nom ; à l'arrêt (touche « arrêt » ou « mets-toi en pause »), il n'écoute plus. Coché : à l'arrêt, il se tait aussi (plus aucune annonce ni bip). Dans tous les cas, maintenir la touche « parler » le fait écouter tout de suite, sans dire son nom, même à l'arrêt.
+en: Jarvis has two states: on, he listens when you say his name; off (“off” key or “pause”), he stops listening. Checked: when off, he also stays silent (no announcements or beeps). Either way, holding the “talk” key makes him listen right away, without saying his name, even when off.
+fr: Attention : {0} % de la planète est sous l'eau. Le béton va la combler et les pompes à eau s'arrêteront.
+en: Warning: {0} % of the planet is under water. The paving will fill it in and the water pumps will stop.
+fr: Rien à évacuer : aucun objet rangé sur la planète n'est demandé par une station.
+en: Nothing to evacuate: no item stored on the planet is demanded by a station.
+fr: Muet à l'arrêt (la touche « parler » marche toujours)
+en: Silent when off (the “talk” key still works)
+fr: Muet à l'arrêt
+en: Silent when off
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations et entrepôts non vides gardés.
+en: {0}: {1} buildings to dismantle, {2} of them ghosts; {3} stations and non-empty storages kept.
+fr: {0} : {1} bâtiments à démonter, dont {2} fantômes ; {3} stations gardées.
+en: {0}: {1} buildings to dismantle, including {2} ghosts; {3} stations kept.

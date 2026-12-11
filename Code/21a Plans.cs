@@ -1,6 +1,10 @@
-// Plans pour Claude : le plan du jeu de la planète où l'on est, les plans des sphères de Dyson,
-// et une fiche d'implantation lisible de chaque planète (blocs autour des stations).
-// Jarvis Cortex. Lit le jeu ; écrit seulement dans <Blueprint>\99 Claude\<partie>. Fil principal seulement.
+// RÉSERVE, SANS COMMANDE (Zikfreed, 10/12) : l'ancienne commande /plans est retirée (l'IA lit le jeu en direct),
+// mais ce code est gardé ici, compilé, pour le jour où l'IA concevra ou modifiera des plans : il sait déjà
+// fabriquer un plan du jeu (BlueprintData.CreateNew, BlueprintUtils.GenerateBlueprintData, CheckBuildingData,
+// SaveBlueprintData), relever le relief et lire les sphères. Zikfreed efface parfois l'historique du projet :
+// ne pas supprimer ce fichier. Idée qui s'en servira : « Suivi des versions.md », plan trop gros posé en deux fois.
+// Ce qu'il fait si on le rebranche : le plan de la planète où l'on est, son relief, les plans des sphères de Dyson,
+// une fiche d'implantation de chaque planète. Écrit seulement dans <Blueprint>\99 IA\<partie>. Fil principal seulement.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -20,7 +24,7 @@ namespace JarvisCortex
         static string DossierPlans()
         {
             string partie = string.IsNullOrEmpty(GameMain.gameName) ? "sans nom" : GameMain.gameName;
-            return Path.Combine(Path.Combine(GameConfig.blueprintFolder, "99 Claude"), NomFichier(partie));
+            return Path.Combine(Path.Combine(GameConfig.blueprintFolder, "99 IA"), NomFichier(partie));
         }
 
         static string NomFichier(string s)
@@ -65,7 +69,7 @@ namespace JarvisCortex
             BlueprintUtils.GenerateBlueprintData(bp, p, p.aux, ids.ToArray(), ids.Count, 0f, null, false);
             bp.CheckBuildingData();
             bp.shortDesc = p.displayName;
-            bp.desc = "Toute la planète " + p.displayName + " (partie " + GameMain.gameName + "), " + ids.Count + " bâtiments. Fait par Jarvis pour Claude le " + DateTime.Now.ToString("yyyy-MM-dd HH:mm") + ".";
+            bp.desc = "Toute la planète " + p.displayName + " (partie " + GameMain.gameName + "), " + ids.Count + " bâtiments. Fait par Jarvis pour l'IA le " + DateTime.Now.ToString("yyyy-MM-dd HH:mm") + ".";
             string fichier = Path.Combine(dossier, NomFichier(p.displayName) + ".txt");
             Exception ex;
             if (!bp.SaveBlueprintData(fichier, out ex))

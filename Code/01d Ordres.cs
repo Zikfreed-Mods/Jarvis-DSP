@@ -25,7 +25,7 @@ namespace JarvisDSP
         static string Combat(Dictionary<string, string> a)
         {
             const string titre = "COMBAT\n";
-            if (!CombatAutorise) return titre + T("Les ordres de combat sont désactivés (fenêtre de réglage de la voix)");
+            if (!CombatAutorise) return titre + T("Les ordres de combat sont désactivés (launcher, Paramètres)");
             Player j = GameMain.mainPlayer;
             if (!j.isAlive) return titre + T("Le mécha est détruit");
             switch (Arg(a, "ordre", ""))

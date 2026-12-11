@@ -1,6 +1,6 @@
-// Jarvis Launcher : petit programme à part, léger, qu'on peut s'envoyer (Discord...) sans connaître GitHub.
+﻿// Jarvis Launcher : petit programme à part, léger, qu'on peut s'envoyer (Discord...) sans connaître GitHub.
 // Langue en haut (ses textes à lui seulement : « 06 Langues\<code>\Launcher.txt », glissés dans le .exe),
-// puis Jouer, Configurer (la voix), Paramètres, Installer / Mettre à jour, Mode d'emploi.
+// puis Jouer, Configurer Jarvis (nom, micro), Configurer Cortex, Configurer les voix, Paramètres, Installer / Mettre à jour, Mode d'emploi (Jarvis / Cortex).
 // Sans r2modman : il crée le profil (BepInEx depuis Thunderstore), pose les deux fichiers de BepInEx dans le dossier du jeu
 // et lance le jeu par Steam avec ce profil, comme « 04 Lancer DSP avec Jarvis.cmd ».
 // Internet seulement sur clic : Installer, Mettre à jour, Vérifier (ou case cochée). Compatible C# 5.
@@ -25,28 +25,40 @@ using Microsoft.Win32;
 // ---------- Langues du launcher (dans le .exe) ----------
 static class Textes
 {
-    public class Langue { public string Code, Culture, Nom, Aide = ""; public readonly Dictionary<string, string> T = new Dictionary<string, string>(); }
+    public class Langue { public string Code, Culture, Nom, Aide = "", AideCortex = ""; public readonly Dictionary<string, string> T = new Dictionary<string, string>(); }
 
-    public static readonly List<Langue> Toutes = Charger();
+#if THUNDERSTORE
+    const string SectionAide = "mode_emploi_r2modman"; // installé par r2modman : pas d'installation ni de mise à jour ici
+#else
+    const string SectionAide = "mode_emploi";
+#endif
+    public static readonly List<Langue> Toutes = Charger("Launcher");
+    // Modes d'emploi : les langues du launcher, plus celles qui n'ont que le mode d'emploi (ko, ru : « Aide.<code>.txt »,
+    // Zikfreed 11/12 : qu'ils comprennent ce qu'ils lisent, en attendant leur voix).
+    public static readonly List<Langue> Guides = Toutes.Concat(Charger("Aide")).ToList();
     public static Langue Choisie;
+    public static string GuideDemande = ""; // --image f.png aide ko : photo du mode d'emploi coréen
 
-    static List<Langue> Charger()
+    static List<Langue> Charger(string prefixe)
     {
         List<Langue> l = new List<Langue>();
         Assembly a = Assembly.GetExecutingAssembly();
         foreach (string r in a.GetManifestResourceNames().OrderBy(x => x))
         {
-            Match m = Regex.Match(r, @"^Launcher\.([a-z-]+)\.txt$");
+            Match m = Regex.Match(r, "^" + prefixe + @"\.([a-z-]+)\.txt$");
             if (!m.Success) continue;
             Langue g = new Langue { Code = m.Groups[1].Value };
             string section = "";
             StringBuilder aide = new StringBuilder();
+            StringBuilder aideCortex = new StringBuilder();
             using (StreamReader s = new StreamReader(a.GetManifestResourceStream(r), Encoding.UTF8))
                 for (string brut = s.ReadLine(); brut != null; brut = s.ReadLine())
                 {
                     string ligne = brut.TrimEnd();
                     if (ligne.StartsWith("[") && ligne.EndsWith("]")) { section = ligne.Trim('[', ']'); continue; }
-                    if (section == "mode_emploi") { aide.AppendLine(ligne); continue; }
+                    if (section == SectionAide) { aide.AppendLine(ligne); continue; }
+                    if (section == "mode_emploi_cortex") { aideCortex.AppendLine(ligne); continue; }
+                    if (section.StartsWith("mode_emploi")) continue;
                     if (ligne == "" || ligne[0] == '#') continue;
                     int i = ligne.IndexOf('=');
                     if (i < 1) continue;
@@ -55,6 +67,7 @@ static class Textes
                     else if (section == "textes") g.T[k] = v;
                 }
             g.Aide = aide.ToString().Trim();
+            g.AideCortex = aideCortex.ToString().Trim();
             System.Globalization.CultureInfo c = new System.Globalization.CultureInfo(g.Culture ?? g.Code);
             while (!c.Parent.Equals(System.Globalization.CultureInfo.InvariantCulture)) c = c.Parent;
             g.Nom = char.ToUpper(c.NativeName[0], c) + c.NativeName.Substring(1);
@@ -127,7 +140,9 @@ static class Reglages
 static class Style
 {
     public static readonly Color Fond = Color.FromArgb(18, 28, 38), Bleu = Color.FromArgb(40, 120, 200), Gris = Color.FromArgb(60, 72, 84),
-        Vert = Color.FromArgb(44, 138, 99), Pale = Color.FromArgb(170, 185, 200);
+        Vert = Color.FromArgb(44, 138, 99), Pale = Color.FromArgb(170, 185, 200),
+        Violet = Color.FromArgb(112, 84, 170),
+        Orange = Color.FromArgb(217, 119, 87); // Cortex : l'orange d'Anthropic (idée de Zikfreed, 11/12)
 
     public static string E(string k) { return Textes.E(k); }
 
@@ -211,34 +226,57 @@ class FenetreLauncher : Form
 
     public FenetreLauncher()
     {
-        Style.Fenetre(this, Style.E("titre"), 900, 690);
+        Style.Fenetre(this, Style.E("titre"), 900, 850);
         // Les langues d'abord, chacune écrite dans sa langue : on sait sur quoi on clique avant de lire le reste.
-        int n = Math.Max(1, Textes.Toutes.Count), l = Math.Min(260, (850 - (n - 1) * 15) / n), x = (900 - (n * l + (n - 1) * 15)) / 2;
+        int n = Math.Max(1, Textes.Toutes.Count), ecart = n > 4 ? 10 : 15, l = Math.Min(260, (850 - (n - 1) * ecart) / n), x = (900 - (n * l + (n - 1) * ecart)) / 2;
+        // Le plus long nom de langue doit tenir dans son bouton : la police rétrécit quand il y a beaucoup de langues.
+        float taille = 22;
+        while (taille > 11 && Textes.Toutes.Any(z => TextRenderer.MeasureText(z.Nom, new Font("Segoe UI", taille, FontStyle.Bold)).Width > l - 14)) taille -= 1;
         foreach (Textes.Langue g in Textes.Toutes)
         {
             Textes.Langue ici = g;
             Button b = Style.Bouton(this, g.Nom, x, 25, l, 80, g == Textes.Choisie ? Style.Bleu : Style.Gris);
-            b.Font = new Font("Segoe UI", 22, FontStyle.Bold);
+            b.Font = new Font("Segoe UI", taille, FontStyle.Bold);
             b.Click += delegate { Langue(ici); };
-            x += l + 15;
+            x += l + ecart;
         }
         Button jouer = Style.Bouton(this, Style.E("jouer"), 150, 135, 600, 90, Style.Vert);
         jouer.Font = new Font("Segoe UI", 24, FontStyle.Bold);
         jouer.Click += delegate { if (Lanceur.Jouer(this)) Close(); };
         Button configurer = Style.Bouton(this, Style.E("configurer"), 150, 245, 600, 64, Style.Bleu);
         configurer.Click += delegate { Lanceur.Configurer(this); };
-        Button parametres = Style.Bouton(this, Style.E("parametres"), 150, 325, 600, 64, Style.Gris);
+        // « Configurer Cortex », en orange, juste sous « Configurer Jarvis » (Zikfreed, 11/12) ; grisé sans Cortex.
+        Installation.Profil pc = Installation.Courant();
+        bool avecCortex = pc != null && pc.Cortex != null;
+        Button cortex = Style.Bouton(this, Style.E("cortex"), 150, 325, 600, 64, avecCortex ? Style.Orange : Style.Gris);
+        cortex.Click += delegate
+        {
+            Installation.Profil p = Installation.Courant();
+            if (p == null || p.Cortex == null) { MessageBox.Show(this, Style.E(Lanceur.CortexAbsent), Style.E("titre")); return; }
+            using (FenetreCortex f = new FenetreCortex()) f.ShowDialog(this);
+        };
+        // « Configurer les voix » : Jarvis et Cortex au même endroit (Zikfreed, 11/12).
+        Button voix = Style.Bouton(this, Style.E("voix_bouton"), 150, 405, 600, 64, Style.Violet);
+        voix.Click += delegate { using (FenetreVoix f = new FenetreVoix()) f.ShowDialog(this); };
+        Button parametres = Style.Bouton(this, Style.E("parametres"), 150, 485, 600, 64, Style.Gris);
         parametres.Click += delegate { using (FenetreParametres f = new FenetreParametres()) f.ShowDialog(this); };
-        installer = Style.Bouton(this, "", 150, 405, 600, 64, Style.Gris);
+        int y = 565;
+#if !THUNDERSTORE
+        installer = Style.Bouton(this, "", 150, y, 600, 64, Style.Gris);
         installer.Click += delegate { using (FenetreInstallation f = new FenetreInstallation()) f.ShowDialog(this); Etat(); };
-        Button aide = Style.Bouton(this, Style.E("mode_emploi"), 150, 485, 600, 64, Style.Gris);
+        y += 80;
+#else
+        Height -= 80; // pas de bouton « Installer / Mettre à jour » : r2modman s'en charge
+#endif
+        Button aide = Style.Bouton(this, Style.E("mode_emploi"), 150, y, 600, 64, Style.Gris);
         aide.Click += delegate { using (FenetreAide f = new FenetreAide()) f.ShowDialog(this); };
-        etat = Style.Texte(this, "", 25, 565, 850, 60, 12, FontStyle.Regular, ContentAlignment.MiddleCenter);
+        etat = Style.Texte(this, "", 25, y + 80, 850, 60, 12, FontStyle.Regular, ContentAlignment.MiddleCenter);
         etat.ForeColor = Style.Pale;
-        nouvelle = Style.Texte(this, "", 25, 625, 850, 40, 12, FontStyle.Bold, ContentAlignment.MiddleCenter);
+        nouvelle = Style.Texte(this, "", 25, y + 140, 850, 40, 12, FontStyle.Bold, ContentAlignment.MiddleCenter);
         nouvelle.ForeColor = Color.LightGreen;
         Etat();
         ActiveControl = jouer;
+#if !THUNDERSTORE
         // « Vérifier à l'ouverture » coché : une seule question à GitHub.
         if (Reglages.Oui("maj_lancement", false))
         {
@@ -254,6 +292,7 @@ class FenetreLauncher : Form
             t.IsBackground = true;
             t.Start();
         }
+#endif
     }
 
     // « Installer » tant que Jarvis n'est dans aucun profil, « Mettre à jour » ensuite.
@@ -261,8 +300,11 @@ class FenetreLauncher : Form
     {
         Installation.Profil p = Installation.Courant();
         bool installe = p != null && p.Jarvis != null;
-        installer.Text = Style.E(installe ? "mettre_a_jour" : "installer");
-        installer.BackColor = installe ? Style.Gris : Style.Vert;
+        if (installer != null)
+        {
+            installer.Text = Style.E(installe ? "mettre_a_jour" : "installer");
+            installer.BackColor = installe ? Style.Gris : Style.Vert;
+        }
         string v = Style.E("version").Replace("{version}", VersionJarvis.Voix) + "\n";
         v += installe ? Style.E("installe").Replace("{profil}", p.Nom).Replace("{version}", p.Jarvis + (p.Cortex != null ? " + Cortex " + p.Cortex : ""))
                       : Style.E("pas_installe");
@@ -316,9 +358,15 @@ class FenetreParametres : Form
             raccourciEtat.Text = erreur ?? Style.E("par_raccourci_fait");
         };
 
+#if !THUNDERSTORE
         Style.Texte(this, Style.E("par_maj"), 40, 330, 780, 34, 14, FontStyle.Bold, ContentAlignment.MiddleLeft);
         majLancement = Style.Case(this, Style.E("par_maj_lancement"), 40, 368, 780, Reglages.Oui("maj_lancement", false));
-        Button ok = Style.Bouton(this, Style.E("ok"), 660, 430, 160, 44, Style.Bleu);
+        int y = 430;
+#else
+        int y = 330; // les mises à jour passent par r2modman
+        Height -= 100;
+#endif
+        Button ok = Style.Bouton(this, Style.E("ok"), 660, y, 160, 44, Style.Bleu);
         ok.Click += delegate { Close(); };
         FormClosing += delegate { Appliquer(); };
     }
@@ -331,8 +379,314 @@ class FenetreParametres : Form
         Reglages.Set("manuel", manuel.Checked);
         Reglages.Set("casque", casque.Checked);
         Reglages.Set("launcher_direct", direct.Checked);
-        Reglages.Set("maj_lancement", majLancement.Checked);
+        if (majLancement != null) Reglages.Set("maj_lancement", majLancement.Checked);
         Reglages.Sauver();
+    }
+}
+
+// « Configurer Cortex » (Zikfreed, 11/12) : choisir son IA, voir ce qui manque, puis copier la phrase de branchement (ou, sans IA, « Installer et connecter » ouvre l'IA dans le dossier
+// « Jarvis IA » avec « Bonjour » déjà envoyé). Aucun token au lancement du jeu : l'IA ne tourne que si le joueur l'ouvre.
+class FenetreCortex : Form
+{
+    class IA { public string Code, Nom, Commande, Page, Lancer; }
+    static readonly IA[] Toutes =
+    {
+        new IA { Code = "claude", Nom = "Claude (Anthropic) — Claude Code", Commande = "claude", Page = "https://claude.com/claude-code", Lancer = "claude \"{p}\"" },
+        new IA { Code = "codex", Nom = "ChatGPT (OpenAI) — Codex", Commande = "codex", Page = "https://github.com/openai/codex", Lancer = "codex \"{p}\"" },
+        new IA { Code = "qwen", Nom = "Qwen (Alibaba) — Qwen Code", Commande = "qwen", Page = "https://github.com/QwenLM/qwen-code", Lancer = "qwen -i \"{p}\"" },
+    };
+
+    readonly ComboBox choix;
+    readonly Label mod, ia, jeu, suite;
+    readonly System.Windows.Forms.Timer minuterie = new System.Windows.Forms.Timer { Interval = 2000 };
+    bool attend, remplit;
+
+    public static string DossierIA() { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @"Dyson Sphere Program\Jarvis IA"); }
+
+    public FenetreCortex()
+    {
+        Style.Fenetre(this, Style.E("cortex_titre"), 900, 760);
+        Label t = Style.Texte(this, Style.E("cortex_titre"), 25, 15, 850, 44, 18, FontStyle.Bold, ContentAlignment.MiddleCenter);
+        t.ForeColor = Style.Orange;
+        // Son nom (Zikfreed, 11/12 : on renomme Jarvis, on doit pouvoir renommer Cortex). La voix le dit à la place de « Cortex ».
+        Style.Texte(this, Style.E("cortex_nom"), 40, 72, 160, 36, 13, FontStyle.Bold, ContentAlignment.MiddleLeft);
+        TextBox nom = new TextBox { Text = Reglages.Get("nom_cortex", "Cortex"), Font = new Font("Segoe UI", 13) };
+        nom.SetBounds(200, 72, 300, 36);
+        nom.Leave += delegate { string n = nom.Text.Trim(); Reglages.Set("nom_cortex", n != "" ? n : "Cortex"); Reglages.Sauver(); };
+        Controls.Add(nom);
+        FormClosing += delegate { string n = nom.Text.Trim(); if (n != Reglages.Get("nom_cortex", "Cortex")) { Reglages.Set("nom_cortex", n != "" ? n : "Cortex"); Reglages.Sauver(); } };
+        mod = Ligne(118); jeu = Ligne(152);
+        // Chemin principal (Zikfreed, 11/12 : la fenêtre noire ne plaît pas) : copier une phrase et la coller dans l'IA qu'on utilise déjà.
+        Style.Texte(this, Style.E("cortex_coller"), 40, 196, 820, 56, 12.5f, FontStyle.Regular, ContentAlignment.MiddleLeft);
+        TextBox phrase = new TextBox { ReadOnly = true, Multiline = true, Text = Style.E("cortex_phrase"), Font = new Font("Segoe UI", 12), BackColor = Color.FromArgb(28, 40, 52), ForeColor = Color.White };
+        phrase.SetBounds(40, 256, 820, 56);
+        Controls.Add(phrase);
+        Button copier = Style.Bouton(this, Style.E("cortex_copier_phrase"), 150, 324, 600, 72, Style.Orange);
+        copier.Font = new Font("Segoe UI", 18, FontStyle.Bold);
+        copier.Click += delegate
+        {
+            try { Clipboard.SetText(phrase.Text); } catch (Exception) { }
+            copier.Text = Style.E("cortex_copie");
+            attend = true;
+            suite.ForeColor = Style.Pale;
+            suite.Font = new Font("Segoe UI", 12);
+            suite.Text = Style.E("cortex_attente_coller");
+        };
+        suite = Style.Texte(this, "", 40, 402, 820, 50, 12, FontStyle.Regular, ContentAlignment.MiddleCenter);
+        suite.ForeColor = Style.Pale;
+        Label note = Style.Texte(this, Style.E("cortex_permission") + "\n" + Style.E("cortex_web"), 40, 456, 820, 64, 10.5f, FontStyle.Regular, ContentAlignment.MiddleLeft);
+        note.ForeColor = Style.Pale;
+        // Chemin des débutants : installer et connecter Claude Code (ou une autre IA) dans une fenêtre de commande.
+        Label d = Style.Texte(this, Style.E("cortex_debutant"), 40, 538, 820, 34, 13, FontStyle.Bold, ContentAlignment.MiddleLeft);
+        d.ForeColor = Style.Orange;
+        choix = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Font = new Font("Segoe UI", 12) };
+        choix.SetBounds(40, 578, 440, 34);
+        Controls.Add(choix);
+        RemplirIA();
+        choix.SelectedIndexChanged += delegate
+        {
+            if (remplit) return;
+            if (choix.SelectedIndex == choix.Items.Count - 1) // « Autre IA… » (toujours la dernière)
+            {
+                if (!DemanderAutre()) { RemplirIA(); return; }
+            }
+            else { Reglages.Set("ia_cortex", Choisie.Code); Reglages.Sauver(); }
+            RemplirIA(); Etat();
+        };
+        Button initier = Style.Bouton(this, Style.E("cortex_debutant_bouton"), 495, 575, 365, 40, Style.Gris);
+        initier.Click += delegate { Initier(); };
+        ia = Style.Texte(this, "", 40, 618, 820, 30, 11, FontStyle.Regular, ContentAlignment.MiddleLeft);
+        Button ok = Style.Bouton(this, Style.E("ok"), 700, 695, 160, 44, Style.Bleu);
+        ok.Click += delegate { Close(); };
+        minuterie.Tick += delegate { Etat(); };
+        minuterie.Start();
+        Shown += delegate { ActiveControl = copier; };
+        FormClosed += delegate { minuterie.Stop(); };
+        Etat();
+    }
+
+    // L'IA « Autre… » retenue dans les réglages (nom et commande).
+    static IA Autre()
+    {
+        string c = Reglages.Get("ia_cortex_commande", "");
+        return c == "" ? null : new IA { Code = "autre", Nom = Reglages.Get("ia_cortex_nom", c), Commande = c.Split(' ')[0], Page = "https://github.com/Zikfreed-Mods/Jarvis-DSP", Lancer = c + " \"{p}\"" };
+    }
+
+    void RemplirIA()
+    {
+        remplit = true;
+        choix.Items.Clear();
+        foreach (IA x in Toutes) choix.Items.Add(x.Nom);
+        IA a = Autre();
+        if (a != null) choix.Items.Add(a.Nom); // l'IA ajoutée par le joueur, s'il y en a une
+        choix.Items.Add(Style.E("cortex_ia_autre"));
+        string garde = Reglages.Get("ia_cortex", "claude");
+        choix.SelectedIndex = garde == "autre" && a != null ? Toutes.Length : Math.Max(0, Array.FindIndex(Toutes, x => x.Code == garde));
+        remplit = false;
+    }
+
+    // Petite fenêtre : le nom de l'IA et la commande qui la lance (par exemple « gemini »).
+    bool DemanderAutre()
+    {
+        using (Form f = new Form())
+        {
+            Style.Fenetre(f, Style.E("cortex_ia_autre"), 700, 320);
+            Style.Texte(f, Style.E("cortex_autre_nom"), 25, 25, 200, 34, 12, FontStyle.Regular, ContentAlignment.MiddleLeft);
+            TextBox nom = new TextBox { Font = new Font("Segoe UI", 12) };
+            nom.SetBounds(230, 25, 440, 34);
+            f.Controls.Add(nom);
+            Style.Texte(f, Style.E("cortex_autre_commande"), 25, 75, 200, 34, 12, FontStyle.Regular, ContentAlignment.MiddleLeft);
+            TextBox commande = new TextBox { Font = new Font("Segoe UI", 12) };
+            commande.SetBounds(230, 75, 440, 34);
+            f.Controls.Add(commande);
+            Label aide = Style.Texte(f, Style.E("cortex_autre_aide"), 25, 118, 650, 120, 10.5f, FontStyle.Regular, ContentAlignment.MiddleLeft);
+            aide.ForeColor = Style.Pale;
+            Button ok = Style.Bouton(f, Style.E("ok"), 510, 255, 160, 44, Style.Bleu);
+            ok.DialogResult = DialogResult.OK;
+            f.AcceptButton = ok;
+            if (f.ShowDialog(this) != DialogResult.OK || commande.Text.Trim() == "") return false;
+            Reglages.Set("ia_cortex_commande", commande.Text.Trim());
+            Reglages.Set("ia_cortex_nom", nom.Text.Trim() != "" ? nom.Text.Trim() : commande.Text.Trim());
+            Reglages.Set("ia_cortex", "autre");
+            Reglages.Sauver();
+            return true;
+        }
+    }
+
+    // Voix installées dans Windows pour cette langue (les mêmes que celles de la voix de Jarvis : Speech_OneCore).
+    public static List<string> VoixInstallees(string langue)
+    {
+        List<string> l = new List<string>();
+        try
+        {
+            using (RegistryKey k = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Speech_OneCore\Voices\Tokens"))
+                if (k != null)
+                    foreach (string n in k.GetSubKeyNames())
+                        using (RegistryKey a = k.OpenSubKey(n + @"\Attributes"))
+                        {
+                            if (a == null) continue;
+                            string nom = a.GetValue("Name") as string, lcid = a.GetValue("Language") as string;
+                            if (nom == null || lcid == null) continue;
+                            int code;
+                            if (!int.TryParse(lcid.Split(';')[0], System.Globalization.NumberStyles.HexNumber, null, out code)) continue;
+                            try { if (!new System.Globalization.CultureInfo(code).TwoLetterISOLanguageName.Equals(langue.Substring(0, 2), StringComparison.OrdinalIgnoreCase)) continue; }
+                            catch (ArgumentException) { continue; }
+                            l.Add(nom.Replace("Microsoft ", ""));
+                        }
+        }
+        catch (Exception) { }
+        return l.Distinct().OrderBy(x => x).ToList();
+    }
+
+    IA Choisie { get { return choix.SelectedIndex >= 0 && choix.SelectedIndex < Toutes.Length ? Toutes[choix.SelectedIndex] : (Autre() ?? Toutes[0]); } }
+
+    Label Ligne(int y) { return Style.Texte(this, "", 40, y, 820, 34, 12.5f, FontStyle.Regular, ContentAlignment.MiddleLeft); }
+
+    static void Montrer(Label l, bool bon, string oui, string non)
+    {
+        l.Text = (bon ? "✓  " : "✗  ") + (bon ? oui : non);
+        l.ForeColor = bon ? Color.LightGreen : Color.Orange;
+    }
+
+    // L'IA installée : dans le PATH, ou là où ses installateurs la posent.
+    static string Trouver(string commande)
+    {
+        List<string> dossiers = (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';').Where(x => x.Trim() != "").ToList();
+        dossiers.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), @".local\bin"));
+        dossiers.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "npm"));
+        foreach (string d in dossiers)
+            foreach (string ext in new[] { ".exe", ".cmd", ".bat" })
+                try { string f = Path.Combine(d.Trim(), commande + ext); if (File.Exists(f)) return f; } catch (ArgumentException) { }
+        return null;
+    }
+
+    // Le mod répond « BRANCHE|oui » quand une IA a lu /guide (alors le jeu a dit « Cortex en ligne »).
+    static string Demander(string chemin)
+    {
+        try
+        {
+            HttpWebRequest r = (HttpWebRequest)WebRequest.Create("http://127.0.0.1:8770/" + chemin);
+            r.Timeout = 800; r.Proxy = null;
+            using (WebResponse w = r.GetResponse())
+            using (StreamReader s = new StreamReader(w.GetResponseStream(), Encoding.UTF8)) return s.ReadToEnd();
+        }
+        catch (Exception) { return null; }
+    }
+
+    void Etat()
+    {
+        Installation.Profil p = Installation.Courant();
+        Montrer(mod, p != null && p.Cortex != null, Style.E("cortex_etat_mod").Replace("{version}", p != null ? p.Cortex ?? "" : ""), Style.E(Lanceur.CortexAbsent));
+        Montrer(ia, Trouver(Choisie.Commande) != null, Style.E("cortex_etat_ia").Replace("{ia}", Choisie.Nom), Style.E("cortex_etat_ia_non").Replace("{ia}", Choisie.Nom));
+        bool lance = Process.GetProcessesByName("DSPGAME").Length > 0;
+        Montrer(jeu, lance, Style.E("cortex_etat_jeu"), Style.E("cortex_etat_jeu_non"));
+        // Branché depuis le lancement du jeu (une IA a lu /guide) : on le montre, qu'on vienne de copier la phrase ou non.
+        if (lance)
+        {
+            string r = Demander("branche");
+            if (r != null && r.StartsWith("BRANCHE|oui")) { attend = false; suite.Text = Style.E("cortex_branche"); suite.ForeColor = Color.LightGreen; suite.Font = new Font("Segoe UI", 16, FontStyle.Bold); }
+        }
+    }
+
+    void Initier()
+    {
+        IA x = Choisie;
+        if (Trouver(x.Commande) == null) { Process.Start(x.Page); return; }
+        string d = DossierIA();
+        if (!File.Exists(Path.Combine(d, "CLAUDE.md"))) { MessageBox.Show(this, Style.E("cortex_etat_dossier_non"), Style.E("cortex_titre")); return; }
+        ProcessStartInfo i = new ProcessStartInfo("cmd.exe", "/k " + x.Lancer.Replace("{p}", Style.E("cortex_bonjour")));
+        i.WorkingDirectory = d;
+        i.UseShellExecute = false; // nouvelle console quand même (le launcher n'en a pas)
+        // Rien hérité d'une session Claude Code qui aurait ouvert le launcher (ligne « Transcript saving is off », connexion).
+        foreach (string k in i.EnvironmentVariables.Keys.Cast<string>().ToList())
+            if (k.StartsWith("CLAUDE_CODE", StringComparison.OrdinalIgnoreCase) || k.Equals("CLAUDECODE", StringComparison.OrdinalIgnoreCase)) i.EnvironmentVariables.Remove(k);
+        Process.Start(i);
+        attend = true;
+        suite.ForeColor = Style.Pale;
+        suite.Text = Style.E("cortex_attente");
+    }
+}
+
+// « Configurer les voix » (Zikfreed, 11/12) : la voix de Jarvis (et son effet radio) et celle de Cortex au même endroit,
+// chacune avec « Écouter ». Jamais la même voix pour les deux : si Jarvis prend celle de Cortex, Cortex repasse en automatique.
+// Appelée à grandir (voix à télécharger, autres langues).
+class FenetreVoix : Form
+{
+    readonly ComboBox jarvis, cortex;
+    readonly CheckBox radio;
+    readonly List<string> toutes = FenetreCortex.VoixInstallees(Reglages.Get("langue", "fr"));
+
+    public FenetreVoix()
+    {
+        Style.Fenetre(this, Style.E("voix_titre"), 900, 470);
+        Style.Texte(this, Style.E("voix_titre"), 25, 15, 850, 44, 18, FontStyle.Bold, ContentAlignment.MiddleCenter);
+        // Jarvis
+        Label lj = Style.Texte(this, Reglages.Get("nom", "Jarvis"), 40, 80, 160, 36, 14, FontStyle.Bold, ContentAlignment.MiddleLeft);
+        lj.ForeColor = Color.LightSkyBlue;
+        jarvis = Liste(200, 80, 300);
+        foreach (string v in toutes) jarvis.Items.Add(v);
+        jarvis.SelectedItem = Reglages.Get("voix", toutes.FirstOrDefault() ?? "");
+        if (jarvis.SelectedIndex < 0 && jarvis.Items.Count > 0) jarvis.SelectedIndex = 0;
+        radio = Style.Case(this, Style.E("voix_radio"), 515, 81, 200, Reglages.Get("effet", "radio") == "radio");
+        Button ej = Style.Bouton(this, Style.E("cortex_ecouter"), 730, 78, 130, 40, Style.Gris);
+        ej.Click += delegate { Lanceur.Ecouter(Jarvis, Style.E("voix_exemple_jarvis").Replace("{nom}", Reglages.Get("nom", "Jarvis")), radio.Checked); };
+        // Cortex
+        Label lc = Style.Texte(this, Reglages.Get("nom_cortex", "Cortex"), 40, 140, 160, 36, 14, FontStyle.Bold, ContentAlignment.MiddleLeft);
+        lc.ForeColor = Style.Orange;
+        cortex = Liste(200, 140, 500);
+        RemplirCortex();
+        Button ec = Style.Bouton(this, Style.E("cortex_ecouter"), 730, 138, 130, 40, Style.Gris);
+        ec.Click += delegate { Lanceur.Ecouter(Cortex, Style.E("cortex_exemple").Replace("Cortex", Reglages.Get("nom_cortex", "Cortex")), false); };
+        Installation.Profil p = Installation.Courant();
+        if (p == null || p.Cortex == null) { cortex.Enabled = false; ec.Enabled = false; }
+        Label regle = Style.Texte(this, Style.E("voix_regle"), 40, 192, 820, 50, 11, FontStyle.Regular, ContentAlignment.MiddleLeft);
+        regle.ForeColor = Style.Pale;
+        jarvis.SelectedIndexChanged += delegate
+        {
+            Reglages.Set("voix", Jarvis);
+            if (Reglages.Get("voix_cortex", "") == Jarvis) Reglages.Set("voix_cortex", ""); // Cortex repasse en automatique
+            Reglages.Sauver();
+            RemplirCortex();
+        };
+        radio.CheckedChanged += delegate { Reglages.Set("effet", radio.Checked ? "radio" : "normal"); Reglages.Sauver(); };
+        cortex.SelectedIndexChanged += delegate { Reglages.Set("voix_cortex", cortex.SelectedIndex <= 0 ? "" : (string)cortex.SelectedItem); Reglages.Sauver(); };
+        // Plus de voix
+        Style.Texte(this, Style.E("voix_plus_titre"), 40, 260, 820, 34, 14, FontStyle.Bold, ContentAlignment.MiddleLeft);
+        Label plusAide = Style.Texte(this, Style.E("voix_plus_aide"), 40, 296, 600, 70, 11, FontStyle.Regular, ContentAlignment.MiddleLeft);
+        plusAide.ForeColor = Style.Pale;
+        Button plus = Style.Bouton(this, Style.E("cortex_plus_voix"), 660, 306, 200, 50, Style.Gris);
+        plus.Click += delegate { try { Process.Start("ms-settings:speech"); } catch (Exception) { } };
+        Button ok = Style.Bouton(this, Style.E("ok"), 700, 405, 160, 44, Style.Bleu);
+        ok.Click += delegate { Close(); };
+    }
+
+    string Jarvis { get { return jarvis.SelectedItem as string ?? ""; } }
+
+    // « Automatique » = Cortex choisit lui-même une autre voix que Jarvis.
+    string Cortex
+    {
+        get
+        {
+            if (cortex.SelectedIndex > 0) return (string)cortex.SelectedItem;
+            return toutes.FirstOrDefault(x => x != Jarvis && !x.StartsWith("Hortense")) ?? toutes.FirstOrDefault(x => x != Jarvis) ?? Jarvis;
+        }
+    }
+
+    ComboBox Liste(int x, int y, int l)
+    {
+        ComboBox c = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Font = new Font("Segoe UI", 13) };
+        c.SetBounds(x, y, l, 36);
+        Controls.Add(c);
+        return c;
+    }
+
+    void RemplirCortex()
+    {
+        string garde = Reglages.Get("voix_cortex", "");
+        cortex.Items.Clear();
+        cortex.Items.Add(Style.E("cortex_voix_auto"));
+        foreach (string v in toutes) if (v != Jarvis) cortex.Items.Add(v);
+        cortex.SelectedIndex = Math.Max(0, cortex.Items.IndexOf(garde));
     }
 }
 
@@ -345,12 +699,36 @@ class FenetreAide : Form
         t.Multiline = true;
         t.ReadOnly = true;
         t.ScrollBars = ScrollBars.Vertical;
-        t.SetBounds(25, 20, 850, 600);
+        t.SetBounds(25, 80, 850, 540);
         t.BackColor = Color.FromArgb(28, 40, 52);
         t.ForeColor = Color.White;
         t.Font = new Font("Segoe UI", 12);
-        t.Text = Textes.Choisie.Aide.Replace("\r\n", "\n").Replace("\n", "\r\n");
         Controls.Add(t);
+        // Deux modes d'emploi (Zikfreed, 11/12) : Jarvis (installer, utiliser) et Cortex (installer, brancher son IA).
+        Button bj = Style.Bouton(this, "Jarvis", 25, 15, 200, 50, Style.Bleu), bc = Style.Bouton(this, "Cortex", 240, 15, 200, 50, Style.Gris);
+        // La langue du mode d'emploi seulement (8 langues ; celle du launcher et de la voix ne change pas).
+        ComboBox langue = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Font = new Font("Segoe UI", 13) };
+        langue.SetBounds(625, 22, 250, 36);
+        foreach (Textes.Langue g in Textes.Guides) langue.Items.Add(g.Nom);
+        // Celle du launcher ; mais un Windows en coréen ou en russe ouvre directement le mode d'emploi dans sa langue.
+        string windows = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        Textes.Langue propre = Textes.Guides.FirstOrDefault(x => x.Code == Textes.GuideDemande) ?? Textes.Guides.FirstOrDefault(x => x.Code == windows && !Textes.Toutes.Contains(x));
+        langue.SelectedIndex = Math.Max(0, Textes.Guides.IndexOf(propre ?? Textes.Choisie));
+        Controls.Add(langue);
+        bool surCortex = false;
+        Action<bool> montrer = delegate (bool cortex)
+        {
+            surCortex = cortex;
+            Textes.Langue g = Textes.Guides[Math.Max(0, langue.SelectedIndex)];
+            t.Text = (cortex ? g.AideCortex : g.Aide).Replace("\r\n", "\n").Replace("\n", "\r\n");
+            bj.BackColor = cortex ? Style.Gris : Style.Bleu;
+            bc.BackColor = cortex ? Style.Orange : Style.Gris;
+            t.SelectionStart = 0; t.SelectionLength = 0;
+        };
+        bj.Click += delegate { montrer(false); };
+        bc.Click += delegate { montrer(true); };
+        langue.SelectedIndexChanged += delegate { montrer(surCortex); };
+        montrer(false);
         Button r2 = Style.Bouton(this, Style.E("aide_r2modman"), 25, 640, 300, 50, Style.Gris);
         r2.Click += delegate { Process.Start("https://thunderstore.io/c/dyson-sphere-program/p/ebkr/r2modman/"); };
         Button versions = Style.Bouton(this, Style.E("aide_versions"), 340, 640, 300, 50, Style.Gris);
@@ -361,6 +739,7 @@ class FenetreAide : Form
     }
 }
 
+#if !THUNDERSTORE
 class FenetreInstallation : Form
 {
     readonly ComboBox profils = new ComboBox();
@@ -499,6 +878,7 @@ class FenetreInstallation : Form
         retour.Text = erreur;
     }
 }
+#endif
 
 // ---------- Le launcher : où sont les choses, lancer le jeu, la voix, le raccourci ----------
 static class Lanceur
@@ -506,6 +886,11 @@ static class Lanceur
     public static readonly string Ici = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
     public static string Donnees = TrouverDonnees();
     public const int AppSteam = 1366540;
+#if THUNDERSTORE
+    public const string CortexAbsent = "cortex_absent_r2modman"; // pas de bouton « Installer » ici : Cortex s'installe avec le launcher de GitHub
+#else
+    public const string CortexAbsent = "cortex_absent";
+#endif
 
     // Comme la voix : « donnees.txt » à côté d'elle (ou du launcher) peut indiquer un autre dossier. Sinon %APPDATA%\Jarvis DSP.
     static string TrouverDonnees()
@@ -544,7 +929,15 @@ static class Lanceur
         Environment.Exit(0);
     }
 
-    // Essai du micro et choix de la voix : dans la voix elle-même (reconnaissance de Windows).
+    // « Écouter » : la voix (JarvisVoix.exe) dit la phrase avec cette voix, puis se ferme.
+    public static void Ecouter(string voix, string texte, bool radio)
+    {
+        string d = DossierVoix();
+        if (d == null) { MessageBox.Show(Style.E("voix_absente"), Style.E("titre")); return; }
+        Process.Start(Path.Combine(d, "JarvisVoix.exe"), "--ecouter \"" + voix + "\" \"" + texte.Replace("\"", "") + "\"" + (radio ? " radio" : ""));
+    }
+
+    // Essai du micro : dans la voix elle-même (reconnaissance de Windows).
     public static void Configurer(Form f)
     {
         if (Process.GetProcessesByName("JarvisVoix").Length > 0) { DireALaVoix("configurer"); return; }
@@ -655,12 +1048,16 @@ static class Lanceur
     {
         Application.EnableVisualStyles();
         Textes.Choisir(Reglages.Get("langue", "fr"));
-        if (args.Length >= 2 && args[0] == "--image") // --image fichier.png [launcher|parametres|installation|aide] [fr|en|zh]
+        if (args.Length >= 2 && args[0] == "--image") // --image fichier.png [launcher|parametres|installation|aide] [fr|en|zh|de|es|ja]
         {
             string page = args.Length > 2 ? args[2] : "launcher";
             if (args.Length > 3) Textes.Choisir(args[3]);
-            using (Form f = page == "parametres" ? new FenetreParametres() : page == "installation" ? new FenetreInstallation()
-                : page == "aide" ? (Form)new FenetreAide() : new FenetreLauncher()) Style.Photo(f, args[1]);
+            if (args.Length > 3) Textes.GuideDemande = args[3];
+            using (Form f = page == "parametres" ? new FenetreParametres() : page == "cortex" ? new FenetreCortex() : page == "voix" ? new FenetreVoix() :
+#if !THUNDERSTORE
+                page == "installation" ? new FenetreInstallation() :
+#endif
+                page == "aide" ? (Form)new FenetreAide() : new FenetreLauncher()) Style.Photo(f, args[1]);
             return 0;
         }
         bool premier;
@@ -668,9 +1065,12 @@ static class Lanceur
         {
             if (!premier && args.Contains("--fenetre")) try { premier = m.WaitOne(8000); } catch (AbandonedMutexException) { premier = true; }
             if (!premier) return 0; // déjà ouvert
+#if !THUNDERSTORE
             if (args.Contains("--installe")) Installation.Bilan();
+            else
+#endif
             // Raccourci en « lancement direct » : le jeu démarre sans la fenêtre, sauf touche Maj enfoncée.
-            else if (!args.Contains("--fenetre") && Reglages.Oui("launcher_direct", false) && (Control.ModifierKeys & Keys.Shift) == 0)
+            if (!args.Contains("--fenetre") && Reglages.Oui("launcher_direct", false) && (Control.ModifierKeys & Keys.Shift) == 0)
             {
                 Installation.Profil p = Installation.Courant();
                 if (p != null && p.Jarvis != null && Process.GetProcessesByName("DSPGAME").Length == 0 && Jouer(null)) return 0;
@@ -781,6 +1181,8 @@ static class Installation
         return x > y;
     }
 
+#if !THUNDERSTORE
+    // ---- Installation et mises à jour : absentes de l'édition Thunderstore (r2modman les fait ; Thunderstore refuse un mod qui télécharge du code).
     // Le paquet décompressé (« Installer Jarvis.ps1 » à côté du launcher) suffit pour installer Jarvis sans Internet.
     public static bool PaquetLocal() { return File.Exists(Path.Combine(Lanceur.Ici, "Installer Jarvis.ps1")); }
 
@@ -935,4 +1337,5 @@ static class Installation
         MessageBox.Show(Style.E(ok ? "ins_fini" : "ins_rate").Replace("{version}", p != null && p.Jarvis != null ? p.Jarvis : "?"), Style.E("titre"));
         if (!ok && File.Exists(journal)) Process.Start(journal);
     }
+#endif
 }

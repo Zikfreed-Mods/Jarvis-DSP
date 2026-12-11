@@ -1,4 +1,4 @@
-// Jarvis : « exploite la planète » sur une planète VIERGE et LIQUIDE (presque tout en eau, aucun courant). Règles de Zikfreed (6/12) :
+﻿// Jarvis : « exploite la planète » sur une planète VIERGE et LIQUIDE (presque tout en eau, aucun courant). Règles de Zikfreed (6/12) :
 //   - tout part de l'équateur, sur un socle de fondations mauves ;
 //   - tour d'énergie (« Énergie · planète ») : demande 1000 accumulateurs pleins au plus, renvoie les vides ; 20 échangeurs en décharge,
 //     deux rangées de 10 face à face, PARALLÈLES ; tapis des pleins à l'extérieur (séparateurs), tapis des vides au milieu, avalé du même côté ;
@@ -59,7 +59,15 @@ namespace JarvisDSP
         {
             PowerSystem ps = f.powerSystem;
             if (ps != null)
-                for (int i = 1; i < ps.nodeCursor; i++) if (ps.nodePool[i].id == i) return false;
+                for (int i = 1; i < ps.nodeCursor; i++)
+                {
+                    if (ps.nodePool[i].id != i) continue;
+                    // Des centrales géothermiques seules ne comptent pas : la planète reste vierge (Gamma Pegasi I, 9/12 : 9 centrales
+                    // d'essai sur la lave, et la ferme se calculait sans base ni échangeurs).
+                    int g = f.entityPool[ps.nodePool[i].entityId].powerGenId;
+                    if (g > 0 && ps.genPool[g].geothermal) continue;
+                    return false;
+                }
             return true;
         }
 
@@ -264,7 +272,8 @@ namespace JarvisDSP
         // Eau pompée seulement sur une planète liquide (Zikfreed, 7/12 : « pas besoin de pomper l'eau sur toutes les planètes »).
         static bool EstLiquide(PlanetData p) { return PartEau(p) >= 0.6f; }
         static bool AvecLiquides(PlanetFactory f, PlanetData p) { return EstLiquide(p) || AvecPetrole(f); }
-        const float XMaxSocle = XPremier + PasEchangeurs * (Colonnes - 1) + 7;
+        static int PairesEch = Colonnes; // ferme à éoliennes : autant de paires que le vent en nourrit (EstimerPaires)
+        static float XMaxSocle { get { return XPremier + PasEchangeurs * (PairesEch - 1) + 7; } }
 
         // Place le long de l'équateur : sans filon ni bâtiment sous le socle, de l'eau au nord pour les pompes, près d'Icarus.
         static Socle PlaceSocle(PlanetFactory f, PlanetData p, Vector3 icarus, int mines)
@@ -302,6 +311,12 @@ namespace JarvisDSP
                     float la = LatDe(ru.pos), lo = LonDe(ru.pos);
                     if (Mathf.Abs(la) <= latMax + 3 * deg && Mathf.DeltaAngle(lonMin - 3 * deg, lo) >= 0 && Mathf.DeltaAngle(lo, lonMax + 3 * deg) >= 0) score += 5; // un peu, à égalité mieux vaut le garder pour la géothermie
                 }
+                // Planète de lave : pas de base sur la lave (Gamma Pegasi I, 9/12 : les échangeurs traversaient une rivière de lave ;
+                // rien ne s'y pose, et la lave sert à la géothermie). Lourde pénalité par point de lave sous le socle (tous les 4 pas).
+                if (PlaneteDeLave(p))
+                    for (float x = xmin; x <= XMaxSocle && score < note; x += 4)
+                        for (float y = -(BordSocle + 1); y <= BordSocle + 1; y += 4)
+                            if (p.data.QueryModifiedHeight(Maths.GetPosByLatitudeAndLongitude(y * deg, lon + x * deg, p.realRadius)) < Mer(p) - 0.1f) score += x < XPremier ? 200 : 3; // tour et stations : jamais ; échangeurs : sautés, juste un peu plus long
                 // Eau au nord pour les pompes (sinon elles ne se posent pas).
                 if (eauNord)
                 for (float x = xmin; x < XMaxSocle; x += 6)
@@ -395,20 +410,39 @@ namespace JarvisDSP
             int idE = Chantier.Ajouter(f, p, station, posE, rotE, null, 0);
             bl.Stations++;
             aRelier.Add(new Cible { Pos = posE, Nom = "tour d'énergie" });
-            Chantier.ReglerStation(posE, new[] {
+            // Ferme à éoliennes : les échangeurs chargent ; la tour demande les vides (sortis par les ports 1 et 7) et renvoie les pleins.
+            Chantier.ReglerStation(posE, modeEolien ? new[] {
+                new[] { AccuVide, (int)ELogisticStorage.Demand, (int)ELogisticStorage.Demand, 0 }, // ferme : tous les vides (Zikfreed, 9/12), 0 = max de la techno
+                new[] { AccuPlein, (int)ELogisticStorage.Supply, (int)ELogisticStorage.Supply, 0 },
+                new[] { Chantier.Distorteur, (int)ELogisticStorage.Supply, (int)ELogisticStorage.Demand, Chantier.LimiteDistorteurs() } } : new[] {
                 new[] { AccuPlein, (int)ELogisticStorage.Demand, (int)ELogisticStorage.Demand, MaxAccusPleins },
                 new[] { AccuVide, (int)ELogisticStorage.Supply, (int)ELogisticStorage.Supply, 0 },
                 new[] { Chantier.Distorteur, (int)ELogisticStorage.Supply, (int)ELogisticStorage.Demand, Chantier.LimiteDistorteurs() } },
                 new[] { new[] { 1, 1 }, new[] { 7, 1 }, new[] { 4, Chantier.ReserveDistorteurs } }, "Énergie · " + planete);
-            b.Append("- Tour d'énergie en ").Append(Chantier.Position(posE)).Append(" : accumulateurs pleins demandés (max ").Append(MaxAccusPleins).Append("), vides renvoyés, générateurs de distorsion\n");
+            b.Append("- Tour d'énergie en ").Append(Chantier.Position(posE)).Append(modeEolien ? " : accumulateurs vides demandés (sans limite" : " : accumulateurs pleins demandés (max " + MaxAccusPleins).Append(modeEolien ? "), pleins renvoyés, générateurs de distorsion\n" : "), vides renvoyés, générateurs de distorsion\n");
 
             // Échangeurs : autant de paires que le stock le permet (10 au plus).
-            int paires = Colonnes; // toujours les 20 : les manquants restent en fantômes
+            int paires = PairesEch; // 20 d'habitude ; ferme à éoliennes : selon le vent. Les manquants restent en fantômes
             bool echEnStock = moi.package.GetItemCount(Echangeur) >= 2 * paires;
-            if (Math.Min(moi.package.GetItemCount(Echangeur), moi.package.GetItemCount(Separateur)) < 2 * Colonnes) b.Append("  MANQUE (restent en fantômes) pour 20 échangeurs : ").Append(Math.Max(0, 2 * Colonnes - moi.package.GetItemCount(Echangeur))).Append(" échangeurs, ").Append(Math.Max(0, 2 * Colonnes - moi.package.GetItemCount(Separateur))).Append(" séparateurs\n");
+            if (Math.Min(moi.package.GetItemCount(Echangeur), moi.package.GetItemCount(Separateur)) < 2 * paires) b.Append("  MANQUE (restent en fantômes) pour ").Append(2 * paires).Append(" échangeurs : ").Append(Math.Max(0, 2 * paires - moi.package.GetItemCount(Echangeur))).Append(" échangeurs, ").Append(Math.Max(0, 2 * paires - moi.package.GetItemCount(Separateur))).Append(" séparateurs\n");
+            // Planète de lave : les colonnes d'échangeurs sautent la lave, les tapis passent par-dessus (Zikfreed, 9/12 : « tu construis
+            // 10 échangeurs, tu passes au-dessus de la lave, tu en construis 30… » ; une seule tour d'énergie). Ailleurs : une colonne tous les 10 pas.
+            List<float> cols = new List<float>();
+            int sautees = 0;
+            for (float xc = XPremier; cols.Count < paires && xc < XPremier + PasEchangeurs * paires * 3; xc += PasEchangeurs)
+            {
+                bool sec = true;
+                if (PlaneteDeLave(p))
+                    foreach (float sy in new[] { 1f, -1f })
+                        if (!AuSec(p, r.A(xc, sy * RangeeEchangeurs), 4.5f) || !AuSec(p, r.A(xc, sy * LigneSeparateurs), 2f)) sec = false;
+                if (sec) cols.Add(xc); else sautees++;
+            }
+            paires = cols.Count;
+            if (paires > 0) s.XMax = Mathf.Max(s.XMax, cols[paires - 1] + 7); // le socle (zone réservée) suit la dernière colonne
+            if (sautees > 0) b.Append("  Lave : ").Append(sautees).Append(" places d'échangeurs sautées, les tapis passent par-dessus\n");
             if (paires > 0)
             {
-                int xDernier = XPremier + PasEchangeurs * (paires - 1);
+                int xDernier = (int)cols[paires - 1];
                 // Tapis des vides, au milieu : de l'est vers la tour (port 10).
                 Chemin milieu = new Chemin { Vers = idE, VersPort = 10 };
                 Ligne(milieu, r, xDernier, 0, 3, 0);
@@ -418,13 +452,13 @@ namespace JarvisDSP
                 Chemin[] amont = new Chemin[2];
                 for (int c = 0; c < paires; c++)
                 {
-                    float x = XPremier + PasEchangeurs * c;
+                    float x = cols[c];
                     for (int cote = 0; cote < 2; cote++)
                     {
                         float sy = cote == 0 ? 1 : -1;
                         Vector3 pe = r.A(x, sy * RangeeEchangeurs), ps = r.A(x, sy * LigneSeparateurs);
                         Quaternion qe = Maths.SphericalRotation(pe, 0), qs = Maths.SphericalRotation(ps, 0);
-                        int idEch = Chantier.Ajouter(f, p, ech, pe, qe, null, 0, new[] { -1 }); // -1 = décharge
+                        int idEch = Chantier.Ajouter(f, p, ech, pe, qe, null, 0, new[] { modeEolien ? 1 : -1 }); // -1 = décharge, 1 = charge (ferme à éoliennes)
                         int idSep = Chantier.Ajouter(f, p, sep, ps, qs, null, 0);
                         // Point de départ du réseau seulement si le mécha les a : des échangeurs en fantômes coupaient le réseau en deux
                         // tant qu'ils n'étaient pas livrés (Sargas III, 7/12) ; l'anneau et la toile s'en passent, l'anneau les touche une fois posés.
@@ -455,7 +489,7 @@ namespace JarvisDSP
                         }
                         else
                         {
-                            float xa = x - PasEchangeurs;
+                            float xa = cols[c - 1];
                             am = new Chemin { De = seps[cote], DePort = 1, Vers = idSep, VersPort = 3 };
                             am.P.Add(Port(sep, r.A(xa, sy * LigneSeparateurs), Maths.SphericalRotation(r.A(xa, sy * LigneSeparateurs), 0), 1));
                             Ligne(am, r, xa + 1, sy * LigneSeparateurs, x - 1, sy * LigneSeparateurs);
@@ -467,7 +501,7 @@ namespace JarvisDSP
                     }
                 }
                 bl.Echangeurs = 2 * paires;
-                b.Append("- Échangeurs d'énergie : ").Append(2 * paires).Append(" en décharge, 2 rangées face à face, ").Append(N(PasEchangeurs * Case(p))).Append(" m entre les centres ; pleins à l'extérieur, vides au milieu\n");
+                b.Append("- Échangeurs d'énergie : ").Append(2 * paires).Append(modeEolien ? " en charge, 2 rangées face à face, " : " en décharge, 2 rangées face à face, ").Append(N(PasEchangeurs * Case(p))).Append(" m entre les centres ; pleins à l'extérieur, vides au milieu\n");
             }
 
             // Tour des liquides : port 10 (est) avale les générateurs de distorsion, port 4 (ouest) les sort vers les mines ; ports 0 et 2 (nord) : l'eau.
@@ -587,7 +621,7 @@ namespace JarvisDSP
             // Le pétrole : son plan maintenant (dalles, et la latitude de l'anneau) ; ses pompes et ses tapis après les foreuses (CalculerTout).
             planPetrole = petrole ? PlanifierPetrole(f, p, moi, s, b) : null;
             if (planPetrole != null) { planPetrole.IdL = idL; planPetrole.PosL = posL; planPetrole.RotL = rotL; YAnneau = planPetrole.YBas - 5; }
-            PoserAnneau(f, p, moi, s, b, noeuds);
+            if (!modeEolien) PoserAnneau(f, p, moi, s, b, noeuds); // ferme à éoliennes : les éoliennes font le réseau, pas de stations satellites
         }
 
         // ---------- Pétrole ----------
@@ -1021,7 +1055,7 @@ namespace JarvisDSP
         // Tout le pied du bâtiment sur la terre ferme (pas d'eau sous lui).
         static bool AuSec(PlanetData p, Vector3 q, float r)
         {
-            if (p.waterItemId <= 0 || p.data == null) return true;
+            if (p.waterItemId == 0 || p.data == null) return true; // -1 = lave (9/12) : on ne pose rien dessus non plus
             Vector3 n = q.normalized, e1 = Vector3.Cross(n, Vector3.up).normalized, e2 = Vector3.Cross(n, e1);
             if (e1.sqrMagnitude < 0.5f) { e1 = Vector3.Cross(n, Vector3.right).normalized; e2 = Vector3.Cross(n, e1); }
             for (int k = 0; k < 9; k++)

@@ -21,9 +21,9 @@ micro_ouvert = 麦克风已开启。
 micro_ouvert_aide = 麦克风已开启。{nom}正在聆听。
 pas_de_reponse = 无法连接到游戏。
 sans_micro = {nom}无法聆听：找不到麦克风或语音识别。
-deja = {nom}已在运行。请右键点击时钟旁的图标，然后选择“语音设置”。
+deja = {nom}已在运行。请右键点击时钟旁的图标，然后选择“设置 {nom}（名字、麦克风）”。
 menu_pause = 暂停（关闭麦克风）
-menu_reglage = 语音设置...
+menu_reglage = 设置 {nom}（名字、麦克风）...
 menu_annonces = 朗读游戏播报
 menu_manuel = 指令手册
 menu_manuel_auto = 每次启动时打开手册
@@ -115,6 +115,11 @@ annonce_180 = 物流站{nom}。
 annonce_181 = 物流站{nom}。我们到了。
 annonce_182 = {lieu}已铺满地基：{nombre} 个地基。
 annonce_183 = 地基铺设已停止：{lieu}。已铺 {nombre} 个地基。
+annonce_184 = {lieu} 的物流塔 {objet} 已满一半。还需 {temps}。
+annonce_185 = {lieu} 的物流塔 {objet} 已满。
+annonce_186 = {lieu} 的物流塔 {objet} 已满一半。
+annonce_187 = 探测到宇宙讯息：{lieu}，距离 {distance}。
+annonce_188 = 发现宇宙讯息：{lieu}。靠近并互动。
 duree_s = 秒
 duree_min = 分钟
 duree_h = 小时
@@ -253,6 +258,8 @@ purge_fin = /purge?fin=1 | 1 | 停止清剿; 结束清剿
 reboucher = /reboucher | 1 | 填平深洞; 填坑; 填平所有深洞
 exploiter = /exploiter?voix=1 | 1 | 开发这颗行星; 开采这颗行星; 开发行星
 exploiter_auto = /exploiter?voix=1&auto=1 | 1 | 自动开发; 自动开发行星; 自动开发这颗行星; 自动开采行星
+ferme_eolienne = /exploiter?voix=1&eolien=1 | 1 | 建一个风力农场; 风力农场; 做一个风力农场
+ferme_solaire = /exploiter?voix=1&solaire=1 | 1 | 建一个太阳能农场; 太阳能农场; 做一个太阳能农场
 betonner = /betonner | 1 | 铺满整个行星; 给行星铺满地基; 到处铺地基
 betonner_fin = /betonner?fin=1 | 1 | 停止铺设地基; 停止铺地基
 chantier_valider = /exploiter?voix=1&valider=1 | 1 | 确认工地; 开始建造工地
@@ -294,7 +301,7 @@ non = 拒绝它的建议。
 annuler = 撤销上一条指令。在它朗读信息时，让它安静。
 colonne = 帮助
 manuel = 打开本页面。
-reglages = 打开设置窗口：语音、语言、战斗指令。
+reglages = 打开启动器：声音、语言、你的 AI、战斗指令。
 touche = 提醒你游戏按键。 | 曲速
 
 theme = 飞行和航线
@@ -302,7 +309,7 @@ note = 曲速飞向火种时：三声短音，然后一声长音。听到长音�
 colonne = 前往某处
 itineraire = 在行星或恒星上设置游戏的导航标记。由你自己驾驶。 | Dyson 1
 cap_devant = 瞄准正前方的目标。
-cap_dernier = 航向你上次降落的行星。
+cap_dernier = 航向你上次降落的行星；如果你还在那颗行星上，就航向再上一颗。
 cap_base = 航向你的主要行星。
 colonne = 飞行途中
 arrivee = 剩余飞行时间。
@@ -382,6 +389,8 @@ filon = 离你最近的矿脉还能用多久。
 minerais = 最先枯竭的矿脉。
 exploiter = 以虚影方式开发你所在的行星：地热、用地基让埋藏的矿脉露出（第一次“是”）、大型采矿机、物流站、电力。第二次“是”：无人机开始建造；“不”：全部撤除。
 exploiter_auto = 不提问直接开发行星，相当于连说两次“是”：铺地基、放置虚影，然后无人机立即建造。
+ferme_eolienne = 与“开发行星”相同，但能量枢纽给空蓄电器充电，并用风力涡轮机尽量密集地铺满行星其余部分。适合多风的行星。
+ferme_solaire = 与“开发行星”相同，但能量枢纽给空蓄电器充电，并用太阳能板铺满行星其余部分，每台矿机配一座电力感应塔。适合光照很强的行星。
 betonner = 在你所在的整个行星铺上地基，颜色和图案取自机甲地基工具当前的选择。其他颜色的已铺地基会被免费重新上色。先报出消耗，再等你说“是”。地基从机甲取。不够时能铺多少铺多少：之后再次下令，会从停下的地方继续。
 betonner_fin = 停止正在进行的地基铺设。
 chantier_valider = “是”的 40 秒过后，让无人机去建造等待中的工地。

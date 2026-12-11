@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis Cortex — マニュアル</title>
+<style>
+  :root { --fond: #f6f5f2; --carte: #ffffff; --texte: #1f2328; --doux: #5b636b; --trait: #d9d6cf; --accent: #c4561a; --code: #f0ede6; --ecrit: #a3271b; --lit: #2d6a3e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #16181b; --carte: #1f2226; --texte: #e6e3dc; --doux: #9aa1a8; --trait: #33373c; --accent: #f0883e; --code: #2a2e33; --ecrit: #f07167; --lit: #7bc98f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header { padding: 28px 32px 12px; max-width: 1500px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .2px; }
+  h1 span { color: var(--accent); }
+  .sous { color: var(--doux); margin: 0 0 16px; }
+  #recherche { width: 100%; max-width: 520px; padding: 9px 12px; font: inherit; border: 1px solid var(--trait); border-radius: 8px; background: var(--carte); color: var(--texte); }
+  main { max-width: 1500px; margin: 0 auto; padding: 8px 32px 40px; columns: 2 640px; column-gap: 22px; }
+  details { break-inside: avoid; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; margin: 0 0 18px; padding: 4px 18px 10px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 10px 0 6px; list-style: none; }
+  summary::before { content: "▸ "; color: var(--accent); }
+  details[open] > summary::before { content: "▾ "; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 20px; }
+  code { background: var(--code); border-radius: 4px; padding: 1px 5px; font: 13px Consolas, monospace; }
+  .cmd { border-top: 1px solid var(--trait); padding: 9px 0 6px; }
+  .cmd:first-of-type { border-top: 0; }
+  .cmd b { font-family: Consolas, monospace; font-size: 14px; }
+  .etiq { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 10px; padding: 0 8px; margin-left: 6px; vertical-align: 1px; }
+  .lit { color: var(--lit); border: 1px solid var(--lit); }
+  .ecrit { color: var(--ecrit); border: 1px solid var(--ecrit); }
+  .args { color: var(--doux); font-size: 13.5px; }
+  .regle { border-left: 3px solid var(--accent); padding-left: 10px; }
+  .base { color: var(--doux); border: 1px solid var(--doux); }
+  .plus { border-left: 3px solid var(--accent); padding-left: 8px; margin: 4px 0 6px; }
+  .plus b:first-child { color: var(--accent); }
+  .prevu { font-style: italic; color: var(--doux); }
+  .cache { display: none; }
+  footer { text-align: center; color: var(--doux); font-size: 13px; padding: 0 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Jarvis <span>Cortex</span> — マニュアル</h1>
+  <p class="sous">Jarvis は声。Cortex は頭脳。</p>
+  <input id="recherche" type="search" placeholder="コマンドや言葉を検索（メカ、ゴースト、基礎…）" autofocus>
+</header>
+<main id="contenu">
+
+<details open>
+  <summary>Cortex とは</summary>
+  <p><b>Cortex がなくても、Jarvis は優秀な執事です</b>。質問に答え、命令を実行します。ただし「全部か、何もしないか」です（惑星全体、すべての鉱脈）。インターネットも AI も必要ありません。</p>
+  <p><b>AI を Cortex につなぐと、執事は考え始めます。</b>AI はあなたのゲームをほぼあなたと同じように見ます。工場、在庫、惑星、ハイブ、あなたのメカ、そして開いているウィンドウの文字まで。何がうまくいっていないかを理解し、何をすべきかを教えてくれます。スーパーヒーローのアーマーに宿るアシスタントのように、観察し、計算し、助言します……そして「はい」と言うのは、いつもあなたです。</p>
+  <p class="plus"><b>ひとことで言うと</b>：Cortex なしの Jarvis は新聞を読みます。Cortex ありの Jarvis は新聞を読み、経済を理解し、何を買うべきかを教えてくれます。</p>
+  <p class="args">AI はゲームのほぼすべてを読めますが、ずるはしません。あなたの研究で明らかになっていることだけを伝えます。Cortex には Jarvis が必要です。あなたが AI に質問するまで、何も PC の外に出ません。</p>
+</details>
+
+<details open>
+  <summary>AI をつなぐ</summary>
+  <ul>
+    <li><b>Jarvis + Cortex</b> をインストールします（ランチャーの <b>更新</b> ウィンドウ）。</li>
+    <li>Jarvis 付きでゲームを起動します。プレイ中、Jarvis は <code>http://127.0.0.1:8770/</code> で文字で答えます（あなたの PC のみ）。</li>
+    <li>PC 上でコマンドを実行できる AI を使います。たとえば自分のアカウントの <b>Claude Code</b>（有料キーは不要）。</li>
+    <li><b>いちばん簡単</b>：ゲームを起動した状態で、ランチャーの <b>Cortex の設定（あなたの AI）</b>（オレンジのボタン）を開き、<b>接続用の文をコピー</b> を押して、AI との会話に貼り付けて送信します。ゲームが「Cortex オンライン」と言います。AI は Cortex が作る <code>Documents\Dyson Sphere Program\Jarvis IA</code> フォルダにある指示も読みます。</li>
+    <li><b>この PC にまだ AI がありませんか？</b> 同じウィンドウの下で AI を選び、<b>インストールして接続</b> を押します。</li>
+    <li>あとは普通に話しかけるだけ：「工場が止まっている原因は？」「手持ちの材料で頑丈なメカを作って」……</li>
+  </ul>
+  <p class="args">接続拒否 = ゲームが閉じている、または Jarvis なしで起動している。開発者はコマンドを手で呼ぶこともできます：<code>curl -s http://127.0.0.1:8770/resume</code>。</p>
+</details>
+
+<details open>
+  <summary>ルール（常に）</summary>
+  <ul class="regle">
+    <li><b>初期状態は読み取りのみ。</b>ゲームを変えるものは、まず質問します（「基礎を敷きますか？」）。はい・いいえを答えるのは<b>あなた</b>で、AI ではありません。</li>
+    <li><b>メカの自動操縦はしません。</b>AI はマーカーを置き、飛ぶのはあなたです。</li>
+    <li><b>メカのデザインを代わりに適用しません</b>：「適用」をクリックするのはあなたです。</li>
+    <li><b>ずるはしません</b>：Jarvis はあなたの研究で分かることだけを話します。隠れた情報 = どの研究が足りないかを教えます。</li>
+    <li><b>初期ポッドには絶対に触れません</b>（メカが最初に現れる建物）：一部のマルチプレイモードや Steam の実績がこれに依存しています。消したい場合は自分で解体してください。</li>
+    <li>短い答え：問題、原因、行動。優先事項は最大 3 つ。</li>
+  </ul>
+  <p><span class="etiq lit">読み取り</span> の付いたコマンドは何も変えません。<span class="etiq ecrit">書き込み</span> の付いたコマンドはゲームを変えますが、あなたの命令があるときだけです。</p>
+  <p><span class="etiq base">（Jarvis）</span> の付いたコマンドは、Jarvis の音声ですでに使えます。Jarvis は「全部か、何もしないか」です。<b>Cortex の追加</b> の行は、AI があなたのゲームに合わせて何を加えるかを示します。</p>
+</details>
+
+<details open>
+  <summary>どこから始めるか</summary>
+  <div class="cmd"><b>/guide</b><span class="etiq lit">読み取り</span><p>AI に最初に読ませるもの：誰が何をするか、ゲームの調べ方、ルール、目的別の道具。</p></div>
+  <div class="cmd"><b>/resume</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">読み取り</span><p>ゲームの概要。</p></div>
+  <div class="cmd"><b>/recherches</b><span class="etiq lit">読み取り</span><p>今どこにいるか：段階（ホワイトキューブの前か後か）、マトリックス、完了した研究、アップグレード、進行中、次。知らないセーブではまずこれを読みます。</p></div>
+  <div class="cmd"><b>/aide</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">読み取り</span><p>Jarvis と Cortex の全コマンドの一覧。</p></div>
+</details>
+
+<details>
+  <summary>工場を理解する</summary>
+  <div class="cmd"><b>/goulots</b>、<b>/production</b>、<b>/objet?nom=</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">読み取り</span><p>機械を止めているものとその理由。アイテムごとの生産と消費。アイテムを惑星ごとに（在庫、生産者）。</p></div>
+  <div class="cmd"><b>/energie</b>、<b>/stations</b>、<b>/minerais</b>、<b>/filon</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">読み取り</span><p>電力、物流ステーション、採掘中の鉱脈とその残り時間。</p></div>
+  <div class="cmd"><b>/evolution?heures=2&amp;quoi=</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">読み取り</span><p>何が変わったか（脅威、電力、生産、ボトルネック、鉱脈）。あなたの PC に残る記録から。</p>
+    <p class="plus"><b>Cortex の追加</b>：Jarvis は数字を読み上げます。AI はそれを組み合わせ（ボトルネック + 在庫 + 変化）、何をすべきかを最大 3 つの優先事項で伝えます。</p></div>
+  <div class="cmd"><b>/lignes?objet=</b><span class="etiq lit">読み取り</span><p>あるアイテムを惑星間で誰が誰に供給しているか：供給と需要、在庫、輸送船の航続距離、最低積載量、ワープ。需要ごとに、届く供給と届かない供給。</p></div>
+  <div class="cmd"><b>/surveiller?planete=&amp;station=&amp;objet=</b><span class="etiq lit">読み取り</span><p>Jarvis がタワー内のアイテムの在庫を見守り、半分になったら自分から知らせます（実際に届く量からの残り時間付き）。その後「タワー満杯」。アイテムなし：見守り中の一覧。<code>retirer=1</code> で終了。</p></div>
+</details>
+
+<details>
+  <summary>建設する</summary>
+  <p>AI は <b>ゴースト</b>（建設待ちの建物）を置きます。ドローンはあなたが「はい」と言ってから建てます。</p>
+  <div class="cmd"><b>/planete?nom=</b><span class="etiq lit">読み取り</span><p>建設の視点で見た惑星：鉱床（場所、採掘中か、鉱脈ごとの電力）、発電所、ステーション、空の採掘機、破壊された基地の穴。<code>gisement=n</code>：ひとつの鉱床の鉱脈。</p></div>
+  <div class="cmd"><b>/foreuse?gisement=n</b><span class="etiq lit">読み取り</span><p>鉱床を最も多く取れる採掘機の位置と角度、そして次の手（回すか、動かすか）。</p></div>
+  <div class="cmd"><b>/fantome?objet=&amp;lat=&amp;lon=&amp;angle=</b><span class="etiq ecrit">書き込み</span><p>建物のゴーストを置きます（度、北と東が正）。ドローンはあなたの「はい」を待ちます。</p></div>
+  <div class="cmd"><b>/fantomes</b><span class="etiq ecrit">書き込み</span><p>建設待ちのゴースト。<code>valider=1</code> はあなたの「はい」のときだけ、<code>annuler=1</code> で削除、<code>tous=1</code> で周囲すべて。</p></div>
+  <div class="cmd"><b>/exploiter</b><span class="etiq base">（Jarvis）</span><span class="etiq ecrit">書き込み</span><p>ゴーストで惑星を開発します（地熱、大型採掘機、ステーション、電力）、風力発電所（<code>eolien=1</code>）と太陽光発電所（<code>solaire=1</code>）。溶岩惑星では：まず地熱、溶岩の上には絶対に基礎を敷きません。質問のあと、あなたの「はい」。</p>
+    <p class="plus"><b>Cortex の追加</b>：Jarvis はすべての鉱脈を掘ります。AI は足りないものだけを取り（<code>minerais=fer,silice</code>）、次のエネルギー農場にどの惑星を選ぶべきかを教えます。</p></div>
+  <div class="cmd"><b>/geothermie</b><span class="etiq lit">読み取り</span><p>惑星の地熱発電所：強さ、干渉、MW。<code>carte=1</code>：溶岩、空いている場所とその強さ。</p></div>
+</details>
+
+<details>
+  <summary>地面</summary>
+  <div class="cmd"><b>/betonner</b><span class="etiq base">（Jarvis）</span><span class="etiq ecrit">書き込み</span><p>メカの基礎ツールの色と模様で、惑星全体に基礎を敷きます。質問のあと、あなたの「はい」。<code>etat=1</code> = 進み具合。</p></div>
+  <div class="cmd"><b>/beton?couleur=&amp;zone=1</b><span class="etiq ecrit">書き込み</span><p>Cortex 版：色を自由に選べます（名前か番号）。<code>zone=1</code> = 生産エリアを黄色に。基礎は惑星のステーションや箱からも取ります。費用を伝えてから、あなたの「はい」を待ちます。<code>fin=1</code> で停止。</p></div>
+  <div class="cmd"><b>/peindre?lat=&amp;lon=&amp;rayon=&amp;couleur=</b><span class="etiq ecrit">書き込み</span><p>円の中のすでに敷いた基礎を無料で塗り直します。</p></div>
+  <div class="cmd"><b>/blocs</b><span class="etiq ecrit">書き込み</span><p>生産ブロックに印を付けます：建物のバスを赤、基礎のブロックを黄色（無料、敷いてある基礎のみ）。<code>voir=1</code>：一覧のみ。質問のあと、あなたの「はい」。</p></div>
+  <div class="cmd"><b>/reboucher</b><span class="etiq base">（Jarvis）</span><span class="etiq ecrit">書き込み</span><p>惑星上の破壊された基地の穴をすべて埋めます（あなたの基礎と土で）。質問のあと、あなたの「はい」。</p>
+    <p class="plus"><b>Cortex の追加</b> <span class="prevu">（予定）</span>：一部の穴だけ。たとえば鉱脈の近くや、これから建設する場所。</p></div>
+  <div class="cmd"><b>/raser</b>、<b>evacuer=1</b>、<b>etat=1</b><span class="etiq ecrit">書き込み</span><p>物流ステーション、初期ポッド、満杯の倉庫とタンク以外、惑星全体を解体します。プレイヤーの「はい」が 2 回必要（声で）。インベントリに入らない物は、メカの横に置いた倉庫の列とタンクへ。空きがなくなると止まり、地面には何も落ちません。<code>evacuer=1</code>：そのあと資源（建物は決して入れない）を「臨時」星間ステーションへ入れ、輸送船が運びます。<code>etat=1</code>：最後の結果。</p>
+    <p class="plus"><b>Cortex の追加</b> <span class="prevu">（予定）</span>：一つの区域だけ、タワー以外すべて、または一種類の建物だけを解体（「古い採掘機を外して」）。</p></div>
+</details>
+
+<details>
+  <summary>メカ</summary>
+  <p>AI はゲームの正確な計算式でメカを設計します。エディタを開き、デザインを読み込んだり作ったりしますが、<b>適用は絶対にしません</b>：クリックするのはあなたです。</p>
+  <div class="cmd"><b>/mecha</b><span class="etiq lit">読み取り</span><p>適用中のデザインとエディタ内のデザイン（重量、エネルギー、耐久）、骨ごとの装甲、8 つのスロット（素材と色）、30 種の素材と「このデザイン全体をこの素材で」とその費用、デザインの予備。</p></div>
+  <div class="cmd"><b>/mecha?guide=1</b><span class="etiq lit">読み取り</span><p>知識のすべて：ゲームの計算式、デザインの構造、「かっこよさ」のルール。</p></div>
+  <div class="cmd"><b>/mecha?etapes=&lt;素材&gt;</b><span class="etiq lit">読み取り</span><p>骨ごとの強化を、効果の高い順に、あなたの在庫（インベントリと工場）で。序盤に最適：一番効果のある部分から強化します。</p></div>
+  <div class="cmd"><b>/mecha?creer=&lt;素材&gt;&amp;nom=</b>、<b>peindre=</b><span class="etiq ecrit">書き込み</span><p>メカのデザインにコピーを作ります（全部ひとつの素材で、または <code>etapes=k</code> で最初の数段階だけ。または塗り直し、体の部位ごとに 2 色）。既存のデザインを置き換えることはありません。</p></div>
+  <div class="cmd"><b>/mecha?ouvrir=1</b>、<b>charger=&lt;デザイン&gt;</b><span class="etiq lit">読み取り</span><p>エディタを開き（ゲームは一時停止）、デザインを読み込みます。適用はしません。</p></div>
+  <p class="args">豆知識：骨ごとに充填の上限があります（超えると、キューブはほとんど効果がありません）。全素材の耐久を 2 倍にしても HP は約 +1,700 だけ。移した素材はデザインの予備に残り、デザインを変えると古い装甲もそこに戻ります。</p>
+</details>
+
+<details>
+  <summary>戦闘と探索</summary>
+  <div class="cmd"><b>/menace</b>、<b>/defense</b>、<b>/purge</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">読み取り</span><p>ダークフォグ、あなたの防衛、星系の掃討を目標ごとに。</p></div>
+  <div class="cmd"><b>/ressource?nom=</b>、<b>/ou?produit=|trouve=</b>、<b>/mesplanetes</b>、<b>/lieux</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">読み取り</span><p>鉱石やアイテムの見つけ方、あなたの惑星、既知の天体。</p></div>
+  <div class="cmd"><b>/combat</b>、<b>/graines</b>、<b>/itineraire</b><span class="etiq base">（Jarvis）</span><span class="etiq ecrit">書き込み</span><p>艦隊、シード、飛行マーカー：<b>あなたの命令のときだけ</b>。AI が自分から始めることはありません。</p>
+    <p class="plus"><b>Cortex の追加</b>：ハイブに挑む前に、AI はその構成、あなたの艦隊、メカ、予備を読み、計画を提案します（まず何を狙うか、何を持っていくか）。</p></div>
+</details>
+
+<details>
+  <summary>ゲームのコードと画面</summary>
+  <div class="cmd"><b>/fiche?quoi=recettes|batiments|objets&amp;nom=</b><span class="etiq lit">読み取り</span><p>インストール済みバージョンの正確な数値（メニューでも動きます）。長い答え：ファイルに保存してください。</p></div>
+  <div class="cmd"><b>/ui</b><span class="etiq lit">読み取り</span><p>開いているウィンドウ（<code>fenetres=1</code>）、あなたが見ているとおりのウィンドウの文字（<code>type=UIxxx&amp;textes=1</code>）、ウィンドウのツリー。</p></div>
+  <div class="cmd"><b>/erreurs</b><span class="etiq lit">読み取り</span><p>ゲーム起動後の MOD のエラー。いちばん新しいものが上。スクリーンショットはもう不要：AI に「エラーが出た、見て」と言うだけ。説明してくれて、修正を提案することもできます。</p>
+    <p class="plus"><b>注意</b>：あなたの PC で行った修正は公式とは違うバージョンになり、次の更新で上書きされます。修正を私たちに送ってください（バグ報告、または GitHub での提案）。みんなのためになります。</p></div>
+  <div class="cmd"><b>/voix?jours=7</b><span class="etiq lit">読み取り</span><p>音声が日ごとに何を認識したか：文、平均スコア、認識できなかった文、認識しにくいコマンド（<code>detail=1</code>：認識できなかった文）。下がっていれば、AI がマイクのテストのやり直しや、あなたの言い方の追加を提案します。発音しにくい言葉がある人には大きな助けになります。</p></div>
+  <div class="cmd"><b>/espace</b>、<b>cap=n</b><span class="etiq lit">読み取り</span><p>銀河の宇宙メッセージ：いくつあるか、どれを探知・発見したか、場所、距離。<code>cap=n</code> で探知済みのメッセージにマーカーを置きます。注意：Cortex は管理者のようにゲーム全体を読めます。<code>spoil=1</code> はまだ見つけていない物も見せ、発見の楽しみを損なうことがあります：あなたが頼んだときだけ AI が使います。</p></div>
+  <div class="cmd"><b>/touches</b>、<b>/annonces</b><span class="etiq base">（Jarvis）</span><span class="etiq lit">読み取り</span><p>あなたのキー。Jarvis が読み上げるゲームのお知らせ。</p></div>
+</details>
+
+<details>
+  <summary>予定</summary>
+  <p class="prevu">まだ Cortex にはありません：これから来るもの。</p>
+  <div class="cmd"><b>解体 ++ と穴埋め ++</b><p>区域を選ぶ、タワーを残す、一種類の建物だけ、一部の穴だけ。</p></div>
+</details>
+
+<p class="args">AI による翻訳です。修正を歓迎します。</p>
+</main>
+<footer>Jarvis Cortex 0.3.0 · AI（Claude）と一緒に制作 · すべてはあなたの PC の中に</footer>
+<script>
+  const champ = document.getElementById('recherche');
+  const blocs = [...document.querySelectorAll('#contenu details')];
+  const sans = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  champ.addEventListener('input', () => {
+    const q = sans(champ.value.trim());
+    blocs.forEach(d => {
+      const lignes = [...d.querySelectorAll('.cmd, p, li')];
+      if (!q) { d.classList.remove('cache'); lignes.forEach(l => l.classList.remove('cache')); return; }
+      let vu = sans(d.querySelector('summary').textContent).includes(q);
+      lignes.forEach(l => { const ok = vu || sans(l.textContent).includes(q); l.classList.toggle('cache', !ok); });
+      const trouve = vu || lignes.some(l => !l.classList.contains('cache'));
+      d.classList.toggle('cache', !trouve);
+      if (trouve) d.open = true;
+    });
+  });
+</script>
+</body>
+</html>

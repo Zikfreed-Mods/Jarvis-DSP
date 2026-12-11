@@ -15,7 +15,7 @@ Double-clique dessus : le launcher installe tout le reste et lance le jeu avec J
   Seule exception, quand tu cliques : le launcher va sur Internet pour installer ou mettre à jour (GitHub, Thunderstore).
 - **Il ne pilote jamais le mécha.** Il lit ta partie. Il n'agit que sur ton ordre (repère de destination, ordres de combat, bétonner la planète…), après ton « oui ».
 - **Pas de triche** : il ne dit que ce que tes recherches te montrent. Quand une info est cachée, il te dit quelle recherche il manque.
-- Langues : français, anglais, chinois. Jarvis répond dans la langue choisie pour sa voix.
+- Langues : français, anglais, chinois, allemand, espagnol, japonais. Jarvis répond dans la langue choisie pour sa voix. L'allemand, l'espagnol et le japonais sont traduits par IA et pas encore essayés avec une vraie voix : corrections bienvenues.
 
 Pour Dyson Sphere Program **0.10.35**, sous Windows 10 ou 11.
 
@@ -111,9 +111,9 @@ Ouvre un ticket (*Issue*) avec :
 
 ## Ajouter ou corriger une langue
 
-Chaque langue a son dossier dans [`06 Langues`](06%20Langues) : `fr`, `en`, `zh`. Dedans, trois fichiers texte :
+Chaque langue a son dossier dans [`06 Langues`](06%20Langues) : `fr`, `en`, `zh`, `de`, `es`, `ja`. Dedans, trois fichiers texte :
 `Phrases.txt` (ce que dit et comprend la voix, le manuel), `Réponses.txt` (les réponses du mod : chaque ligne française `fr:` est suivie de sa traduction)
-et `Launcher.txt` (le launcher). Pour une nouvelle langue : copie le dossier `fr` sous le code de la langue (`de`, `pt`…) et traduis les fichiers.
+et `Launcher.txt` (le launcher). Pour une nouvelle langue : copie le dossier `fr` sous le code de la langue (`pt`, `it`…) et traduis les fichiers.
 
 ## Avec une IA (facultatif)
 
@@ -121,8 +121,8 @@ Pendant la partie, le mod répond aussi en texte sur `http://127.0.0.1:8770/` (t
 Si tu utilises [Claude Code](https://claude.com/claude-code) avec ton propre compte, il peut lire ta partie et t'aider :
 « regarde ma partie, qu'est-ce que je devrais améliorer ? ». Rien n'est envoyé tant que tu ne poses pas la question à Claude.
 
-**Jarvis Cortex** (facultatif, en chantier) est un second mod pour une IA branchée sur ta partie : plans, fiches des planètes, fantômes que les drones construisent après ton « oui ».
-Il a besoin de Jarvis : choisis « Jarvis + Cortex » dans la fenêtre **Mettre à jour** du launcher. Sans IA, il ne sert à rien.
+**Jarvis Cortex** (facultatif, en chantier) est un second mod pour une IA branchée sur ta partie : elle lit tes planètes, tes recherches et ton mécha, et pose des fantômes que les drones construisent après ton « oui ».
+Il a besoin de Jarvis : choisis « Jarvis + Cortex » dans la fenêtre **Mettre à jour** du launcher. Sans IA, il ne sert à rien. Elle lit aussi les erreurs du mod (`/erreurs` : plus besoin de capture) et ce que la voix comprend mal, jour par jour (`/voix`). Manuel de Cortex, en 8 langues : dossier [`Cortex`](Cortex) (aussi dans le paquet). Elle peut aussi vider une planète pour la reconstruire (`/raser`, après tes deux « oui ») et montrer les messages cosmiques (`/espace`). Attention : Cortex lit tout le jeu, un peu comme un admin ; certaines commandes peuvent gâcher tes découvertes, ton IA ne s'en sert que si tu le demandes. Pour la brancher : jeu lancé, clique sur **Configurer Cortex** (bouton orange) dans le launcher, puis sur **Copier la phrase de branchement**, et colle-la dans l'IA que tu utilises déjà. Pas encore d'IA sur ce PC ? **Installer et connecter** en ouvre une dans le bon dossier avec « Bonjour ».
 
 Les instructions pour un agent IA qui installe Jarvis et le détail pour les développeurs sont dans le [README anglais](README.md).
 Le code et ses commentaires sont en français.

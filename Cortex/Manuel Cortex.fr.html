@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis Cortex — Manuel</title>
+<style>
+  :root { --fond: #f6f5f2; --carte: #ffffff; --texte: #1f2328; --doux: #5b636b; --trait: #d9d6cf; --accent: #c4561a; --code: #f0ede6; --ecrit: #a3271b; --lit: #2d6a3e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #16181b; --carte: #1f2226; --texte: #e6e3dc; --doux: #9aa1a8; --trait: #33373c; --accent: #f0883e; --code: #2a2e33; --ecrit: #f07167; --lit: #7bc98f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header { padding: 28px 32px 12px; max-width: 1500px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .2px; }
+  h1 span { color: var(--accent); }
+  .sous { color: var(--doux); margin: 0 0 16px; }
+  #recherche { width: 100%; max-width: 520px; padding: 9px 12px; font: inherit; border: 1px solid var(--trait); border-radius: 8px; background: var(--carte); color: var(--texte); }
+  main { max-width: 1500px; margin: 0 auto; padding: 8px 32px 40px; columns: 2 640px; column-gap: 22px; }
+  details { break-inside: avoid; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; margin: 0 0 18px; padding: 4px 18px 10px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 10px 0 6px; list-style: none; }
+  summary::before { content: "▸ "; color: var(--accent); }
+  details[open] > summary::before { content: "▾ "; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 20px; }
+  code { background: var(--code); border-radius: 4px; padding: 1px 5px; font: 13px Consolas, monospace; }
+  .cmd { border-top: 1px solid var(--trait); padding: 9px 0 6px; }
+  .cmd:first-of-type { border-top: 0; }
+  .cmd b { font-family: Consolas, monospace; font-size: 14px; }
+  .etiq { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 10px; padding: 0 8px; margin-left: 6px; vertical-align: 1px; }
+  .lit { color: var(--lit); border: 1px solid var(--lit); }
+  .ecrit { color: var(--ecrit); border: 1px solid var(--ecrit); }
+  .args { color: var(--doux); font-size: 13.5px; }
+  .regle { border-left: 3px solid var(--accent); padding-left: 10px; }
+  .base { color: var(--doux); border: 1px solid var(--doux); }
+  .plus { border-left: 3px solid var(--accent); padding-left: 8px; margin: 4px 0 6px; }
+  .plus b:first-child { color: var(--accent); }
+  .prevu { font-style: italic; color: var(--doux); }
+  .cache { display: none; }
+  footer { text-align: center; color: var(--doux); font-size: 13px; padding: 0 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Jarvis <span>Cortex</span> — manuel</h1>
+  <p class="sous">Jarvis, c'est la voix. Cortex, c'est le cerveau.</p>
+  <input id="recherche" type="search" placeholder="Chercher une commande ou un mot (mécha, fantôme, béton…)" autofocus>
+</header>
+<main id="contenu">
+
+<details open>
+  <summary>Ce qu'est Cortex</summary>
+  <p><b>Sans Cortex, Jarvis est un excellent majordome</b> : il répond à tes questions et exécute tes ordres, « tout ou rien » (toute la planète, tous les filons). Il marche sans Internet ni IA.</p>
+  <p><b>Branche une IA sur Cortex, et le majordome se met à réfléchir.</b> Elle voit ta partie presque comme toi : usines, stocks, planètes, ruches, ton mécha, et même le texte des fenêtres ouvertes. Elle comprend ce qui cloche et te dit quoi faire. Comme l'assistant d'une armure de super-héros : il observe, il calcule, il conseille… et c'est toujours toi qui dis « oui ».</p>
+  <p class="plus"><b>En une phrase</b> : Jarvis sans Cortex lit le journal. Jarvis avec Cortex a lu le journal, compris l'économie, et te dit quoi acheter.</p>
+  <p class="args">L'IA pourrait lire presque tout le jeu, mais elle joue honnête : elle ne te dit que ce que tes recherches montrent. Cortex a besoin de Jarvis, et rien ne quitte ton PC tant que tu ne poses pas une question à ton IA.</p>
+</details>
+
+<details open>
+  <summary>Brancher une IA</summary>
+  <ul>
+    <li>Installe <b>Jarvis + Cortex</b> (fenêtre <b>Mettre à jour</b> du launcher).</li>
+    <li>Lance le jeu avec Jarvis. Pendant la partie, Jarvis répond en texte sur <code>http://127.0.0.1:8770/</code> (ton PC seulement).</li>
+    <li>Prends une IA qui sait lancer des commandes sur ton PC, par exemple <b>Claude Code</b> avec ton propre compte (pas de clé payante).</li>
+    <li><b>Le plus simple</b> : jeu lancé, ouvre <b>Configurer Cortex (ton IA)</b> dans le launcher (bouton orange), clique <b>Copier la phrase de branchement</b>, colle-la dans une conversation avec ton IA et envoie. Le jeu dit « Cortex en ligne ». Ton IA trouve aussi ses instructions dans le dossier <code>Documents\Dyson Sphere Program\Jarvis IA</code>, créé par Cortex.</li>
+    <li><b>Pas encore d'IA sur ce PC ?</b> En bas de la même fenêtre : choisis-en une, puis <b>Installer et connecter</b>.</li>
+    <li>Ensuite, parle-lui normalement : « qu'est-ce qui bloque mon usine ? », « fais-moi un mécha solide avec ce que j'ai »…</li>
+  </ul>
+  <p class="args">Connexion refusée = jeu fermé, ou lancé sans Jarvis. Un développeur peut aussi appeler les commandes à la main : <code>curl -s http://127.0.0.1:8770/resume</code>.</p>
+</details>
+
+<details open>
+  <summary>Les règles (toujours)</summary>
+  <ul class="regle">
+    <li><b>Lecture seule par défaut.</b> Ce qui change ta partie te pose d'abord une question (« Je bétonne ? »). C'est <b>toi</b> qui réponds oui ou non, jamais l'IA.</li>
+    <li><b>Pas de pilotage automatique du mécha.</b> L'IA pose un repère ; tu voles.</li>
+    <li><b>Jamais appliquer un design de mécha à ta place</b> : le clic « Appliquer » est le tien.</li>
+    <li><b>Pas de triche</b> : Jarvis ne dit que ce que tes recherches montrent. Une information cachée = il te dit quelle recherche il manque.</li>
+    <li><b>Jamais le pod de départ</b> (le bâtiment sous lequel le mécha apparaît) : des modes multijoueurs et des succès Steam en dépendent. Pour t'en débarrasser, démonte-le toi-même.</li>
+    <li>Réponses courtes : le problème, la cause, l'action ; trois priorités au plus.</li>
+  </ul>
+  <p>Les commandes marquées <span class="etiq lit">lecture</span> ne changent rien. Celles marquées <span class="etiq ecrit">écrit</span> changent la partie, seulement sur ton ordre.</p>
+  <p>Les commandes marquées <span class="etiq base">(Jarvis)</span> existent déjà dans Jarvis, à la voix : Jarvis fait « tout ou rien ». La ligne <b>Cortex en plus</b> dit ce que l'IA y ajoute en s'adaptant à ta partie.</p>
+</details>
+
+<details open>
+  <summary>Par où commencer</summary>
+  <div class="cmd"><b>/guide</b><span class="etiq lit">lecture</span><p>À faire lire en premier par l'IA : qui fait quoi, comment interroger la partie, les règles, les outils par besoin.</p></div>
+  <div class="cmd"><b>/resume</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">lecture</span><p>Vue d'ensemble de ta partie.</p></div>
+  <div class="cmd"><b>/recherches</b><span class="etiq lit">lecture</span><p>Où tu en es : stade (avant ou après les cubes blancs), matrices, recherches faites, améliorations, en cours, suivantes. À lire en premier dans une partie inconnue.</p></div>
+  <div class="cmd"><b>/aide</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">lecture</span><p>La liste de toutes les commandes, de Jarvis et de Cortex.</p></div>
+</details>
+
+<details>
+  <summary>Comprendre l'usine</summary>
+  <div class="cmd"><b>/goulots</b>, <b>/production</b>, <b>/objet?nom=</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">lecture</span><p>Ce qui bloque les machines et pourquoi ; production et consommation par objet ; un objet planète par planète (stock, producteurs).</p></div>
+  <div class="cmd"><b>/energie</b>, <b>/stations</b>, <b>/minerais</b>, <b>/filon</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">lecture</span><p>Courant, stations logistiques, filons exploités et leur durée.</p></div>
+  <div class="cmd"><b>/evolution?heures=2&amp;quoi=</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">lecture</span><p>Ce qui a changé (menace, énergie, production, goulots, filons), d'après le journal tenu sur ton PC.</p>
+    <p class="plus"><b>Cortex en plus</b> : Jarvis te lit les chiffres ; l'IA les croise (goulot + stock + évolution) et te dit quoi faire, trois priorités au plus.</p></div>
+  <div class="cmd"><b>/lignes?objet=</b><span class="etiq lit">lecture</span><p>Qui livre qui entre planètes pour un objet : offres et demandes, stock, portée des vaisseaux, départ minimum, distorsion ; pour chaque demande, les offres qui l'atteignent ou non.</p></div>
+  <div class="cmd"><b>/surveiller?planete=&amp;station=&amp;objet=</b><span class="etiq lit">lecture</span><p>Jarvis suit le stock d'un objet dans une tour et l'annonce tout seul à moitié (avec le temps restant, d'après ce qui arrive vraiment) puis « tour pleine ». Sans objet : la liste suivie. <code>retirer=1</code> arrête.</p></div>
+</details>
+
+<details>
+  <summary>Construire</summary>
+  <p>L'IA pose des <b>fantômes</b> (bâtiments en attente). Les drones ne les construisent qu'après ton « oui ».</p>
+  <div class="cmd"><b>/planete?nom=</b><span class="etiq lit">lecture</span><p>La planète vue pour construire : gisements (où, exploités, courant par filon), centrales, stations, foreuses vides, trous des bases rasées. <code>gisement=n</code> : les filons d'un gisement.</p></div>
+  <div class="cmd"><b>/foreuse?gisement=n</b><span class="etiq lit">lecture</span><p>Meilleure place et angle d'une foreuse pour prendre le plus du gisement, puis la suite (la tourner ou la déplacer).</p></div>
+  <div class="cmd"><b>/fantome?objet=&amp;lat=&amp;lon=&amp;angle=</b><span class="etiq ecrit">écrit</span><p>Pose un fantôme de bâtiment (degrés, nord et est positifs). Les drones attendent ton « oui ».</p></div>
+  <div class="cmd"><b>/fantomes</b><span class="etiq ecrit">écrit</span><p>Les fantômes en attente. <code>valider=1</code> seulement sur ton « oui », <code>annuler=1</code> les retire, <code>tous=1</code> tout ce qui est autour.</p></div>
+  <div class="cmd"><b>/exploiter</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">écrit</span><p>Exploite la planète en fantômes (géothermie, grandes foreuses, stations, courant), fermes éoliennes (<code>eolien=1</code>) et solaires (<code>solaire=1</code>). Sur une planète de lave : la géothermie d'abord, jamais de fondations sur la lave. Question puis ton « oui ».</p>
+    <p class="plus"><b>Cortex en plus</b> : Jarvis mine tous les filons ; l'IA ne prend que ce qui te manque (<code>minerais=fer,silice</code>) et te dit quelle planète choisir pour ta prochaine ferme d'énergie.</p></div>
+  <div class="cmd"><b>/geothermie</b><span class="etiq lit">lecture</span><p>Centrales géothermiques de la planète : force, gêne, MW. <code>carte=1</code> : la lave, ses places libres et leur force.</p></div>
+</details>
+
+<details>
+  <summary>Le sol</summary>
+  <div class="cmd"><b>/betonner</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">écrit</span><p>Bétonne toute la planète, à la couleur et au motif de l'outil de fondations du mécha. Question puis ton « oui ». <code>etat=1</code> = où on en est.</p></div>
+  <div class="cmd"><b>/beton?couleur=&amp;zone=1</b><span class="etiq ecrit">écrit</span><p>La version de Cortex : couleur au choix (nom ou numéro), <code>zone=1</code> = la production en jaune, fondations prises aussi dans les stations et les coffres de la planète. Dit le coût puis attend ton « oui ». <code>fin=1</code> arrête.</p></div>
+  <div class="cmd"><b>/peindre?lat=&amp;lon=&amp;rayon=&amp;couleur=</b><span class="etiq ecrit">écrit</span><p>Repeint gratuitement les fondations déjà posées dans un cercle.</p></div>
+  <div class="cmd"><b>/blocs</b><span class="etiq ecrit">écrit</span><p>Repère tes blocs de production : le bus des bâtiments en rouge, le bloc des fondations en jaune (gratuit, fondations déjà posées). <code>voir=1</code> : la liste seulement. Question puis ton « oui ».</p></div>
+  <div class="cmd"><b>/reboucher</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">écrit</span><p>Comble tous les trous des bases rasées de la planète (avec tes fondations et ton sable). Question puis ton « oui ».</p>
+    <p class="plus"><b>Cortex en plus</b> <span class="prevu">(prévu)</span> : seulement certains trous, par exemple ceux près de tes filons ou à la place d'un futur chantier.</p></div>
+  <div class="cmd"><b>/raser</b>, <b>evacuer=1</b>, <b>etat=1</b><span class="etiq ecrit">écrit</span><p>Démonte toute la planète, sauf les stations logistiques, le pod de départ et les entrepôts et réservoirs pleins, après DEUX « oui » du joueur (à la voix). Ce qui ne rentre pas dans l'inventaire va dans des colonnes d'entrepôts et des réservoirs posés à côté ; il s'arrête quand il n'y a plus de place, rien ne tombe au sol. <code>evacuer=1</code> : ensuite les ressources (jamais les bâtiments) partent dans des stations interstellaires « Temporaire », pour les vaisseaux. <code>etat=1</code> : le dernier bilan.</p>
+    <p class="plus"><b>Cortex en plus</b> <span class="prevu">(prévu)</span> : raser seulement une zone, tout sauf les tours, ou un seul type de bâtiment (« enlève les vieilles foreuses »).</p></div>
+</details>
+
+<details>
+  <summary>Le mécha</summary>
+  <p>L'IA conçoit ton mécha avec le calcul exact du jeu. Elle ouvre l'éditeur, charge et crée des plans, mais <b>n'applique jamais</b> : c'est toi qui cliques.</p>
+  <div class="cmd"><b>/mecha</b><span class="etiq lit">lecture</span><p>Design appliqué et dans l'éditeur (poids, énergie, résistance), armure os par os, les 8 emplacements (matériau et couleurs), les 30 matériaux et « tout ce plan dans ce matériau » avec son coût, la réserve du design.</p></div>
+  <div class="cmd"><b>/mecha?guide=1</b><span class="etiq lit">lecture</span><p>Tout le savoir : la formule du jeu, la structure d'un plan, les règles du « beau ».</p></div>
+  <div class="cmd"><b>/mecha?etapes=&lt;matériau&gt;</b><span class="etiq lit">lecture</span><p>L'amélioration os par os, la plus rentable d'abord, avec ton stock (inventaire et usines). Idéal en début de partie : on renforce d'abord ce qui rapporte le plus.</p></div>
+  <div class="cmd"><b>/mecha?creer=&lt;matériau&gt;&amp;nom=</b>, <b>peindre=</b><span class="etiq ecrit">écrit</span><p>Crée une copie de plan dans tes plans de mécha (tout un matériau, ou les premières étapes avec <code>etapes=k</code> ; ou repeinte, deux tons par partie du corps). Ne remplace jamais un plan.</p></div>
+  <div class="cmd"><b>/mecha?ouvrir=1</b>, <b>charger=&lt;plan&gt;</b><span class="etiq lit">lecture</span><p>Ouvre l'éditeur (le jeu se met en pause) et y charge un plan, sans l'appliquer.</p></div>
+  <p class="args">Bon à savoir : chaque os a un plafond de remplissage (au-delà, un cube ne rapporte presque rien) ; doubler toute la solidité ne donne qu'environ +1 700 points de vie ; le matériau transféré reste dans la réserve du design et l'ancienne armure y retourne quand tu changes de plan.</p>
+</details>
+
+<details>
+  <summary>Combat et exploration</summary>
+  <div class="cmd"><b>/menace</b>, <b>/defense</b>, <b>/purge</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">lecture</span><p>La Nuée des ombres, tes défenses, la purge du système cible par cible.</p></div>
+  <div class="cmd"><b>/ressource?nom=</b>, <b>/ou?produit=|trouve=</b>, <b>/mesplanetes</b>, <b>/lieux</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">lecture</span><p>Où trouver un minerai ou un objet, tes planètes, les astres connus.</p></div>
+  <div class="cmd"><b>/combat</b>, <b>/graines</b>, <b>/itineraire</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">écrit</span><p>Flotte, graines, repère de vol : <b>seulement sur ton ordre</b>. L'IA ne les lance jamais d'elle-même.</p>
+    <p class="plus"><b>Cortex en plus</b> : avant une ruche, l'IA lit sa composition, ta flotte, ton mécha et tes réserves, et te propose un plan (quoi viser d'abord, quoi emporter).</p></div>
+</details>
+
+<details>
+  <summary>Le code et l'écran du jeu</summary>
+  <div class="cmd"><b>/fiche?quoi=recettes|batiments|objets&amp;nom=</b><span class="etiq lit">lecture</span><p>Les chiffres exacts de la version installée (marche aussi au menu). Réponse longue : à enregistrer dans un fichier.</p></div>
+  <div class="cmd"><b>/ui</b><span class="etiq lit">lecture</span><p>Les fenêtres ouvertes (<code>fenetres=1</code>), les textes d'une fenêtre tels que tu les vois (<code>type=UIxxx&amp;textes=1</code>), l'arbre d'une fenêtre.</p></div>
+  <div class="cmd"><b>/erreurs</b><span class="etiq lit">lecture</span><p>Les erreurs du mod depuis le lancement du jeu, la plus récente en haut. Plus besoin de capture d'écran : dis à ton IA « j'ai une erreur, regarde ». Elle te l'explique et peut proposer la correction.</p>
+    <p class="plus"><b>Attention</b> : une correction faite chez toi crée une version différente de l'officielle, et la prochaine mise à jour l'écrase. Renvoie-nous la correction (rapport de bug ou proposition sur GitHub) : tout le monde en profite.</p></div>
+  <div class="cmd"><b>/voix?jours=7</b><span class="etiq lit">lecture</span><p>Ce que la voix a compris, jour par jour : phrases, score moyen, phrases ratées, commandes les moins bien comprises (<code>detail=1</code> : les phrases ratées). Si ça baisse, l'IA te propose de refaire l'essai du micro ou d'ajouter ta façon de dire la commande. Une aide précieuse si tu as du mal à prononcer certains mots.</p></div>
+  <div class="cmd"><b>/espace</b>, <b>cap=n</b><span class="etiq lit">lecture</span><p>Les messages cosmiques de la galaxie : combien, lesquels tu as détectés ou trouvés, où, à quelle distance ; <code>cap=n</code> pose le repère sur un message détecté. Attention : Cortex lit tout le jeu, un peu comme un admin ; <code>spoil=1</code> montre aussi ce que tu n'as pas trouvé et peut gâcher tes découvertes : ton IA ne s'en sert que si tu le demandes.</p></div>
+  <div class="cmd"><b>/touches</b>, <b>/annonces</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">lecture</span><p>Tes touches ; les annonces du jeu lues par Jarvis.</p></div>
+</details>
+
+<details>
+  <summary>Prévu</summary>
+  <p class="prevu">Pas encore dans Cortex : ce qui arrive.</p>
+  <div class="cmd"><b>Raser ++ et reboucher ++</b><p>Choisir une zone, garder les tours, un seul type de bâtiment, seulement certains trous.</p></div>
+</details>
+
+</main>
+<footer>Jarvis Cortex 0.3.0 · fait avec une IA (Claude) · tout reste sur ton PC</footer>
+<script>
+  const champ = document.getElementById('recherche');
+  const blocs = [...document.querySelectorAll('#contenu details')];
+  const sans = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  champ.addEventListener('input', () => {
+    const q = sans(champ.value.trim());
+    blocs.forEach(d => {
+      const lignes = [...d.querySelectorAll('.cmd, p, li')];
+      if (!q) { d.classList.remove('cache'); lignes.forEach(l => l.classList.remove('cache')); return; }
+      let vu = sans(d.querySelector('summary').textContent).includes(q);
+      lignes.forEach(l => { const ok = vu || sans(l.textContent).includes(q); l.classList.toggle('cache', !ok); });
+      const trouve = vu || lignes.some(l => !l.classList.contains('cache'));
+      d.classList.toggle('cache', !trouve);
+      if (trouve) d.open = true;
+    });
+  });
+</script>
+</body>
+</html>

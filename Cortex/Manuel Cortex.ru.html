@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis Cortex — руководство</title>
+<style>
+  :root { --fond: #f6f5f2; --carte: #ffffff; --texte: #1f2328; --doux: #5b636b; --trait: #d9d6cf; --accent: #c4561a; --code: #f0ede6; --ecrit: #a3271b; --lit: #2d6a3e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #16181b; --carte: #1f2226; --texte: #e6e3dc; --doux: #9aa1a8; --trait: #33373c; --accent: #f0883e; --code: #2a2e33; --ecrit: #f07167; --lit: #7bc98f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header { padding: 28px 32px 12px; max-width: 1500px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .2px; }
+  h1 span { color: var(--accent); }
+  .sous { color: var(--doux); margin: 0 0 16px; }
+  #recherche { width: 100%; max-width: 520px; padding: 9px 12px; font: inherit; border: 1px solid var(--trait); border-radius: 8px; background: var(--carte); color: var(--texte); }
+  main { max-width: 1500px; margin: 0 auto; padding: 8px 32px 40px; columns: 2 640px; column-gap: 22px; }
+  details { break-inside: avoid; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; margin: 0 0 18px; padding: 4px 18px 10px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 10px 0 6px; list-style: none; }
+  summary::before { content: "▸ "; color: var(--accent); }
+  details[open] > summary::before { content: "▾ "; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 20px; }
+  code { background: var(--code); border-radius: 4px; padding: 1px 5px; font: 13px Consolas, monospace; }
+  .cmd { border-top: 1px solid var(--trait); padding: 9px 0 6px; }
+  .cmd:first-of-type { border-top: 0; }
+  .cmd b { font-family: Consolas, monospace; font-size: 14px; }
+  .etiq { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 10px; padding: 0 8px; margin-left: 6px; vertical-align: 1px; }
+  .lit { color: var(--lit); border: 1px solid var(--lit); }
+  .ecrit { color: var(--ecrit); border: 1px solid var(--ecrit); }
+  .args { color: var(--doux); font-size: 13.5px; }
+  .regle { border-left: 3px solid var(--accent); padding-left: 10px; }
+  .base { color: var(--doux); border: 1px solid var(--doux); }
+  .plus { border-left: 3px solid var(--accent); padding-left: 8px; margin: 4px 0 6px; }
+  .plus b:first-child { color: var(--accent); }
+  .prevu { font-style: italic; color: var(--doux); }
+  .cache { display: none; }
+  footer { text-align: center; color: var(--doux); font-size: 13px; padding: 0 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Jarvis <span>Cortex</span> — руководство</h1>
+  <p class="sous">Jarvis — это голос. Cortex — это мозг.</p>
+  <p class="regle"><b>⚠ Распознавание речи на русском пока не встроено — скоро будет.</b> А пока говори с Jarvis по-английски. Твой ИИ отвечает по-русски.</p>
+  <input id="recherche" type="search" placeholder="Найти команду или слово (мех, призрак, фундамент…)" autofocus>
+</header>
+<main id="contenu">
+
+<details open>
+  <summary>Что такое Cortex</summary>
+  <p><b>Без Cortex Jarvis — отличный дворецкий</b>: он отвечает на твои вопросы и выполняет приказы по принципу «всё или ничего» (вся планета, все жилы). Он работает без интернета и без ИИ.</p>
+  <p><b>Подключи ИИ к Cortex — и дворецкий начинает думать.</b> ИИ видит твою игру почти так же, как ты: заводы, запасы, планеты, ульи, твой мех и даже текст открытых окон. Он понимает, что не так, и говорит, что делать. Как помощник в броне супергероя: наблюдает, считает, советует… а «да» всегда говоришь ты.</p>
+  <p class="plus"><b>Одной фразой</b>: Jarvis без Cortex читает газету. Jarvis с Cortex прочитал газету, понял экономику и говорит тебе, что покупать.</p>
+  <p class="args">ИИ мог бы прочитать почти всю игру, но играет честно: говорит только то, что показывают твои исследования. Cortex нужен Jarvis, и ничего не покидает твой ПК, пока ты не задашь вопрос своему ИИ.</p>
+</details>
+
+<details open>
+  <summary>Подключить ИИ</summary>
+  <ul>
+    <li>Установи <b>Jarvis + Cortex</b> (окно <b>Update</b> в лаунчере).</li>
+    <li>Запусти игру с Jarvis. Во время игры Jarvis отвечает текстом на <code>http://127.0.0.1:8770/</code> (только твой ПК).</li>
+    <li>Возьми ИИ, который умеет запускать команды на твоём ПК, например <b>Claude Code</b> со своим аккаунтом (платный ключ не нужен).</li>
+    <li><b>Проще всего</b>: когда игра запущена, открой в лаунчере <b>Set up Cortex (your AI)</b> (оранжевая кнопка), нажми <b>Copy the connection prompt</b>, вставь текст в разговор со своим ИИ и отправь. Игра скажет «Cortex online». Свои инструкции ИИ также найдёт в папке <code>Documents\Dyson Sphere Program\Jarvis IA</code>, которую создаёт Cortex.</li>
+    <li><b>На этом ПК ещё нет ИИ?</b> Внизу того же окна выбери ИИ и нажми <b>Install and connect</b>.</li>
+    <li>Дальше просто говори с ним: «что блокирует мой завод?», «сделай мне прочный мех из того, что у меня есть»…</li>
+  </ul>
+  <p class="args">Соединение отклонено = игра закрыта или запущена без Jarvis. Разработчик может вызывать команды и вручную: <code>curl -s http://127.0.0.1:8770/resume</code>.</p>
+  <p class="args">Голос Jarvis пока не понимает русский: команды говорят по-английски, а ответы Jarvis — на английском. Твой ИИ отвечает тебе на твоём языке.</p>
+</details>
+
+<details open>
+  <summary>Правила (всегда)</summary>
+  <ul class="regle">
+    <li><b>По умолчанию только чтение.</b> Всё, что меняет твою игру, сначала спрашивает тебя («Покрыть фундаментом?»). Отвечаешь да или нет <b>ты</b>, а не ИИ.</li>
+    <li><b>Никакого автопилота для меха.</b> ИИ ставит метку; летишь ты.</li>
+    <li><b>Никогда не применяет дизайн меха за тебя</b>: щелчок «Применить» — твой.</li>
+    <li><b>Без читов</b>: Jarvis говорит только то, что показывают твои исследования. Скрытая информация = он скажет, какого исследования не хватает.</li>
+    <li><b>Никогда стартовую капсулу</b> (здание, под которым мех появляется в начале): от неё зависят некоторые сетевые режимы и достижения Steam. Чтобы убрать её, разбери её сам.</li>
+    <li>Короткие ответы: проблема, причина, действие; не больше трёх приоритетов.</li>
+  </ul>
+  <p>Команды с меткой <span class="etiq lit">чтение</span> ничего не меняют. Команды с меткой <span class="etiq ecrit">запись</span> меняют игру, только по твоему приказу.</p>
+  <p>Команды с меткой <span class="etiq base">(Jarvis)</span> уже есть в Jarvis, голосом: Jarvis делает «всё или ничего». Строка <b>Cortex добавляет</b> говорит, что ИИ привносит сверху, подстраиваясь под твою игру.</p>
+</details>
+
+<details open>
+  <summary>С чего начать</summary>
+  <div class="cmd"><b>/guide</b><span class="etiq lit">чтение</span><p>ИИ читает это первым: кто что делает, как опрашивать игру, правила, инструменты по задачам.</p></div>
+  <div class="cmd"><b>/resume</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">чтение</span><p>Обзор твоей игры.</p></div>
+  <div class="cmd"><b>/recherches</b><span class="etiq lit">чтение</span><p>Где ты сейчас: этап (до или после белых кубов), матрицы, завершённые исследования, улучшения, текущее, следующие. В незнакомой игре читать первым.</p></div>
+  <div class="cmd"><b>/aide</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">чтение</span><p>Список всех команд Jarvis и Cortex.</p></div>
+</details>
+
+<details>
+  <summary>Понять завод</summary>
+  <div class="cmd"><b>/goulots</b>, <b>/production</b>, <b>/objet?nom=</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">чтение</span><p>Что блокирует машины и почему; производство и потребление по предметам; предмет по планетам (запас, производители).</p></div>
+  <div class="cmd"><b>/energie</b>, <b>/stations</b>, <b>/minerais</b>, <b>/filon</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">чтение</span><p>Энергия, логистические станции, разрабатываемые жилы и на сколько их хватит.</p></div>
+  <div class="cmd"><b>/evolution?heures=2&amp;quoi=</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">чтение</span><p>Что изменилось (угроза, энергия, производство, узкие места, жилы), по журналу на твоём ПК.</p>
+    <p class="plus"><b>Cortex добавляет</b>: Jarvis зачитывает тебе цифры; ИИ их сопоставляет (узкое место + запас + динамика) и говорит, что делать, не больше трёх приоритетов.</p></div>
+  <div class="cmd"><b>/lignes?objet=</b><span class="etiq lit">чтение</span><p>Кто кому поставляет предмет между планетами: предложения и запросы, запас, дальность кораблей, минимальная загрузка, варп; для каждого запроса — какие предложения до него достают, а какие нет.</p></div>
+  <div class="cmd"><b>/surveiller?planete=&amp;station=&amp;objet=</b><span class="etiq lit">чтение</span><p>Jarvis следит за запасом предмета в башне и сам сообщает, когда она заполнена наполовину (с оставшимся временем по тому, что реально приходит), затем «башня полна». Без предмета: список отслеживаемого. <code>retirer=1</code> — остановить.</p></div>
+</details>
+
+<details>
+  <summary>Строить</summary>
+  <p>ИИ ставит <b>призраки</b> (здания в ожидании). Дроны строят их только после твоего «да».</p>
+  <div class="cmd"><b>/planete?nom=</b><span class="etiq lit">чтение</span><p>Планета с точки зрения стройки: месторождения (где, разрабатываются ли, энергия на жилу), электростанции, станции, пустые буры, ямы от разрушенных баз. <code>gisement=n</code>: жилы одного месторождения.</p></div>
+  <div class="cmd"><b>/foreuse?gisement=n</b><span class="etiq lit">чтение</span><p>Лучшее место и угол для бура, чтобы взять больше всего из месторождения, затем следующий шаг (повернуть или переставить).</p></div>
+  <div class="cmd"><b>/fantome?objet=&amp;lat=&amp;lon=&amp;angle=</b><span class="etiq ecrit">запись</span><p>Ставит призрак здания (градусы, север и восток положительные). Дроны ждут твоего «да».</p></div>
+  <div class="cmd"><b>/fantomes</b><span class="etiq ecrit">запись</span><p>Ожидающие призраки. <code>valider=1</code> только по твоему «да», <code>annuler=1</code> убирает их, <code>tous=1</code> — всё вокруг.</p></div>
+  <div class="cmd"><b>/exploiter</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">запись</span><p>Осваивает планету призраками (геотермия, большие буры, станции, энергия), ветровые (<code>eolien=1</code>) и солнечные (<code>solaire=1</code>) фермы. На лавовой планете: сначала геотермия, никогда не фундамент на лаве. Вопрос, затем твоё «да».</p>
+    <p class="plus"><b>Cortex добавляет</b>: Jarvis добывает все жилы; ИИ берёт только то, чего тебе не хватает (<code>minerais=fer,silice</code>), и говорит, какую планету выбрать для следующей энергофермы.</p></div>
+  <div class="cmd"><b>/geothermie</b><span class="etiq lit">чтение</span><p>Геотермальные станции планеты: сила, взаимные помехи, МВт. <code>carte=1</code>: лава, свободные места и их сила.</p></div>
+</details>
+
+<details>
+  <summary>Земля</summary>
+  <div class="cmd"><b>/betonner</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">запись</span><p>Покрывает всю планету фундаментом цвета и узора инструмента фундамента меха. Вопрос, затем твоё «да». <code>etat=1</code> = ход работ.</p></div>
+  <div class="cmd"><b>/beton?couleur=&amp;zone=1</b><span class="etiq ecrit">запись</span><p>Версия Cortex: любой цвет (название или номер), <code>zone=1</code> = производство жёлтым, фундамент берётся и из станций и сундуков планеты. Называет стоимость, затем ждёт твоего «да». <code>fin=1</code> — остановить.</p></div>
+  <div class="cmd"><b>/peindre?lat=&amp;lon=&amp;rayon=&amp;couleur=</b><span class="etiq ecrit">запись</span><p>Бесплатно перекрашивает уже уложенный фундамент в круге.</p></div>
+  <div class="cmd"><b>/blocs</b><span class="etiq ecrit">запись</span><p>Отмечает твои производственные блоки: шину зданий красным, блок фундамента жёлтым (бесплатно, уже уложенный фундамент). <code>voir=1</code>: только список. Вопрос, затем твоё «да».</p></div>
+  <div class="cmd"><b>/reboucher</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">запись</span><p>Засыпает все ямы от разрушенных баз на планете (твоим фундаментом и грунтом). Вопрос, затем твоё «да».</p>
+    <p class="plus"><b>Cortex добавляет</b> <span class="prevu">(в планах)</span>: только некоторые ямы, например рядом с твоими жилами или там, где будет будущая стройка.</p></div>
+  <div class="cmd"><b>/raser</b>, <b>evacuer=1</b>, <b>etat=1</b><span class="etiq ecrit">запись</span><p>Разбирает всю планету, кроме логистических станций, стартовой капсулы и полных хранилищ и резервуаров, после ДВУХ «да» игрока (голосом). То, что не помещается в инвентарь, идёт в колонны хранилищ и резервуары рядом с мехом; он останавливается, когда места нет, ничего не падает на землю. <code>evacuer=1</code>: затем ресурсы (никогда не здания) идут во временные межзвёздные станции «Temporary» для кораблей. <code>etat=1</code>: последний отчёт.</p>
+    <p class="plus"><b>Cortex добавляет</b> <span class="prevu">(в планах)</span>: снести только одну зону, всё кроме башен или один тип зданий («убери старые буры»).</p></div>
+</details>
+
+<details>
+  <summary>Мех</summary>
+  <p>ИИ проектирует твой мех по точной формуле игры. Он открывает редактор, загружает и создаёт дизайны, но <b>никогда не применяет</b>: щёлкаешь ты.</p>
+  <div class="cmd"><b>/mecha</b><span class="etiq lit">чтение</span><p>Применённый дизайн и дизайн в редакторе (вес, энергия, прочность), броня кость за костью, 8 слотов (материал и цвета), 30 материалов и «весь этот дизайн в этом материале» со стоимостью, резерв дизайна.</p></div>
+  <div class="cmd"><b>/mecha?guide=1</b><span class="etiq lit">чтение</span><p>Все знания: формула игры, устройство дизайна, правила «красиво».</p></div>
+  <div class="cmd"><b>/mecha?etapes=&lt;материал&gt;</b><span class="etiq lit">чтение</span><p>Улучшение кость за костью, самое выгодное первым, с учётом твоих запасов (инвентарь и заводы). Идеально в начале игры: сначала усиливать то, что даёт больше всего.</p></div>
+  <div class="cmd"><b>/mecha?creer=&lt;материал&gt;&amp;nom=</b>, <b>peindre=</b><span class="etiq ecrit">запись</span><p>Создаёт копию дизайна в твоих дизайнах меха (целиком в одном материале, или первые шаги через <code>etapes=k</code>; или перекрашенную, два тона на часть тела). Никогда не заменяет дизайн.</p></div>
+  <div class="cmd"><b>/mecha?ouvrir=1</b>, <b>charger=&lt;дизайн&gt;</b><span class="etiq lit">чтение</span><p>Открывает редактор (игра ставится на паузу) и загружает в него дизайн, не применяя его.</p></div>
+  <p class="args">Полезно знать: у каждой кости есть предел заполнения (сверх него куб почти ничего не даёт); удвоение всей прочности даёт лишь около +1 700 ОЗ; перенесённый материал остаётся в резерве дизайна, а старая броня возвращается туда при смене дизайна.</p>
+</details>
+
+<details>
+  <summary>Бой и разведка</summary>
+  <div class="cmd"><b>/menace</b>, <b>/defense</b>, <b>/purge</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">чтение</span><p>Тёмный туман, твоя оборона, зачистка системы цель за целью.</p></div>
+  <div class="cmd"><b>/ressource?nom=</b>, <b>/ou?produit=|trouve=</b>, <b>/mesplanetes</b>, <b>/lieux</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">чтение</span><p>Где найти руду или предмет, твои планеты, известные небесные тела.</p></div>
+  <div class="cmd"><b>/combat</b>, <b>/graines</b>, <b>/itineraire</b><span class="etiq base">(Jarvis)</span><span class="etiq ecrit">запись</span><p>Флот, семена, метка полёта: <b>только по твоему приказу</b>. ИИ никогда не запускает их сам.</p>
+    <p class="plus"><b>Cortex добавляет</b>: перед ульем ИИ читает его состав, твой флот, твой мех и резервы и предлагает план (что бить первым, что взять с собой).</p></div>
+</details>
+
+<details>
+  <summary>Код и экран игры</summary>
+  <div class="cmd"><b>/fiche?quoi=recettes|batiments|objets&amp;nom=</b><span class="etiq lit">чтение</span><p>Точные цифры установленной версии (работает и в меню). Длинный ответ: сохрани его в файл.</p></div>
+  <div class="cmd"><b>/ui</b><span class="etiq lit">чтение</span><p>Открытые окна (<code>fenetres=1</code>), тексты окна так, как ты их видишь (<code>type=UIxxx&amp;textes=1</code>), дерево окна.</p></div>
+  <div class="cmd"><b>/erreurs</b><span class="etiq lit">чтение</span><p>Ошибки мода с момента запуска игры, самая свежая вверху. Скриншоты больше не нужны: скажи своему ИИ «у меня ошибка, посмотри». Он объяснит её и может предложить исправление.</p>
+    <p class="plus"><b>Внимание</b>: исправление на твоём ПК создаёт версию, отличную от официальной, и следующее обновление её перезапишет. Пришли нам исправление (отчёт об ошибке или предложение на GitHub): выиграют все.</p></div>
+  <div class="cmd"><b>/voix?jours=7</b><span class="etiq lit">чтение</span><p>Что голос понял, день за днём: фразы, средний балл, пропущенные фразы, хуже всего понимаемые команды (<code>detail=1</code>: пропущенные фразы). Если становится хуже, ИИ предложит повторить проверку микрофона или добавить твой способ произносить команду. Большая помощь, если тебе трудно произносить некоторые слова.</p></div>
+  <div class="cmd"><b>/espace</b>, <b>cap=n</b><span class="etiq lit">чтение</span><p>Космические послания галактики: сколько их, какие ты обнаружил или нашёл, где, как далеко; <code>cap=n</code> ставит метку на обнаруженное послание. Осторожно: Cortex читает всю игру, немного как админ; <code>spoil=1</code> показывает и то, что ты не нашёл, и может испортить тебе открытия: твой ИИ использует его, только если ты попросишь.</p></div>
+  <div class="cmd"><b>/touches</b>, <b>/annonces</b><span class="etiq base">(Jarvis)</span><span class="etiq lit">чтение</span><p>Твои клавиши; сообщения игры, которые читает Jarvis.</p></div>
+</details>
+
+<details>
+  <summary>В планах</summary>
+  <p class="prevu">Пока нет в Cortex: что будет дальше.</p>
+  <div class="cmd"><b>Снос ++ и засыпка ++</b><p>Выбрать зону, оставить башни, один тип зданий, только некоторые ямы.</p></div>
+  <div class="cmd"><b>Голос на русском</b><p>Jarvis научится слушать русский с помощью другого локального движка распознавания (без интернета).</p></div>
+</details>
+
+<p class="args">Переведено ИИ: исправления приветствуются. Сомневаешься — сравни с английской версией.</p>
+</main>
+<footer>Jarvis Cortex 0.3.0 · сделано с ИИ (Claude) · всё остаётся на твоём ПК</footer>
+<script>
+  const champ = document.getElementById('recherche');
+  const blocs = [...document.querySelectorAll('#contenu details')];
+  const sans = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  champ.addEventListener('input', () => {
+    const q = sans(champ.value.trim());
+    blocs.forEach(d => {
+      const lignes = [...d.querySelectorAll('.cmd, p, li')];
+      if (!q) { d.classList.remove('cache'); lignes.forEach(l => l.classList.remove('cache')); return; }
+      let vu = sans(d.querySelector('summary').textContent).includes(q);
+      lignes.forEach(l => { const ok = vu || sans(l.textContent).includes(q); l.classList.toggle('cache', !ok); });
+      const trouve = vu || lignes.some(l => !l.classList.contains('cache'));
+      d.classList.toggle('cache', !trouve);
+      if (trouve) d.open = true;
+    });
+  });
+</script>
+</body>
+</html>

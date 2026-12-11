@@ -18,7 +18,7 @@ using BepInEx.Configuration;
 
 namespace JarvisDSP
 {
-    [BepInPlugin("zikfreed.dsp.jarvis", "Jarvis Voice Command - Dyson Sphere Program", "1.2.0")]
+    [BepInPlugin("zikfreed.dsp.jarvis", "Jarvis Voice Command - Dyson Sphere Program", "1.3.0")]
     [BepInProcess("DSPGAME.exe")]
     public class JarvisPlugin : BaseUnityPlugin
     {
@@ -49,7 +49,12 @@ namespace JarvisDSP
             reprendre = Config.Bind("Partie", "Reprendre", false, "Au menu principal : compte à rebours de 10 s sur « Continuer », puis la dernière partie se lance. Une touche ou un clic l'annule. Réglé aussi dans la fenêtre de la voix.");
             chargerAuDemarrage = reprendre.Value;
             casque = Config.Bind("Voix", "Casque", false, "Avec un casque, la voix écoute « oui » / « non » pendant qu'elle pose sa question (sans casque, elle pourrait se répondre à elle-même). Réglé aussi dans Options > Jarvis et la fenêtre de la voix.");
-            try { OptionsJarvis.Installer(Config, combat, reprendre, casque); }
+            muet = Config.Bind("Voix", "ArretMuet", false, "À l'arrêt, la voix se tait aussi : plus aucune annonce ni bip (la touche « parler » marche toujours). Réglé dans Options > Jarvis.");
+            try { DernierePartie.Installer(); } catch (Exception e) { Logger.LogWarning("Reprendre : " + e.Message); } // 01zg
+            try { AlertesMasquees.Installer(); } // clic droit dans la liste des alertes : cacher les icônes d'un objet (01zd)
+            catch (Exception e) { Logger.LogError("Alertes : " + e); }
+            parlerArret = Config.Bind("Voix", "ParlerArret", true, "À l'arrêt, la touche « parler » (maintenir) fait quand même écouter la voix, sans dire son nom. Réglé dans Options > Jarvis.");
+            try { OptionsJarvis.Installer(Config, combat, reprendre, casque, muet, parlerArret); }
             catch (Exception e) { Logger.LogError("Options : " + e); }
             try { TouchesJarvis.Installer(); touchesActives = true; }
             catch (Exception e) { Logger.LogError("Touches : " + e); }
@@ -120,13 +125,23 @@ namespace JarvisDSP
                 bool r = v == "1" || v == "oui";
                 if (casque.Value != r) { casque.Value = r; Config.Save(); }
             }
+            if (a.TryGetValue("muet", out v))
+            {
+                bool r = v == "1" || v == "oui";
+                if (muet.Value != r) { muet.Value = r; Config.Save(); }
+            }
+            if (a.TryGetValue("parlerarret", out v))
+            {
+                bool r = v == "1" || v == "oui";
+                if (parlerArret.Value != r) { parlerArret.Value = r; Config.Save(); }
+            }
             if (a.TryGetValue("langue", out v)) Rapport.ChoisirLangue(v);
             // Première ligne lue par la voix (la fenêtre de la voix et Options > Jarvis règlent les mêmes cases).
-            return "REGLAGE|combat=" + (Rapport.CombatAutorise ? "1" : "0") + "|reprendre=" + (reprendre.Value ? "1" : "0") + "|casque=" + (casque.Value ? "1" : "0") + "|langue=" + Rapport.Langue + "\n"
-                + "Ordres de combat : " + (Rapport.CombatAutorise ? "oui" : "non") + ", reprendre la partie : " + (reprendre.Value ? "oui" : "non") + ", casque : " + (casque.Value ? "oui" : "non") + ", langue : " + Rapport.Langue;
+            return "REGLAGE|combat=" + (Rapport.CombatAutorise ? "1" : "0") + "|reprendre=" + (reprendre.Value ? "1" : "0") + "|casque=" + (casque.Value ? "1" : "0") + "|muet=" + (muet.Value ? "1" : "0") + "|parlerarret=" + (parlerArret.Value ? "1" : "0") + "|langue=" + Rapport.Langue + "\n"
+                + "Ordres de combat : " + (Rapport.CombatAutorise ? "oui" : "non") + ", reprendre la partie : " + (reprendre.Value ? "oui" : "non") + ", casque : " + (casque.Value ? "oui" : "non") + ", muet à l'arrêt : " + (muet.Value ? "oui" : "non") + ", langue : " + Rapport.Langue;
         }
 
-        ConfigEntry<bool> reprendre, casque;
+        ConfigEntry<bool> reprendre, casque, muet, parlerArret;
 
         void OnDestroy()
         {
@@ -252,6 +267,7 @@ namespace JarvisDSP
             Rapport.SuivreGraines(Annonces.Ajouter);
             Rapport.SuivreNettoyage(Annonces.Ajouter);
             Rapport.SuivreBalise(Annonces.Ajouter);
+            Rapport.SuivreEspace(Annonces.Ajouter); // messages cosmiques détectés et trouvés (01zf) : annonces 187 et 188
             Annonces.Combat = Rapport.EnCombat();
             Rapport.SuivreCombat(Annonces.Combat, Annonces.Ajouter);
         }
@@ -379,11 +395,43 @@ namespace JarvisDSP
                 return false;
             }
             RemettreTexte();
+            // « Continuer » du jeu ne prend que _lastexit_, écrit seulement quand on QUITTE le jeu normalement : après une
+            // sauvegarde manuelle puis une fermeture brutale, il reprend un vieil état (vu par Zikfreed, 10/12). On charge donc
+            // la dernière partie chargée ou sauvegardée (01zg), sinon la plus récente, comme le bouton du jeu (UIMainMenu.OnContinueButtonClick) mais avec son nom.
+            string recente = DernierePartie.Lire() ?? SauvegardeRecente();
+            if (recente != null && recente != GameSave.LastExit)
+            {
+                GameDesc desc = GameSave.LoadGameDesc(recente);
+                if (desc != null)
+                {
+                    Logger.LogInfo("Reprendre la partie : sauvegarde la plus récente « " + recente + " »");
+                    DSPGame.StartGame(recente);
+                    DSPGame.WillEnableSandboxTools = desc.isSandboxMode;
+                    DSPGame.LoadWithGoalLevel = desc.goalLevel;
+                    if (verrou != null) verrou.SetValue(menu, true);
+                    DSPGame.RecordPlayVersion();
+                    return true;
+                }
+            }
             System.Reflection.MethodInfo m = typeof(UIMainMenu).GetMethod("OnContinueButtonClick", bf);
             if (m == null) { Logger.LogWarning("Reprendre la partie : bouton introuvable dans cette version du jeu"); return true; }
             Logger.LogInfo("Reprendre la partie : « Continuer » au bout du compte à rebours");
             m.Invoke(menu, null);
             return true;
+        }
+
+        // Nom (sans .dsv) de la sauvegarde la plus récente du dossier du jeu, ou null.
+        static string SauvegardeRecente()
+        {
+            try
+            {
+                string d = GameConfig.gameSaveFolder;
+                if (string.IsNullOrEmpty(d) || !System.IO.Directory.Exists(d)) return null;
+                System.IO.FileInfo f = new System.IO.DirectoryInfo(d).GetFiles("*.dsv")
+                    .Where(x => !x.Name.StartsWith("_autosave_errored")).OrderByDescending(x => x.LastWriteTimeUtc).FirstOrDefault();
+                return f == null ? null : System.IO.Path.GetFileNameWithoutExtension(f.Name);
+            }
+            catch (Exception) { return null; }
         }
 
         void RemettreTexte()
@@ -406,12 +454,40 @@ namespace JarvisDSP
         }
 
         // Fil principal du jeu : seul endroit où l'on lit la partie.
+        // Paramètres du jeu remis à zéro au lancement (Zikfreed, 10 et 11/12, 3 fois) alors que options.xml était intact.
+        // Le jeu (GameOption.LoadGlobal) prend les valeurs par défaut si la lecture du fichier échoue. On note au lancement
+        // ce qu'il a fait, et on garde une copie du dernier options.xml bien lu (%APPDATA%\Jarvis DSP\options.xml.bak).
+        bool optionsVues;
+
+        void SurveillerOptions()
+        {
+            string f = GameConfig.gameXMLOptionPath;
+            System.Reflection.FieldInfo n = typeof(GameOption).GetField("newlyCreated",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+            object v = n == null ? null : (n.IsStatic ? n.GetValue(null) : n.GetValue(DSPGame.globalOption));
+            bool defaut = v is bool && (bool)v;
+            bool existe = System.IO.File.Exists(f);
+            string etat = "Options du jeu : " + (existe ? new System.IO.FileInfo(f).Length + " octets, écrit le " + System.IO.File.GetLastWriteTime(f).ToString("dd/MM HH:mm:ss") : "fichier absent")
+                + (defaut ? ", VALEURS PAR DÉFAUT (lecture ratée ?)" : ", lues");
+            Logger.LogInfo(etat);
+            Historique.Commande("options", "", etat);
+            string dossier = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Jarvis DSP");
+            System.IO.Directory.CreateDirectory(dossier);
+            string copie = System.IO.Path.Combine(dossier, "options.xml.bak");
+            if (existe && !defaut) System.IO.File.Copy(f, copie, true);
+        }
+
         void Update()
         {
             if (chargerAuDemarrage)
             {
                 try { if (Continuer()) chargerAuDemarrage = false; }
                 catch (Exception e) { Logger.LogError("Continuer : " + e); chargerAuDemarrage = false; }
+            }
+            if (!optionsVues)
+            {
+                optionsVues = true;
+                try { SurveillerOptions(); } catch (Exception e) { Logger.LogError("Options du jeu : " + e); }
             }
             try { Journaliser(); }
             catch (Exception e) { Logger.LogError("Journal : " + e); minutes.Value = 0; }
@@ -442,6 +518,8 @@ namespace JarvisDSP
             }
             catch (Exception e) { Logger.LogError("Chantier : " + e); chantierActif = false; }
             // « Bétonne la planète » (01v) : quelques dalles par image, après le « oui » du joueur.
+            try { Exploiter.SuivreSurveillances(); } // tours surveillées (01zc) : annonces 184 à 186
+            catch (Exception e) { Logger.LogError("Surveillance : " + e); }
             try { Exploiter.SuivreBeton(); }
             catch (Exception e) { Logger.LogError("Béton : " + e); Exploiter.StopperBeton(); }
             Requete r = null;
@@ -494,7 +572,8 @@ namespace JarvisDSP
         {
             if (chemin == "" || chemin == "aide") return Aide();
             Func<Dictionary<string, string>, string> auMenu;
-            if (chemin == "fiche" && JarvisApi.routes.TryGetValue("fiche", out auMenu)) return auMenu(a); // Cortex : aussi au menu principal
+            // Cortex : aussi au menu principal (fiche technique ; erreurs et voix ne lisent que des fichiers ; guide et branche : l'IA se branche dès le menu).
+            if ((chemin == "fiche" || chemin == "erreurs" || chemin == "voix" || chemin == "guide" || chemin == "branche") && JarvisApi.routes.TryGetValue(chemin, out auMenu)) return auMenu(a);
             if (!EnPartie())
                 return T("Aucune partie en cours (menu principal ou chargement).");
             string planete = Arg(a, "planete", "");
@@ -1279,11 +1358,16 @@ namespace JarvisDSP
         public static string NomObjet(int id) { return Rapport.NomObjetPublic(id); }
         public static IEnumerable<PlanetFactory> Usines() { return Rapport.UsinesPubliques(); }
         public static bool EnPartie() { return Rapport.EnPartie(); }
+        /// <summary>Dossier « Historique » des journaux (celui de la partie, et « Voix » : la reconnaissance jour par jour).</summary>
+        public static string DossierHistorique() { return Historique.Dossier; }
 
         /// <summary>Pose une question au joueur : son « oui » (dans les 40 s, même partie) lance f, son « non » lance non (peut être null). Comme « Je rebouche ? ».</summary>
         public static void Proposer(Func<string> f, Func<string> non) { Rapport.ProposerPublic(f, non); }
 
         /// <summary>Traduit une phrase française dans la langue de la voix (06 Langues\&lt;l&gt;\Réponses.txt).</summary>
         public static string T(string fr, params object[] valeurs) { return valeurs == null || valeurs.Length == 0 ? Rapport.T(fr) : Rapport.T(fr, valeurs); }
+
+        /// <summary>Fait dire ce texte dans le jeu par la voix de Cortex (une autre voix que celle de Jarvis ; annonce 190).</summary>
+        public static void Dire(string texte) { Annonces.DireCortex(texte); }
     }
 }

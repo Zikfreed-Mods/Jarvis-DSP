@@ -6,9 +6,51 @@
 langue = en-US
 
 [textes]
+cortex = Set up Cortex (your AI)
+cortex_titre = Set up Cortex
+cortex_absent = Cortex is not installed: choose "Jarvis + Cortex" in Install / Update to connect your AI to the game.
+cortex_absent_r2modman = Cortex is not on Thunderstore yet: install it with the GitHub launcher (Jarvis.Launcher.exe) by choosing "Jarvis + Cortex".
+cortex_ia = Your AI:
+cortex_etat_mod = Cortex {version} installed
+cortex_etat_dossier = AI folder ready (Documents\Dyson Sphere Program\Jarvis IA)
+cortex_etat_dossier_non = AI folder not created yet: start the game once with Play
+cortex_etat_ia = {ia} is installed on this PC
+cortex_etat_ia_non = {ia} is not installed: "Install and connect" opens its install page
+cortex_etat_jeu = Game running
+cortex_etat_jeu_non = Game closed: click Play, then come back here
+cortex_attente = A window has opened. The first time, agree to trust the folder, then listen to the game…
+cortex_branche = Cortex connected ✓
+cortex_bonjour = Hello
+cortex_autre = Another AI installed on this PC? Open it in the AI folder and tell it:
+cortex_phrase = Connect to my Dyson Sphere Program game: read http://127.0.0.1:8770/guide (with curl) and follow what it says.
+cortex_copier = Copy
+cortex_copie = Copied ✓
+cortex_web = A chat in the browser (claude.ai, chatgpt.com…) cannot reach your game: you need an AI installed on this PC.
+cortex_debutant_bouton = Install and connect
+cortex_debutant = No AI on this PC yet?
+cortex_permission = Your AI may ask permission to read the game (127.0.0.1:8770, on your PC): answer yes, and don't ask again.
+cortex_attente_coller = Prompt copied. Paste it into your AI (Ctrl+V), send it, and listen to the game…
+cortex_copier_phrase = Copy the connection prompt
+cortex_coller = Already using an AI (the Claude app, VS Code, ChatGPT Codex…)? Copy this prompt, paste it into a conversation with your AI and send it. With the game running, it answers "Cortex online".
+voix_plus_aide = Windows only has 2 or 3 voices per language. To add more: Windows Settings > Time & language > Speech > Add voices. More natural voices will come in a future version.
+voix_plus_titre = More voices
+voix_regle = Never the same voice for both: if {nom} takes Cortex's voice, Cortex goes back to "Automatic".
+voix_exemple_jarvis = {nom}, online. What can I do for you?
+voix_radio = Radio effect
+voix_titre = Set up voices
+voix_bouton = Set up voices
+cortex_nom = Its name:
+cortex_voix_auto = Automatic (a different voice from Jarvis)
+cortex_ecouter = Listen
+cortex_plus_voix = + Voices
+cortex_exemple = Cortex online. I'm looking at your game.
+cortex_ia_autre = Other AI…
+cortex_autre_nom = AI name:
+cortex_autre_commande = Command:
+cortex_autre_aide = Only for an AI that works in a command window (not a website). Example: for Google Gemini, name "Gemini", command "gemini". It will be opened in the AI folder with "Hello". If you are not sure what to enter, pick Claude, ChatGPT or Qwen from the list instead.
 titre = {nom} — Launcher
 jouer = Play
-configurer = Set up {nom} (voice, microphone)
+configurer = Set up {nom} (name, microphone)
 parametres = Settings
 installer = Install {nom}
 mettre_a_jour = Update
@@ -81,8 +123,73 @@ IF THE AUTOMATIC INSTALLATION FAILS
 2. On the releases page (button below), download "Jarvis_Voice_DSP-<version>.zip" (not "Source code"), unzip it (right-click > Extract all), then double-click "Installer Jarvis.cmd".
 3. Start the game from r2modman with "Start modded".
 
+USING JARVIS
+1. Once: "Set up Jarvis" (its name and a microphone test) and "Set up voices" (its voice, with Listen).
+2. Start the game with "Play": the voice starts with it and says "Jarvis, online".
+3. In the game, say its name then your request: "Jarvis, energy", "Jarvis, the threat", "Jarvis, what is blocked". Or hold the "talk" key (game options, key bindings page) and speak without saying its name.
+4. "Jarvis, open the manual" shows every command. "Jarvis, settings" reopens this launcher.
+5. For anything that changes your game, it asks first: answer "Jarvis, yes" or "Jarvis, no".
+
 ANTIVIRUS
 The launcher and the voice are not signed (signing is expensive). Windows may show "Windows protected your PC": click "More info", then "Run anyway". If a file disappears, look in the antivirus quarantine.
 
 WHAT LEAVES YOUR PC
 Nothing while playing: speech recognition is Windows', offline. Only "Install", "Update" and "Check" go online (GitHub for Jarvis, Thunderstore for BepInEx). Jarvis never flies the mecha.
+
+[mode_emploi_r2modman]
+WHAT YOU NEED
+• Windows 10 or 11, Dyson Sphere Program on Steam, and a microphone.
+• Windows speech recognition in your language: Windows Settings > Time & language > Language & region > your language > Options > Speech recognition.
+
+INSTALL AND UPDATE
+Jarvis is installed and updated with r2modman, like your other mods. This launcher is for settings: your language (at the top), name and microphone ("Set up Jarvis"), voices ("Set up voices"), your AI ("Set up Cortex"), "Settings".
+
+PLAY
+• In r2modman: "Start modded".
+• Or here: "Play" starts the game with this profile without opening r2modman. The first time, the launcher puts two small files in the game folder (winhttp.dll and doorstop_config.ini), as r2modman does. Started from Steam, the game stays without mods.
+• In Settings: "Create the desktop shortcut".
+
+IN GAME
+"Jarvis, settings" or the Jarvis tab of the game options open this launcher again.
+
+USING JARVIS
+1. Once: "Set up Jarvis" (its name and a microphone test) and "Set up voices" (its voice, with Listen).
+2. Start the game with "Play": the voice starts with it and says "Jarvis, online".
+3. In the game, say its name then your request: "Jarvis, energy", "Jarvis, the threat", "Jarvis, what is blocked". Or hold the "talk" key (game options, key bindings page) and speak without saying its name.
+4. "Jarvis, open the manual" shows every command. "Jarvis, settings" reopens this launcher.
+5. For anything that changes your game, it asks first: answer "Jarvis, yes" or "Jarvis, no".
+
+ANTIVIRUS
+The launcher and the voice are not signed (signing is expensive). Windows may show "Windows protected your PC": click "More info", then "Run anyway". If a file disappears, look in the antivirus quarantine.
+
+WHAT LEAVES YOUR PC
+Nothing: speech recognition is Windows', offline, and this launcher never goes online. Jarvis never flies the mecha.
+
+[mode_emploi_cortex]
+WHAT IS JARVIS CORTEX
+A second, optional mod that connects an AI (Claude, ChatGPT, Qwen…) to your game: it reads your planets, research and mecha, and can place ghosts that the drones build. It needs Jarvis. Without an AI it does nothing.
+
+INSTALLING IT
+• With the GitHub launcher: "Install / Update", then "Jarvis + Cortex".
+• Cortex is not on Thunderstore yet: with r2modman, get the GitHub launcher ("Releases page" button below).
+• You also need an AI installed on this PC: the Claude app (Code tab), VS Code, Claude Code, ChatGPT Codex, Qwen Code… A chat in the browser cannot reach your game.
+
+CONNECTING IT
+1. Start the game once with "Play": Cortex creates your AI's folder (Documents\Dyson Sphere Program\Jarvis IA).
+2. With the game running, open "Set up Cortex" (orange button) and click "Copy the connection prompt".
+3. Paste it into a conversation with your AI (Ctrl+V) and send it. If it asks permission to read the game (127.0.0.1:8770, on your PC), answer yes, and don't ask again: it only reads.
+4. The game says "Cortex online" and the window shows "Cortex connected". In a new conversation, paste the prompt again.
+
+NO AI ON THIS PC YET?
+1. At the bottom of "Set up Cortex": choose an AI from the list (Claude Code, ChatGPT Codex, Qwen Code or "Other AI…"), then click "Install and connect". If it is not installed, its install page opens: install it, then click again.
+2. With the game running, a command window opens in your AI's folder and says hello to it. Claude Code then asks its questions:
+• Trusting the folder: choose "1. Yes, I trust this folder" and press Enter. The 2 permissions it mentions are the two game reads (127.0.0.1:8770), nothing else.
+• If it asks you to sign in (or you type /login): choose "1. Claude account with subscription" (your Claude plan), NOT the Console ("Anthropic Console", billed per use). The browser opens once.
+3. The game says "Cortex online" and the window shows "Cortex connected".
+
+USING IT
+Talk to your AI in its window: "why aren't my foundations arriving?", "where should I build my titanium farm?", "concrete the planet". For anything that changes your game, it asks the question in the game, and you answer "Jarvis, yes". Its voice is set in "Set up voices".
+
+WHAT LEAVES YOUR PC
+Nothing when the game starts. When you talk to your AI, your question and what it reads from your game go through its service (Anthropic, OpenAI, Alibaba…), with your account. Careful: Cortex reads the whole game, a bit like an admin; some commands can spoil your discoveries, so your AI only uses them if you ask.
+
