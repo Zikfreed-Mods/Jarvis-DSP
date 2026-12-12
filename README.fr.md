@@ -17,6 +17,8 @@ Double-clique dessus : le launcher installe tout le reste et lance le jeu avec J
 - **Pas de triche** : il ne dit que ce que tes recherches te montrent. Quand une info est cachée, il te dit quelle recherche il manque.
 - Langues : français, anglais, chinois, allemand, espagnol, japonais. Jarvis répond dans la langue choisie pour sa voix. L'allemand, l'espagnol et le japonais sont traduits par IA et pas encore essayés avec une vraie voix : corrections bienvenues.
 
+**[🔧 En cours de développement et idées : la feuille de route](ROADMAP.fr.md)**
+
 Pour Dyson Sphere Program **0.10.35**, sous Windows 10 ou 11.
 
 > Écrit avec l'aide d'une IA (Claude, d'Anthropic), par un francophone qui ne parle ni anglais ni chinois.

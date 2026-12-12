@@ -17,6 +17,8 @@ Double-click it: the launcher installs everything else and starts the game with 
 - **No cheating**: it only tells you what your research shows you. When something is hidden, it tells you which research is missing.
 - Languages: English, French, Chinese, German, Spanish, Japanese. Jarvis answers in the language chosen for its voice. German, Spanish and Japanese were translated with AI and not yet tried with a real voice: corrections welcome.
 
+**[🔧 In progress and ideas: the roadmap](ROADMAP.md)**
+
 Works with Dyson Sphere Program **0.10.35**, on Windows 10 or 11.
 
 > Written with the help of an AI (Claude, by Anthropic) by a French speaker who speaks neither English nor Chinese.
